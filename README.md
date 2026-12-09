@@ -31,7 +31,7 @@ retro / military style, khaki frame, smoked acrylic front.
 <tr>
 <td width="33%"><img src="docs/images/effect-clock.webp" alt="Clock screen"></td>
 <td width="33%"><img src="docs/images/effect-weather.webp" alt="Weather screen"></td>
-<td width="33%"><img src="docs/images/effect-fire.webp" alt="Fire effect"></td>
+<td width="33%"><img src="docs/images/effect-aliens.webp" alt="Aliens effect"></td>
 </tr>
 </table>
 
@@ -39,7 +39,8 @@ retro / military style, khaki frame, smoked acrylic front.
 
 **Status (2026-12-10)**: 3 MuenLed panels and the Waveshare controller received and measured; enclosure designed in
 Fusion (technical description: [`docs/enclosure.md`](docs/enclosure.md)), panel links and drilling template ready
-to print, enclosure parts not printed yet. Firmware done on the simulator, not flashed yet.
+to print, enclosure parts not printed yet; the other 3 panels will be ordered once the first ones are validated.
+The zilloscope-sdk firmware is flashed on the Waveshare board and runs on the 3 panels received (top row).
 
 This repository covers the hardware: studies, component sheets, enclosure, assembly. The software lives elsewhere
 (below). Every document is in English, with its French version (`docs/fr/`, `README.fr.md`).

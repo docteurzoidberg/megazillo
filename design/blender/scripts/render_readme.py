@@ -136,4 +136,59 @@ def render(shot):
     return path
 
 
-result = {shot: render(shot) for shot in SHOTS if ONLY in (None, shot)}
+LED_MATERIAL = "fz_lit_screen"          # emission + led_content image, built by build_enclosure_d.py
+LED_GRID = (192, 64)                    # one LED per image pixel, 2.5 mm pitch both ways
+LED_DOT = (0.30, 0.42)                  # dot edge, in pixel pitches from its centre: full below, dark above
+
+
+def led_dots():
+    """Turn the screen into round LEDs for the renders: the image colour times a dot mask (one dot per pixel).
+    Returns the nodes added, for led_dots_off(); the GLB export never sees them."""
+    m = bpy.data.materials[LED_MATERIAL]
+    nt = m.node_tree
+    img = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeTexImage")
+    emi = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeEmission")
+    new = []
+
+    def node(kind, **props):
+        n = nt.nodes.new(kind)
+        for k, v in props.items():
+            setattr(n, k, v)
+        new.append(n)
+        return n
+
+    uv = node("ShaderNodeTexCoord")
+    scale = node("ShaderNodeVectorMath", operation="MULTIPLY")
+    scale.inputs[1].default_value = (*LED_GRID, 1)
+    frac = node("ShaderNodeVectorMath", operation="FRACTION")
+    centre = node("ShaderNodeVectorMath", operation="SUBTRACT")
+    centre.inputs[1].default_value = (0.5, 0.5, 0)
+    dist = node("ShaderNodeVectorMath", operation="LENGTH")
+    mask = node("ShaderNodeMapRange", interpolation_type="SMOOTHSTEP")
+    mask.inputs["From Min"].default_value, mask.inputs["From Max"].default_value = LED_DOT
+    mask.inputs["To Min"].default_value, mask.inputs["To Max"].default_value = 1.0, 0.0
+    mul = node("ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
+    mul.inputs["Factor"].default_value = 1.0
+    nt.links.new(uv.outputs["UV"], scale.inputs[0])
+    nt.links.new(scale.outputs[0], frac.inputs[0])
+    nt.links.new(frac.outputs[0], centre.inputs[0])
+    nt.links.new(centre.outputs[0], dist.inputs[0])
+    nt.links.new(dist.outputs["Value"], mask.inputs["Value"])
+    nt.links.new(img.outputs["Color"], mul.inputs[6])
+    nt.links.new(mask.outputs["Result"], mul.inputs[7])
+    nt.links.new(mul.outputs[2], emi.inputs["Color"])
+    return m, img, emi, new
+
+
+def led_dots_off(state):
+    m, img, emi, new = state
+    for n in new:
+        m.node_tree.nodes.remove(n)
+    m.node_tree.links.new(img.outputs["Color"], emi.inputs["Color"])
+
+
+_state = led_dots()
+try:
+    result = {shot: render(shot) for shot in SHOTS if ONLY in (None, shot)}
+finally:
+    led_dots_off(_state)

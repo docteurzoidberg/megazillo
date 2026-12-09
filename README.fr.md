@@ -31,7 +31,7 @@ style rétro / militaire, cadre kaki, façade en acrylique fumé.
 <tr>
 <td width="33%"><img src="docs/images/effect-clock.webp" alt="Écran horloge"></td>
 <td width="33%"><img src="docs/images/effect-weather.webp" alt="Écran météo"></td>
-<td width="33%"><img src="docs/images/effect-fire.webp" alt="Effet feu"></td>
+<td width="33%"><img src="docs/images/effect-aliens.webp" alt="Effet aliens"></td>
 </tr>
 </table>
 
@@ -39,7 +39,8 @@ style rétro / militaire, cadre kaki, façade en acrylique fumé.
 
 **État (2026-12-10)** : 3 dalles MuenLed et le contrôleur Waveshare reçus et mesurés ; boîtier conçu dans Fusion
 (description technique : [`docs/fr/enclosure.md`](docs/fr/enclosure.md)), barrettes de liaison et patron de perçage
-prêts à imprimer, pièces du boîtier pas encore imprimées. Firmware fait sur le simulateur, pas encore flashé.
+prêts à imprimer, pièces du boîtier pas encore imprimées ; les 3 autres dalles seront commandées une fois les premières
+validées. Le firmware de zilloscope-sdk est flashé sur la carte Waveshare et tourne sur les 3 dalles reçues (rangée du haut).
 
 Ce dépôt couvre le matériel : études, fiches des composants, boîtier, montage. Le logiciel est ailleurs (ci-dessous).
 Chaque document existe en anglais et en français (`docs/fr/`, `README.fr.md`).
