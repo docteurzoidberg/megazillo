@@ -1,0 +1,1699 @@
+<meta charset="utf-8">
+<title>Megazillo Animation Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one column. The device hangs on a dark wall, the control desk sits below it, then the spec card. */
+:root {
+  color-scheme: dark;
+  --wall: #17181a;
+  --wall-2: #1f211c;
+  --desk: #23251e;
+  --desk-edge: #383b2e;
+  --ink: #e9e4cc;
+  --muted: #aaa58b;
+  --dim: #75725f;
+  --khaki-hi: #a89f6c;
+  --khaki: #887f53;
+  --khaki-lo: #5d573a;
+  --amber: #f2a93b;
+  --amber-ink: #1d1407;
+  --phosphor: #86f5a6;
+  --screen: #060705;
+  --font-display: Bahnschrift, "DIN Alternate", "DIN Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--wall); }
+body {
+  margin: 0;
+  background: radial-gradient(120% 80% at 50% 0%, var(--wall-2) 0%, var(--wall) 60%) fixed, var(--wall);
+  color: var(--ink);
+  font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+.page { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px; }
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+header.top h1 {
+  margin: 0; font: 600 clamp(22px, 3.4vw, 32px)/1.1 var(--font-display);
+  letter-spacing: 0.06em; text-transform: uppercase; text-wrap: balance;
+}
+header.top h1 span { color: var(--amber); }
+header.top p { margin: 0; color: var(--muted); font: 12.5px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---- the device ---- */
+.device { position: relative; }
+.bezel {
+  position: relative;
+  border-radius: clamp(14px, 2.6vw, 30px);
+  padding: clamp(10px, 2.4vw, 30px) clamp(10px, 2.4vw, 30px) clamp(26px, 3.6vw, 44px);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 18%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.22)),
+    linear-gradient(90deg, var(--khaki-lo), var(--khaki) 6%, var(--khaki-hi) 50%, var(--khaki) 94%, var(--khaki-lo));
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.18),
+    inset 0 -3px 0 rgba(0,0,0,0.25),
+    0 24px 50px rgba(0,0,0,0.55),
+    0 4px 10px rgba(0,0,0,0.4);
+}
+.screen {
+  position: relative; background: var(--screen); border-radius: 5px; line-height: 0;
+  box-shadow: inset 0 0 0 2px #2a2819, inset 0 4px 10px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.15);
+  display: flex; justify-content: center; align-items: center; overflow: hidden;
+}
+#led { display: block; width: 100%; height: auto; }
+.smoke {
+  position: absolute; inset: 0; pointer-events: none; border-radius: 5px;
+  background:
+    linear-gradient(112deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 28%, rgba(255,255,255,0) 42%),
+    radial-gradient(130% 160% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%);
+}
+.screen.raw .smoke { display: none; }
+.plate {
+  position: absolute; left: 0; right: 0; bottom: clamp(6px, 1vw, 12px);
+  display: flex; justify-content: space-between; gap: 12px;
+  padding-inline: clamp(14px, 3vw, 36px);
+  font: 600 clamp(9px, 1.1vw, 12px)/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(35, 32, 18, 0.78); text-shadow: 0 1px 0 rgba(255,255,255,0.18);
+  white-space: nowrap; overflow: hidden;
+}
+.replay {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font: 600 13px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--amber); color: var(--amber-ink); border: 0; border-radius: 3px; padding: 11px 16px; cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(242,169,59,0.18);
+}
+
+/* ---- control desk ---- */
+.desk {
+  background: var(--desk); border: 1px solid var(--desk-edge); border-radius: 10px;
+  padding: 16px clamp(14px, 2vw, 22px); display: grid; gap: 14px;
+}
+.groups { display: flex; flex-wrap: wrap; gap: 14px 26px; }
+.group { display: grid; gap: 7px; min-width: 0; }
+.label {
+  font: 600 11px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button.chip, button.ctl {
+  font: 600 13px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); background: #2d3026; border: 1px solid #44483a; border-radius: 4px;
+  padding: 9px 12px; cursor: pointer; min-height: 36px;
+}
+button.chip:hover, button.ctl:hover { border-color: var(--khaki-hi); }
+button.chip[aria-pressed="true"], button.ctl[aria-pressed="true"] {
+  background: var(--amber); color: var(--amber-ink); border-color: var(--amber);
+}
+button:focus-visible, input:focus-visible { outline: 2px solid var(--phosphor); outline-offset: 2px; }
+.transport { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 22px; padding-top: 12px; border-top: 1px dashed #3d4033; }
+.toggle { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font: 600 13px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; min-height: 36px; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--amber); }
+.readout {
+  margin-left: auto; font: 12px/1.4 var(--font-mono); color: var(--phosphor); font-variant-numeric: tabular-nums;
+  background: #0d0f0b; border: 1px solid #33372b; border-radius: 4px; padding: 8px 10px; white-space: nowrap;
+}
+
+/* ---- spec card ---- */
+.card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px 34px; }
+.card h2 { margin: 0 0 6px; font: 600 24px/1.15 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; text-wrap: balance; }
+.card h2 small { font: 12px/1 var(--font-mono); color: var(--amber); letter-spacing: 0.14em; margin-left: 10px; vertical-align: middle; }
+.card p { margin: 0; max-width: 64ch; color: var(--ink); }
+.card dl { margin: 0; display: grid; gap: 12px; }
+.card dt { font: 600 11px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); margin-bottom: 5px; }
+.card dd { margin: 0; color: var(--muted); font-size: 14px; max-width: 64ch; }
+.card code { font: 12.5px var(--font-mono); color: var(--ink); }
+.note { color: var(--dim); font-size: 13px; margin: 0; max-width: 90ch; }
+@media (max-width: 760px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .readout { margin-left: 0; }
+}
+</style>
+
+<div class="page">
+  <header class="top">
+    <h1>Megazillo <span>Animation Lab</span></h1>
+    <p>6 × HUB75 P2.5 · 192 × 64 px · 480 × 160 mm · 30 fps</p>
+  </header>
+
+  <div class="device">
+    <div class="bezel">
+      <div class="screen" id="screen">
+        <canvas id="led" width="192" height="64" aria-label="Simulated LED matrix display"></canvas>
+        <div class="smoke"></div>
+        <button class="replay" id="replayOverlay" hidden>Replay splash</button>
+      </div>
+      <div class="plate"><span>Megazillo</span><span>6 × 64×32 · P2.5</span></div>
+    </div>
+  </div>
+
+  <section class="desk" aria-label="Controls">
+    <div class="groups" id="groups"></div>
+    <div class="transport">
+      <div class="group">
+        <span class="label">Playback</span>
+        <div class="chips">
+          <button class="ctl" id="play" aria-pressed="true">Pause</button>
+          <button class="ctl" id="restart">Restart</button>
+        </div>
+      </div>
+      <div class="group">
+        <span class="label">Speed</span>
+        <div class="chips" id="speeds">
+          <button class="ctl" data-speed="0.5" aria-pressed="false">0.5×</button>
+          <button class="ctl" data-speed="1" aria-pressed="true">1×</button>
+          <button class="ctl" data-speed="2" aria-pressed="false">2×</button>
+        </div>
+      </div>
+      <div class="group" id="fireOpts" hidden>
+        <span class="label">Fire block size</span>
+        <div class="chips" id="fireBlocks">
+          <button class="ctl" data-block="1" aria-pressed="false">1× · 192×64</button>
+          <button class="ctl" data-block="2" aria-pressed="true">2× · 96×32</button>
+          <button class="ctl" data-block="4" aria-pressed="false">4× · 48×16</button>
+        </div>
+      </div>
+      <label class="toggle" for="raw"><input type="checkbox" id="raw"> Raw pixels</label>
+      <div class="readout" id="readout" aria-live="off">render — ms · 30 fps</div>
+    </div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <div>
+      <h2 id="capTitle">Boot</h2>
+      <p id="capBlurb"></p>
+    </div>
+    <dl>
+      <div><dt>Parameters</dt><dd id="capParams"></dd></div>
+      <div><dt>Porting notes</dt><dd id="capPort"></dd></div>
+    </dl>
+  </section>
+  <p class="note">Each animation writes a 192 × 64 RGB888 framebuffer pixel by pixel; the canvas only displays that buffer.
+    Render time is the JavaScript cost in this browser, measured per frame; it is a relative indication, not the ESP32-S3 cost.
+    Seeded xorshift32, so every run of an animation is identical.</p>
+</div>
+
+<script id="engine">
+"use strict";
+/* =====================================================================
+ * Megazillo animation engine (portable core).
+ * Rules: every animation writes its own 192x64 RGB888 framebuffer pixel by
+ * pixel. No canvas drawing, no Math.random, no per-frame allocation.
+ * Interface: { name, start(fb, rng), render(fb, nowMs, dtMs, rng) }
+ * nowMs = time since start() in ms, dtMs = time since the previous frame.
+ * ===================================================================== */
+const W = 192, H = 64, FB_SIZE = W * H * 3;
+
+/* ---------- RNG: xorshift32, identical to the C version ---------- */
+class XorShift32 {
+  constructor(seed) { this.s = (seed >>> 0) || 0x9E3779B9; }
+  next() { let x = this.s | 0; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; this.s = x >>> 0; return this.s; }
+  below(n) { return this.next() % n; }                              // integer in [0, n)
+  range(a, b) { return a + (this.next() / 4294967296) * (b - a); }  // float in [a, b)
+}
+
+/* ---------- lookup tables ---------- */
+// 256 entries per turn. isin(i) takes an integer phase; float phases are truncated with |0.
+const SIN = new Float32Array(256);
+const SIN8 = new Int8Array(256);            // integer sine, -127..127, for integer-only effects
+for (let i = 0; i < 256; i++) { SIN[i] = Math.sin(i * Math.PI / 128); SIN8[i] = Math.round(SIN[i] * 127); }
+function isin(a) { return SIN[a & 255]; }
+function icos(a) { return SIN[(a + 64) & 255]; }
+
+// 8x8 ordered dither matrix (values 0..63), used for dissolves.
+const BAYER8 = new Uint8Array([0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,
+  3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21]);
+
+// Legacy Zillominee palette (multicolour line).
+const LEGACY = [[0xa2,0x71,0xff],[0xff,0x61,0xb2],[0x61,0xd3,0xe3],[0x71,0xe3,0x92],[0xeb,0xd3,0x20],[0xff,0x79,0x30],[0xa2,0x30,0x00]];
+
+// Build-time helper: gradient LUT of n entries from stops [[pos 0..1, r, g, b], ...].
+function buildGradient(stops, n) {
+  const lut = new Uint8Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const p = n > 1 ? i / (n - 1) : 0;
+    let k = 0;
+    while (k < stops.length - 2 && p > stops[k + 1][0]) k++;
+    const a = stops[k], b = stops[k + 1];
+    const t = Math.min(1, Math.max(0, (p - a[0]) / ((b[0] - a[0]) || 1)));
+    for (let c = 0; c < 3; c++) lut[i * 3 + c] = Math.round(a[c + 1] + (b[c + 1] - a[c + 1]) * t);
+  }
+  return lut;
+}
+
+/* ---------- pixel helpers ---------- */
+function setPixel(fb, x, y, r, g, b) {
+  if (x < 0 || y < 0 || x >= W || y >= H) return;
+  const i = ((y | 0) * W + (x | 0)) * 3;
+  fb[i] = r; fb[i + 1] = g; fb[i + 2] = b;
+}
+function addPixel(fb, x, y, r, g, b) {             // saturating additive blend
+  if (x < 0 || y < 0 || x >= W || y >= H) return;
+  const i = ((y | 0) * W + (x | 0)) * 3;
+  let v = fb[i] + r; fb[i] = v > 255 ? 255 : v;
+  v = fb[i + 1] + g; fb[i + 1] = v > 255 ? 255 : v;
+  v = fb[i + 2] + b; fb[i + 2] = v > 255 ? 255 : v;
+}
+function maxPixel(fb, x, y, r, g, b) {             // per-channel max (idempotent overlay)
+  if (x < 0 || y < 0 || x >= W || y >= H) return;
+  const i = ((y | 0) * W + (x | 0)) * 3;
+  if (r > fb[i]) fb[i] = r;
+  if (g > fb[i + 1]) fb[i + 1] = g;
+  if (b > fb[i + 2]) fb[i + 2] = b;
+}
+// mode: 0 = set, 1 = add, 2 = max
+function plot(fb, x, y, r, g, b, mode) {
+  if (mode === 1) addPixel(fb, x, y, r, g, b); else if (mode === 2) maxPixel(fb, x, y, r, g, b); else setPixel(fb, x, y, r, g, b);
+}
+function fillRect(fb, x, y, w, h, r, g, b) {
+  let x0 = x | 0, y0 = y | 0, x1 = x0 + (w | 0), y1 = y0 + (h | 0);
+  if (x0 < 0) x0 = 0; if (y0 < 0) y0 = 0; if (x1 > W) x1 = W; if (y1 > H) y1 = H;
+  for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { const i = (yy * W + xx) * 3; fb[i] = r; fb[i + 1] = g; fb[i + 2] = b; }
+}
+function drawLine(fb, x0, y0, x1, y1, r, g, b, mode) {   // Bresenham
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+  let err = dx + dy;
+  for (let n = 0; n < 512; n++) {
+    plot(fb, x0, y0, r, g, b, mode);
+    if (x0 === x1 && y0 === y1) break;
+    const e2 = 2 * err;
+    if (e2 >= dy) { err += dy; x0 += sx; }
+    if (e2 <= dx) { err += dx; y0 += sy; }
+  }
+}
+function drawCircle(fb, cx, cy, rad, r, g, b, mode) {     // midpoint circle outline
+  cx = Math.round(cx); cy = Math.round(cy);
+  let x = rad, y = 0, err = 1 - rad;
+  while (x >= y) {
+    plot(fb, cx + x, cy + y, r, g, b, mode); plot(fb, cx - x, cy + y, r, g, b, mode);
+    plot(fb, cx + x, cy - y, r, g, b, mode); plot(fb, cx - x, cy - y, r, g, b, mode);
+    if (x !== y) {
+      plot(fb, cx + y, cy + x, r, g, b, mode); plot(fb, cx - y, cy + x, r, g, b, mode);
+      plot(fb, cx + y, cy - x, r, g, b, mode); plot(fb, cx - y, cy - x, r, g, b, mode);
+    }
+    y++;
+    if (err < 0) err += 2 * y + 1; else { x--; err += 2 * (y - x) + 1; }
+  }
+}
+function fillCircle(fb, cx, cy, rad, r, g, b, mode) {
+  cx = Math.round(cx); cy = Math.round(cy);
+  const r2 = rad * rad + rad;
+  for (let dy = -rad; dy <= rad; dy++) {
+    let dx = rad;
+    while (dx > 0 && dx * dx + dy * dy > r2) dx--;
+    for (let x = -dx; x <= dx; x++) plot(fb, cx + x, cy + dy, r, g, b, mode);
+  }
+}
+
+/* ---------- sprites: strings + colour map, '.' = transparent ---------- */
+function makeSprite(rows, colors) {
+  const h = rows.length, w = rows[0].length, keys = Object.keys(colors);
+  const data = new Uint8Array(w * h), pal = new Uint8Array(keys.length * 3);
+  keys.forEach((k, i) => { pal[i * 3] = colors[k][0]; pal[i * 3 + 1] = colors[k][1]; pal[i * 3 + 2] = colors[k][2]; });
+  for (let y = 0; y < h; y++) {
+    if (rows[y].length !== w) throw new Error("sprite row " + y + " is " + rows[y].length + " wide, expected " + w + ": " + rows[y]);
+    for (let x = 0; x < w; x++) {
+      const ch = rows[y][x];
+      if (ch === ".") continue;
+      const k = keys.indexOf(ch);
+      if (k < 0) throw new Error("sprite colour '" + ch + "' not in palette");
+      data[y * w + x] = k + 1;
+    }
+  }
+  return { w, h, data, pal, keys };
+}
+// Alternate palette with the same key order (colour variants).
+function makePalette(spr, colors) {
+  const pal = new Uint8Array(spr.keys.length * 3);
+  spr.keys.forEach((k, i) => { const c = colors[k] || [spr.pal[i * 3], spr.pal[i * 3 + 1], spr.pal[i * 3 + 2]]; pal[i * 3] = c[0]; pal[i * 3 + 1] = c[1]; pal[i * 3 + 2] = c[2]; });
+  return pal;
+}
+function blitSprite(fb, spr, x, y, flipX, pal) {
+  pal = pal || spr.pal; x = Math.round(x); y = Math.round(y);
+  const w = spr.w, d = spr.data;
+  for (let sy = 0; sy < spr.h; sy++) for (let sx = 0; sx < w; sx++) {
+    const v = d[sy * w + sx]; if (!v) continue;
+    const c = (v - 1) * 3;
+    setPixel(fb, x + (flipX ? w - 1 - sx : sx), y + sy, pal[c], pal[c + 1], pal[c + 2]);
+  }
+}
+// Nearest-neighbour scaled blit (squash and stretch).
+function blitSpriteScaled(fb, spr, x, y, dw, dh, flipX, pal) {
+  pal = pal || spr.pal; x = Math.round(x); y = Math.round(y);
+  for (let ty = 0; ty < dh; ty++) {
+    const sy = (ty * spr.h / dh) | 0;
+    for (let tx = 0; tx < dw; tx++) {
+      let sx = (tx * spr.w / dw) | 0; if (flipX) sx = spr.w - 1 - sx;
+      const v = spr.data[sy * spr.w + sx]; if (!v) continue;
+      const c = (v - 1) * 3;
+      setPixel(fb, x + tx, y + ty, pal[c], pal[c + 1], pal[c + 2]);
+    }
+  }
+}
+
+/* ---------- text: 5x7 bitmap font, 6 px advance ----------
+ * drawText is the only function that reads font data; the firmware swaps it
+ * for PressStart2P / pixelmix 8 px. buf is a framebuffer (channels = 3) or a
+ * one-byte mask (channels = 1, value = r). sx, sy = integer pixel scale. */
+const FONT_CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.:-!/%><_?+=#*'()";
+const FONT_DATA = new Uint8Array([
+  0,0,0,0,0,0,0,
+  0x0E,0x11,0x11,0x11,0x1F,0x11,0x11, 0x1E,0x11,0x11,0x1E,0x11,0x11,0x1E, 0x0E,0x11,0x10,0x10,0x10,0x11,0x0E,
+  0x1C,0x12,0x11,0x11,0x11,0x12,0x1C, 0x1F,0x10,0x10,0x1E,0x10,0x10,0x1F, 0x1F,0x10,0x10,0x1E,0x10,0x10,0x10,
+  0x0E,0x11,0x10,0x17,0x11,0x11,0x0F, 0x11,0x11,0x11,0x1F,0x11,0x11,0x11, 0x0E,0x04,0x04,0x04,0x04,0x04,0x0E,
+  0x07,0x02,0x02,0x02,0x02,0x12,0x0C, 0x11,0x12,0x14,0x18,0x14,0x12,0x11, 0x10,0x10,0x10,0x10,0x10,0x10,0x1F,
+  0x11,0x1B,0x15,0x15,0x11,0x11,0x11, 0x11,0x11,0x19,0x15,0x13,0x11,0x11, 0x0E,0x11,0x11,0x11,0x11,0x11,0x0E,
+  0x1E,0x11,0x11,0x1E,0x10,0x10,0x10, 0x0E,0x11,0x11,0x11,0x15,0x12,0x0D, 0x1E,0x11,0x11,0x1E,0x14,0x12,0x11,
+  0x0F,0x10,0x10,0x0E,0x01,0x01,0x1E, 0x1F,0x04,0x04,0x04,0x04,0x04,0x04, 0x11,0x11,0x11,0x11,0x11,0x11,0x0E,
+  0x11,0x11,0x11,0x11,0x11,0x0A,0x04, 0x11,0x11,0x11,0x15,0x15,0x15,0x0A, 0x11,0x11,0x0A,0x04,0x0A,0x11,0x11,
+  0x11,0x11,0x11,0x0A,0x04,0x04,0x04, 0x1F,0x01,0x02,0x04,0x08,0x10,0x1F,
+  0x0E,0x11,0x13,0x15,0x19,0x11,0x0E, 0x04,0x0C,0x04,0x04,0x04,0x04,0x0E, 0x0E,0x11,0x01,0x02,0x04,0x08,0x1F,
+  0x1F,0x02,0x04,0x02,0x01,0x11,0x0E, 0x02,0x06,0x0A,0x12,0x1F,0x02,0x02, 0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E,
+  0x06,0x08,0x10,0x1E,0x11,0x11,0x0E, 0x1F,0x01,0x02,0x04,0x08,0x08,0x08, 0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E,
+  0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C,
+  0,0,0,0,0,0x0C,0x0C, 0,0x0C,0x0C,0,0x0C,0x0C,0, 0,0,0,0x1F,0,0,0, 0x04,0x04,0x04,0x04,0x04,0,0x04,
+  0,0x01,0x02,0x04,0x08,0x10,0, 0x18,0x19,0x02,0x04,0x08,0x13,0x03, 0x08,0x04,0x02,0x01,0x02,0x04,0x08,
+  0x02,0x04,0x08,0x10,0x08,0x04,0x02, 0,0,0,0,0,0,0x1F, 0x0E,0x11,0x01,0x02,0x04,0,0x04,
+  0,0x04,0x04,0x1F,0x04,0x04,0, 0,0,0x1F,0,0x1F,0,0, 0x0A,0x0A,0x1F,0x0A,0x1F,0x0A,0x0A,
+  0,0x04,0x15,0x0E,0x15,0x04,0, 0x0C,0x04,0x08,0,0,0,0, 0x02,0x04,0x08,0x08,0x08,0x04,0x02,
+  0x08,0x04,0x02,0x02,0x02,0x04,0x08
+]);
+const FONT_ADV = 6;
+const FONT_INDEX = new Int16Array(128).fill(-1);
+for (let i = 0; i < FONT_CHARS.length; i++) FONT_INDEX[FONT_CHARS.charCodeAt(i)] = i;
+function textWidth(str, sx) { sx = sx || 1; return str.length ? str.length * FONT_ADV * sx - sx : 0; }
+function drawText(buf, channels, x, y, str, r, g, b, sx, sy) {
+  sx = sx || 1; sy = sy || sx; x = Math.round(x); y = Math.round(y);
+  let cx = x;
+  for (let n = 0; n < str.length; n++) {
+    let code = str.charCodeAt(n);
+    if (code >= 97 && code <= 122) code -= 32;
+    const gi = code < 128 ? FONT_INDEX[code] : -1;
+    if (gi > 0) {
+      for (let row = 0; row < 7; row++) {
+        const bits = FONT_DATA[gi * 7 + row];
+        if (!bits) continue;
+        for (let col = 0; col < 5; col++) {
+          if (!(bits & (16 >> col))) continue;
+          for (let yy = 0; yy < sy; yy++) for (let xx = 0; xx < sx; xx++) {
+            const px = cx + col * sx + xx, py = y + row * sy + yy;
+            if (px < 0 || py < 0 || px >= W || py >= H) continue;
+            if (channels === 1) buf[py * W + px] = r;
+            else { const i = (py * W + px) * 3; buf[i] = r; buf[i + 1] = g; buf[i + 2] = b; }
+          }
+        }
+      }
+    }
+    cx += FONT_ADV * sx;
+  }
+  return cx;   // x after the last advance
+}
+
+/* ---------- shared sprites ---------- */
+const BLORB_COLORS = { h: [150,255,150], g: [60,200,80], d: [20,110,40], w: [255,255,255], k: [10,20,10], m: [10,60,20] };
+const BLORB = makeSprite([
+  "....hhhh....",
+  "..hhggggdd..",
+  ".hggwwwwggd.",
+  ".hgwwwwwwgd.",
+  "hggwwkkwwggd",
+  "hggwwkkwwggd",
+  "hgggwwwwgggd",
+  ".gggggggggd.",
+  ".gggmmmmggd.",
+  "..dd....dd..",
+], BLORB_COLORS);
+const BLORB_BLINK = makeSprite([
+  "....hhhh....",
+  "..hhggggdd..",
+  ".hggggggggd.",
+  ".hggggggggd.",
+  "hggkkkkkkggd",
+  "hgggggggggdd",
+  "hgggggggggdd",
+  ".gggggggggd.",
+  ".gggmmmmggd.",
+  "..dd....dd..",
+], BLORB_COLORS);
+const BLORB_GOLD = makePalette(BLORB, { h: [255,240,150], g: [235,185,30], d: [150,90,10], m: [90,50,0] });
+const PIP_A = makeSprite(["..hhh..", ".hgggd.", "hgwkggd", "hgggggd", ".ggggd.", ".d...d."], BLORB_COLORS);
+const PIP_B = makeSprite(["..hhh..", ".hgggd.", "hgwkggd", "hgggggd", ".ggggd.", "..d.d.."], BLORB_COLORS);
+
+/* =====================================================================
+ * BOOT: radar scope + status terminal, loops until the firmware is ready.
+ * ===================================================================== */
+const PHOS_LUT = new Uint8Array(256 * 3);
+for (let v = 0; v < 256; v++) {
+  PHOS_LUT[v * 3] = Math.min(255, (v * v / 420) | 0);
+  PHOS_LUT[v * 3 + 1] = 10 + ((v * 0.94) | 0);
+  PHOS_LUT[v * 3 + 2] = 4 + ((v * 0.4) | 0);
+}
+class BootAnim {
+  constructor() {
+    this.name = "boot"; this.title = "Boot";
+    this.blurb = "Radar scope on the left with a phosphor sweep and moving contacts; on the right a status terminal: the device name, a BOOT tag, the status line set by the firmware (CONNECTING, then SYNCING TIME), elapsed time, a searching signal meter and a bouncing comet on a segmented bar. A tiny alien patrols the panel and the old Zillominee multicolour line scrolls along the bottom edge.";
+    this.params = "Sweep 1 turn / 3 s, phosphor fade ~1.6 s, 6 contacts. Comet bar 20 segments, ping-pong 2.4 s. Bottom line 6 px colour bands, 30 px/s. Set <code>status</code> (string) from the firmware; this page alternates CONNECTING / SYNCING TIME every 6 s.";
+    this.port = "uint8 phosphor buffer 63×63 (3.9 kB), decay by integer subtraction. Sweep: 3–4 rays/frame from the 256-entry sine table, 28 px each. Circle test per radar pixel is integer (dx²+dy²). ~4 k pixel writes/frame, no trig at runtime.";
+    this.phos = new Uint8Array(63 * 63);
+    this.blipA = new Uint8Array(6); this.blipR = new Uint8Array(6); this.blipV = new Uint8Array(6);
+    this.status = "CONNECTING";
+  }
+  start(fb, rng) {
+    this.phos.fill(0); this.angle = 0; this.decayAcc = 0; this.wx = 176; this.wdir = -1;
+    for (let i = 0; i < 6; i++) { this.blipA[i] = rng.below(256); this.blipR[i] = 6 + rng.below(20); this.blipV[i] = 0; }
+    fb.fill(0);
+  }
+  render(fb, now, dt, rng) {
+    fb.fill(0);
+    const RC = 31, RR = 28, RS = 63, phos = this.phos;
+    // phosphor decay (integer, time based)
+    this.decayAcc += dt * 0.16;
+    let dec = this.decayAcc | 0; this.decayAcc -= dec; if (dec > 255) dec = 255;
+    if (dec > 0) for (let i = 0; i < phos.length; i++) { const v = phos[i] - dec; phos[i] = v < 0 ? 0 : v; }
+    for (let b = 0; b < 6; b++) { const v = this.blipV[b] - dec; this.blipV[b] = v < 0 ? 0 : v; }
+    // sweep: one ray per integer angle step crossed this frame
+    const prevA = this.angle; this.angle += dt * 256 / 3000;
+    const steps = Math.min(64, (this.angle | 0) - (prevA | 0));
+    for (let k = 1; k <= steps; k++) {
+      const a = ((prevA | 0) + k) & 255, c = icos(a), s = isin(a);
+      for (let r = 2; r <= RR; r++) phos[((RC + s * r + 0.5) | 0) * RS + ((RC + c * r + 0.5) | 0)] = 255;
+      for (let b = 0; b < 6; b++) {
+        if (this.blipA[b] !== a) continue;
+        if (rng.below(5) === 0) { this.blipA[b] = rng.below(256); this.blipR[b] = 6 + rng.below(20); }
+        else { this.blipV[b] = 255; this.blipA[b] = (a + rng.below(3) - 1) & 255; }
+      }
+    }
+    if (this.angle >= 256) this.angle -= 256;
+    // scope disc
+    for (let y = 0; y < RS; y++) {
+      const dy = y - RC;
+      for (let x = 0; x < RS; x++) {
+        const dx = x - RC;
+        if (dx * dx + dy * dy > RR * RR) continue;
+        const j = phos[y * RS + x] * 3;
+        setPixel(fb, x, y, PHOS_LUT[j], PHOS_LUT[j + 1], PHOS_LUT[j + 2]);
+      }
+    }
+    for (let a = 0; a < 256; a += 2) setPixel(fb, RC + icos(a) * 29 + 0.5, RC + isin(a) * 29 + 0.5, 120, 110, 64);
+    for (let a = 0; a < 256; a += 8) {
+      maxPixel(fb, RC + icos(a) * 19 + 0.5, RC + isin(a) * 19 + 0.5, 30, 110, 60);
+      maxPixel(fb, RC + icos(a + 4) * 10 + 0.5, RC + isin(a + 4) * 10 + 0.5, 30, 110, 60);
+    }
+    for (let a = 0; a < 256; a += 16) setPixel(fb, RC + icos(a) * 31 + 0.5, RC + isin(a) * 31 + 0.5, 150, 138, 80);
+    for (let i = -RR; i <= RR; i += 3) { maxPixel(fb, RC + i, RC, 24, 80, 44); maxPixel(fb, RC, RC + i, 24, 80, 44); }
+    for (let b = 0; b < 6; b++) {
+      const v = this.blipV[b]; if (!v) continue;
+      const bx = (RC + icos(this.blipA[b]) * this.blipR[b] + 0.5) | 0, by = (RC + isin(this.blipA[b]) * this.blipR[b] + 0.5) | 0;
+      const r = (v * 0.95) | 0, g = v, bb = (v * 0.35) | 0;
+      addPixel(fb, bx, by, r, g, bb); addPixel(fb, bx + 1, by, r, g, bb); addPixel(fb, bx, by + 1, r, g, bb); addPixel(fb, bx + 1, by + 1, r, g, bb);
+    }
+    setPixel(fb, RC, RC, 200, 255, 200);
+
+    // terminal panel
+    const X0 = 68;
+    drawText(fb, 3, X0, 2, "MEGAZILLO", 255, 176, 48);
+    fillRect(fb, 160, 1, 31, 9, 255, 176, 48);
+    drawText(fb, 3, 164, 2, "BOOT", 28, 16, 0);
+    if (((now / 500) | 0) & 1) fillRect(fb, 153, 4, 3, 3, 255, 40, 20); else fillRect(fb, 153, 4, 3, 3, 70, 10, 5);
+    for (let x = X0; x < 190; x += 2) setPixel(fb, x, 12, 110, 100, 58);
+    let ex = drawText(fb, 3, X0, 16, "> " + this.status, 110, 255, 150);
+    const dots = ((now / 350) | 0) % 4;
+    for (let i = 0; i < dots; i++) fillRect(fb, ex + i * 4, 21, 2, 2, 110, 255, 150);
+    if (((now / 450) | 0) & 1) fillRect(fb, ex + 13, 16, 5, 7, 110, 255, 150);
+    const secs = (now / 1000) | 0, mm = ((secs / 60) | 0) % 100, ss = secs % 60;
+    drawText(fb, 3, X0, 28, "T+" + (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss, 50, 170, 90);
+    drawText(fb, 3, 122, 28, "LINK", 50, 170, 90);
+    const level = ((now / 260) | 0) % 7;
+    for (let i = 0; i < 5; i++) {
+      const bh = 2 + i * 2, lit = i < level;
+      fillRect(fb, 162 + i * 6, 36 - bh, 4, bh, lit ? 255 : 46, lit ? 176 : 40, lit ? 48 : 20);
+    }
+    // segmented progress bar with a bouncing comet in the legacy colours
+    let p = (now % 2400) / 1200; if (p > 1) p = 2 - p;
+    const pos = p * 19;
+    for (let i = 0; i < 20; i++) {
+      const d = Math.abs(i - pos);
+      const k = d < 3.5 ? 1 - d / 3.5 : 0;
+      const c = LEGACY[i % 7];
+      const r = 26 + (c[0] - 26) * k, g = 24 + (c[1] - 24) * k, b = 16 + (c[2] - 16) * k;
+      fillRect(fb, 69 + i * 6, 41, 5, 5, r | 0, g | 0, b | 0);
+    }
+    // patrolling alien
+    this.wx += this.wdir * dt * 0.012;
+    if (this.wx < 68) { this.wx = 68; this.wdir = 1; }
+    if (this.wx > 183) { this.wx = 183; this.wdir = -1; }
+    const step = ((now / 180) | 0) & 1;
+    blitSprite(fb, step ? PIP_A : PIP_B, this.wx, 52 - step, this.wdir < 0);
+    // legacy multicolour line
+    const off = (now * 0.03) | 0;
+    for (let x = 0; x < W; x++) {
+      const c = LEGACY[(((x + off) / 6) | 0) % 7];
+      setPixel(fb, x, 62, c[0], c[1], c[2]);
+      setPixel(fb, x, 63, c[0] >> 1, c[1] >> 1, c[2] >> 1);
+    }
+  }
+}
+
+/* =====================================================================
+ * SPLASH: one shot, 5.6 s. CRT power-on, letters stomp in, atomic sweep.
+ * ===================================================================== */
+const TITLE_GRAD = buildGradient([[0, 255, 240, 150], [0.35, 255, 176, 40], [0.75, 235, 90, 20], [1, 170, 40, 10]], 28);
+class SplashAnim {
+  constructor() {
+    this.name = "splash"; this.title = "Splash"; this.durationMs = 5600;
+    this.blurb = "Plays once after boot. A CRT power-on line opens the screen, then the nine letters of MEGAZILLO drop one by one and land like kaiju footsteps: each impact shakes the screen and kicks up dust. A ruler-like ground line extends under the title, a cyan atomic wave runs through the letters throwing sparks, the tagline types out and the whole frame dissolves through an ordered dither.";
+    this.params = "Total 5.6 s: CRT 0–0.45 s, letters every 120 ms with 260 ms gravity drop, wave 1.9–3.0 s, tagline 2.9–3.7 s, dissolve 4.9–5.6 s. Title = 5×7 font at 3×4 scale (15×28 px glyphs), shadow offset (1,1). <code>done</code> becomes true at the end.";
+    this.port = "Title rendered into a uint8 mask (12 kB, letter index per pixel) then shaded per row from a 28-entry gradient. 128-particle pool (dust + sparks) in fixed arrays. Dissolve uses the 8×8 Bayer table. With PressStart2P, scale 2×3 gives a similar size. ~13 k mask reads/frame.";
+    this.mask = new Uint8Array(W * H);
+    this.letterY = new Int16Array(9);
+    const P = 128; this.P = P;
+    this.px = new Float32Array(P); this.py = new Float32Array(P); this.vx = new Float32Array(P); this.vy = new Float32Array(P);
+    this.life = new Float32Array(P); this.maxLife = new Float32Array(P); this.kind = new Uint8Array(P);
+  }
+  start(fb, rng) { fb.fill(0); this.landed = 0; this.shake = 0; this.life.fill(0); this.done = false; }
+  spawn(x, y, vx, vy, lifeMs, kind) {
+    for (let i = 0; i < this.P; i++) {
+      if (this.life[i] > 0) continue;
+      this.px[i] = x; this.py[i] = y; this.vx[i] = vx; this.vy[i] = vy; this.life[i] = lifeMs; this.maxLife[i] = lifeMs; this.kind[i] = kind;
+      return;
+    }
+  }
+  render(fb, now, dt, rng) {
+    fb.fill(0);
+    if (now >= this.durationMs) { this.done = true; return; }
+    if (now < 450) {                         // CRT power-on
+      if (now < 180) {
+        const half = (now / 180) * 96;
+        for (let x = (96 - half) | 0; x < 96 + half; x++) {
+          setPixel(fb, x, 31, 255, 255, 235); setPixel(fb, x, 32, 255, 255, 235);
+          setPixel(fb, x, 30, 80, 80, 70); setPixel(fb, x, 33, 80, 80, 70);
+        }
+      } else {
+        const u = (now - 180) / 270, half = 1 + u * 31;
+        for (let y = 0; y < H; y++) {
+          const d = Math.abs(y - 31.5);
+          if (d > half) continue;
+          const v = (230 * (1 - u) * (1 - d / (half + 1))) | 0;
+          for (let x = 0; x < W; x++) setPixel(fb, x, y, v, v, (v * 0.9) | 0);
+        }
+      }
+      return;
+    }
+    const TITLE = "MEGAZILLO", X0 = 16, Y0 = 6, ADV = 18;
+    const mask = this.mask; mask.fill(0);
+    for (let i = 0; i < 9; i++) {
+      const s = 450 + i * 120;
+      if (now < s) { this.letterY[i] = -100; continue; }
+      let u = (now - s) / 260; if (u > 1) u = 1;
+      const y = Math.round(Y0 - 46 + 46 * u * u);
+      this.letterY[i] = y;
+      if (u >= 1 && !(this.landed & (1 << i))) {
+        this.landed |= 1 << i; this.shake = 2.6;
+        for (let k = 0; k < 10; k++) {
+          const dir = k & 1 ? 1 : -1;
+          this.spawn(X0 + i * ADV + rng.below(15), Y0 + 27, dir * (10 + rng.below(30)), -(6 + rng.below(22)), 500 + rng.below(400), 0);
+        }
+      }
+      drawText(mask, 1, X0 + i * ADV, y, TITLE[i], i + 1, 0, 0, 3, 4);
+    }
+    let ox = 0, oy = 0;
+    if (this.shake > 0) {
+      this.shake -= dt * 0.01;
+      if (this.shake > 0) { oy = (rng.next() & 1 ? 1 : -1) * Math.ceil(this.shake * 0.6); ox = this.shake > 1.6 ? rng.below(3) - 1 : 0; }
+    }
+    // ground line with ruler ticks
+    if (now > 1700) {
+      const L = Math.min(86, (now - 1700) * 0.25);
+      for (let x = (96 - L) | 0; x < 96 + L; x++) {
+        setPixel(fb, x + ox, 37 + oy, 120, 110, 64);
+        if ((x & 3) === 0) setPixel(fb, x + ox, 38 + oy, 90, 82, 48);
+        if ((x & 15) === 0) setPixel(fb, x + ox, 39 + oy, 90, 82, 48);
+      }
+    }
+    // shadow pass
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (mask[y * W + x]) setPixel(fb, x + 1 + ox, y + 1 + oy, 70, 22, 0);
+    // letter pass with gradient, bevel and the atomic wave
+    const waveOn = now > 1840 && now < 3900;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const m = mask[y * W + x]; if (!m) continue;
+        let ly = y - this.letterY[m - 1]; if (ly < 0) ly = 0; if (ly > 27) ly = 27;
+        let r = TITLE_GRAD[ly * 3], g = TITLE_GRAD[ly * 3 + 1], b = TITLE_GRAD[ly * 3 + 2];
+        if (y === 0 || !mask[(y - 1) * W + x]) { r = Math.min(255, r + 40); g = Math.min(255, g + 50); b = Math.min(255, b + 40); }
+        if (waveOn) {
+          const d = now - (1900 + (x + 20) / 0.232);
+          let k = 0;
+          if (d < 0 && d > -60) k = 1 + d / 60; else if (d >= 0 && d < 900) k = 1 - d / 900;
+          if (k > 0) {
+            r += (150 - r) * k; g += (235 - g) * k; b += (255 - b) * k;
+            if (d >= 0 && d < 120) { const w = (1 - d / 120) * 0.8; r += (255 - r) * w; g += (255 - g) * w; b += (255 - b) * w; }
+          }
+        }
+        setPixel(fb, x + ox, y + oy, r | 0, g | 0, b | 0);
+      }
+    }
+    if (now >= 1900 && now < 3000) {
+      const wx = (-20 + (now - 1900) * 0.232) | 0;
+      for (let k = 0; k < 3; k++) {
+        const sx = wx + rng.below(4), sy = Y0 + rng.below(28);
+        if (sx >= 0 && sx < W && mask[sy * W + sx]) this.spawn(sx, sy, 15 + rng.below(45), -(30 + rng.below(60)), 450 + rng.below(350), 1);
+      }
+    }
+    // particles
+    for (let i = 0; i < this.P; i++) {
+      if (this.life[i] <= 0) continue;
+      this.life[i] -= dt;
+      if (this.life[i] <= 0) continue;
+      const s = dt / 1000;
+      this.vy[i] += (this.kind[i] ? 140 : 50) * s;
+      this.px[i] += this.vx[i] * s; this.py[i] += this.vy[i] * s;
+      const k = this.life[i] / this.maxLife[i];
+      if (this.kind[i]) addPixel(fb, this.px[i] + ox, this.py[i] + oy, (190 * k) | 0, (240 * k) | 0, (255 * k) | 0);
+      else addPixel(fb, this.px[i] + ox, this.py[i] + oy, (130 * k) | 0, (112 * k) | 0, (70 * k) | 0);
+    }
+    // tagline types out
+    if (now > 2900) {
+      const TAG = "12288 PIXELS ONLINE", tx = 39;
+      const n = Math.min(TAG.length, ((now - 2900) / 40) | 0);
+      drawText(fb, 3, tx, 46, TAG.substring(0, n), 200, 190, 130);
+      if (n < TAG.length || (((now / 300) | 0) & 1)) fillRect(fb, tx + n * 6, 46, 5, 7, 255, 255, 255);
+    }
+    // legacy colour bar grows under the tagline
+    if (now > 3700) {
+      const k = Math.min(1, (now - 3700) / 500);
+      for (let i = 0; i < 7; i++) {
+        const c = LEGACY[i], w = Math.round(12 * k);
+        fillRect(fb, 54 + i * 12 + ((12 - w) >> 1), 58, w, 2, c[0], c[1], c[2]);
+      }
+    }
+    // ordered-dither dissolve
+    if (now > 4900) {
+      const th = ((now - 4900) / 700) * 64;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        if (BAYER8[((y & 7) << 3) | (x & 7)] < th) { const i = (y * W + x) * 3; fb[i] = 0; fb[i + 1] = 0; fb[i + 2] = 0; }
+      }
+    }
+  }
+}
+
+/* =====================================================================
+ * FIRE: integer heat propagation ("spread fire"), selectable block size.
+ * ===================================================================== */
+const FIRE_LUT = buildGradient([[0, 0, 0, 0], [0.12, 0, 0, 0], [0.3, 120, 8, 0], [0.5, 220, 50, 0], [0.68, 255, 130, 0], [0.84, 255, 210, 40], [1, 255, 255, 190]], 256);
+// Per block size: decay mask/base (heat lost per simulated row), steps per second.
+const FIRE_CFG = { 1: { mask: 7, base: 1, rate: 40 }, 2: { mask: 15, base: 2, rate: 24 }, 4: { mask: 31, base: 4, rate: 15 } };
+class FireAnim {
+  constructor() {
+    this.name = "fire"; this.title = "Fire";
+    this.blockSize = 2;
+    this.blurb = "Wide bed of flames with tongues that wander, gusts of wind that lean the whole fire left or right, and sparks drifting up. The simulation can run at full resolution or on 2×2 or 4×4 blocks (the Fire block size selector) to compare look and cost.";
+    this.params = "Heat 0–255 in uint8 cells. Per cell per step: one byte of a 32-bit xorshift draw gives decay (base + bits&mask) and drift (2 bits). 1×: 192×64 cells, 40 steps/s; 2×: 96×32, 24 steps/s; 4×: 48×16, 15 steps/s. Seed row = slow integer sine sum + noise. 16 sparks.";
+    this.port = "Integer only, no division. Step = for every cell: average the cell below and a random ±1 neighbour of it (2 reads, add, shift), subtract a random decay, write (gather, so no stale cells). 4 cells per RNG call. Palette: 256×RGB LUT. Frames with no step skip all work (buffer persists). Per frame at 30 fps: 1× ≈ 16.4 k cell updates + 4.1 k RNG + 12.3 k LUT writes; 2× ≈ 2.5 k + 0.6 k + 3.1 k LUT reads expanded to 12.3 k pixel writes; 4× ≈ 0.4 k + 0.1 k + 0.8 k reads → 12.3 k writes (only on frames with a step).";
+    const P = 16; this.P = P;
+    this.ex = new Float32Array(P); this.ey = new Float32Array(P); this.evx = new Float32Array(P); this.evy = new Float32Array(P); this.el = new Float32Array(P);
+    this.heat = new Uint8Array(W * (H + 1));   // allocated for the largest grid
+  }
+  start(fb, rng) {
+    const bs = this.blockSize; this.fw = W / bs; this.fh = H / bs; this.cfg = FIRE_CFG[bs];
+    this.heat.fill(0); this.acc = 0; this.el.fill(0); this.dxTable = new Int8Array(4);
+    fb.fill(0);
+    for (let i = 0; i < 60; i++) this.step(i * 40, rng);   // pre-heat so the first frame is lit
+    this.draw(fb);
+  }
+  step(now, rng) {
+    const fw = this.fw, fh = this.fh, heat = this.heat, mask = this.cfg.mask, base = this.cfg.base, bs = this.blockSize;
+    // seed row (index fh): integer sine sum + noise
+    const p1 = (now >> 4) & 255, p2 = (now >> 3) & 255, row = fh * fw;
+    for (let x = 0; x < fw; x++) {
+      const xs = x * bs;
+      let v = 168 + (SIN8[(xs * 5 + p1) & 255] >> 1) + (SIN8[(xs * 13 - p2) & 255] >> 2) + (rng.next() & 31);
+      heat[row + x] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    // wind: drift table chosen from a slow integer sine
+    const w = SIN8[(now >> 7) & 255], dt = this.dxTable;
+    if (w > 80) { dt[0] = 0; dt[1] = 1; dt[2] = 1; dt[3] = 0; }
+    else if (w < -80) { dt[0] = 0; dt[1] = -1; dt[2] = -1; dt[3] = 0; }
+    else { dt[0] = -1; dt[1] = 0; dt[2] = 1; dt[3] = 0; }
+    // propagate upward (gather): cell (x, y) <- avg(cell (x + drift, y + 1), cell (x, y + 1)) - decay; every cell written once
+    let bits = 0, left = 0;
+    for (let y = 0; y < fh; y++) {
+      const dst = y * fw, src = (y + 1) * fw;
+      for (let x = 0; x < fw; x++) {
+        if (left === 0) { bits = rng.next(); left = 4; }
+        const r = bits & 255; bits >>>= 8; left--;
+        let nx = x + dt[r >> 6]; if (nx < 0) nx += fw; else if (nx >= fw) nx -= fw;
+        const v = ((heat[src + nx] + heat[src + x]) >> 1) - base - (r & mask);
+        heat[dst + x] = v < 0 ? 0 : v;
+      }
+    }
+    // sparks
+    for (let i = 0; i < this.P; i++) {
+      if (this.el[i] <= 0) {
+        if ((rng.next() & 63) < 3) { this.ex[i] = rng.below(W); this.ey[i] = H - 4 - rng.below(10); this.evx[i] = (w >> 5) + rng.range(-3, 3); this.evy[i] = -rng.range(18, 34); this.el[i] = rng.range(900, 2200); }
+        continue;
+      }
+      const s = 1 / this.cfg.rate;
+      this.ex[i] += this.evx[i] * s; this.ey[i] += this.evy[i] * s; this.el[i] -= 1000 * s;
+    }
+  }
+  draw(fb) {
+    const fw = this.fw, fh = this.fh, bs = this.blockSize, heat = this.heat;
+    if (bs === 1) {
+      for (let i = 0, j = 0; i < W * H; i++, j += 3) { const c = heat[i] * 3; fb[j] = FIRE_LUT[c]; fb[j + 1] = FIRE_LUT[c + 1]; fb[j + 2] = FIRE_LUT[c + 2]; }
+    } else {
+      for (let cy = 0; cy < fh; cy++) for (let cx = 0; cx < fw; cx++) {
+        const c = heat[cy * fw + cx] * 3, r = FIRE_LUT[c], g = FIRE_LUT[c + 1], b = FIRE_LUT[c + 2];
+        for (let yy = 0; yy < bs; yy++) {
+          let j = ((cy * bs + yy) * W + cx * bs) * 3;
+          for (let xx = 0; xx < bs; xx++, j += 3) { fb[j] = r; fb[j + 1] = g; fb[j + 2] = b; }
+        }
+      }
+    }
+    for (let i = 0; i < this.P; i++) {
+      if (this.el[i] <= 0) continue;
+      const k = Math.min(1, this.el[i] / 900);
+      addPixel(fb, this.ex[i], this.ey[i], (255 * k) | 0, (150 * k * k) | 0, (40 * k * k) | 0);
+    }
+  }
+  render(fb, now, dt, rng) {
+    const period = 1000 / this.cfg.rate;
+    this.acc += dt;
+    if (this.acc > period * 4) this.acc = period * 4;
+    let stepped = false;
+    while (this.acc >= period) { this.step(now | 0, rng); this.acc -= period; stepped = true; }
+    if (stepped) this.draw(fb);
+  }
+}
+
+/* =====================================================================
+ * BUBBLES: underwater scene, light rays, seaweed, rising bubbles.
+ * ===================================================================== */
+const WATER_ROWS = buildGradient([[0, 24, 90, 140], [0.35, 8, 50, 100], [1, 0, 10, 34]], H);
+class BubblesAnim {
+  constructor() {
+    this.name = "bubbles"; this.title = "Bubbles";
+    this.blurb = "Underwater view across the whole width: slanted light rays shimmer down from the surface, seaweed sways on a sandy floor, and bubbles of five sizes rise with a wobble, many from three vents in the sand. They pop with a small flash at the surface.";
+    this.params = "44 bubbles, radius 0–4 px, rise 6–24 px/s (bigger = faster), wobble ±0.5–2 px. 8 seaweed strands 8–23 px. Rays = two summed sine bands, visible where the sum > 0.7, fading with depth.";
+    this.port = "Background: per pixel two sine-table lookups + a row colour LUT (64 rows). Bubbles in fixed Float32 arrays; outlines via midpoint circle in max-blend mode. ~12.3 k pixel writes + ~25 k table lookups/frame, no sqrt.";
+    const N = 44; this.N = N;
+    this.bx = new Float32Array(N); this.by = new Float32Array(N); this.bv = new Float32Array(N); this.bw = new Float32Array(N);
+    this.br = new Uint8Array(N); this.bp = new Uint8Array(N);
+    this.popX = new Float32Array(8); this.popT = new Float32Array(8);
+    this.wx = new Uint8Array(8); this.wh = new Uint8Array(8); this.wp = new Uint8Array(8);
+    this.vents = [30, 101, 163];
+  }
+  spawn(i, rng, anywhere) {
+    const q = rng.below(100), r = q < 40 ? 0 : q < 68 ? 1 : q < 86 ? 2 : q < 95 ? 3 : 4;
+    this.br[i] = r;
+    this.bx[i] = rng.below(3) === 0 ? rng.below(W) : this.vents[rng.below(3)] + rng.below(9) - 4;
+    this.by[i] = anywhere ? rng.below(H) : H + r + rng.below(14);
+    this.bv[i] = 6 + r * 3.5 + rng.below(5);
+    this.bp[i] = rng.below(256); this.bw[i] = 0.5 + r * 0.38;
+  }
+  start(fb, rng) {
+    for (let i = 0; i < this.N; i++) this.spawn(i, rng, true);
+    for (let k = 0; k < 8; k++) { this.wx[k] = 6 + k * 24 + rng.below(10); this.wh[k] = 8 + rng.below(16); this.wp[k] = rng.below(256); }
+    this.popT.fill(0);
+  }
+  render(fb, now, dt, rng) {
+    const t1 = (now * 0.02) | 0, t2 = (now * 0.013) | 0, t3 = (now * 0.05) | 0;
+    for (let y = 0; y < H; y++) {
+      const R = WATER_ROWS[y * 3], G = WATER_ROWS[y * 3 + 1], B = WATER_ROWS[y * 3 + 2];
+      const fall = y < 52 ? (52 - y) / 52 * 40 : 0;
+      for (let x = 0; x < W; x++) {
+        let r = R, g = G, b = B;
+        if (fall > 0) {
+          const v = SIN[(x * 2 + y + t1) & 255] + 0.6 * SIN[(x * 3 - y * 2 - t2) & 255];
+          if (v > 0.7) { const k = (v - 0.7) * fall; r += k * 0.4; g += k; b += k * 1.1; }
+        }
+        if (y < 2) { const s = SIN[(x * 7 + t3 + y * 40) & 255]; if (s > 0.7) { const k = (s - 0.7) * 3; r += 60 * k; g += 90 * k; b += 110 * k; } }
+        if (y >= 60) { const n = ((x * 37 + y * 11) ^ (x >> 2)) & 7; r = 60 + n * 3; g = 52 + n * 3; b = 36 + n * 2; }
+        const i = (y * W + x) * 3;
+        fb[i] = r > 255 ? 255 : r; fb[i + 1] = g > 255 ? 255 : g; fb[i + 2] = b > 255 ? 255 : b;
+      }
+    }
+    // seaweed
+    for (let k = 0; k < 8; k++) {
+      const h = this.wh[k];
+      for (let j = 0; j < h; j++) {
+        const off = SIN[(this.wp[k] + j * 10 - ((now * 0.06) | 0)) & 255] * (j / h) * 3;
+        const x = this.wx[k] + off, y = 60 - j;
+        setPixel(fb, x, y, 30, 140, 70);
+        if (j < h * 0.7) setPixel(fb, x + 1, y, 12, 80, 44);
+      }
+    }
+    // bubbles
+    const s = dt / 1000;
+    for (let i = 0; i < this.N; i++) {
+      const r = this.br[i];
+      this.by[i] -= this.bv[i] * s;
+      if (this.by[i] - r <= 1) {
+        for (let p = 0; p < 8; p++) if (this.popT[p] <= 0) { this.popX[p] = this.bx[i]; this.popT[p] = 180; break; }
+        this.spawn(i, rng, false);
+        continue;
+      }
+      const x = this.bx[i] + SIN[(this.bp[i] + ((now * 0.15) | 0)) & 255] * this.bw[i], y = this.by[i];
+      if (y - r > H) continue;
+      if (r === 0) { addPixel(fb, x, y, 70, 150, 200); continue; }
+      if (r >= 2) fillCircle(fb, x, y, r - 1, 8, 18, 26, 1);
+      drawCircle(fb, x, y, r, 110, 200, 235, 2);
+      addPixel(fb, x - (r >> 1) - (r > 2 ? 1 : 0), y - (r >> 1) - (r > 2 ? 1 : 0), 140, 150, 150);
+    }
+    for (let p = 0; p < 8; p++) {
+      if (this.popT[p] <= 0) continue;
+      this.popT[p] -= dt;
+      const k = Math.max(0, this.popT[p] / 180), v = (200 * k) | 0, x = this.popX[p];
+      addPixel(fb, x, 1, v, v, v); addPixel(fb, x - 1, 1, v >> 1, v >> 1, v >> 1); addPixel(fb, x + 1, 1, v >> 1, v >> 1, v >> 1); addPixel(fb, x, 0, v >> 1, v >> 1, v >> 1);
+      if (k < 0.5) { addPixel(fb, x - 2, 0, v, v, v); addPixel(fb, x + 2, 0, v, v, v); }
+    }
+  }
+}
+
+/* =====================================================================
+ * SNOW: night village, falling snow, sleigh and reindeer crossing.
+ * ===================================================================== */
+const DEER_COLORS = { a: [190,160,110], b: [140,85,40], d: [60,30,15], k: [25,14,8], w: [230,225,210], g: [235,185,40] };
+const DEER_TOP = [
+  "..........a..a",
+  "..........aaa.",
+  "..........bkbb",
+  "..........bbbd",
+  ".........bb...",
+  ".wbbbbbbbbb...",
+  "..bggbbbbbbb..",
+  "..bbbbbbbbbb..",
+];
+const DEER_A = makeSprite(DEER_TOP.concat(["..b..b...b..b.", ".k...k..k....k"]), DEER_COLORS);
+const DEER_B = makeSprite(DEER_TOP.concat(["...bb....bb...", "....k.....k..."]), DEER_COLORS);
+const SLEIGH = makeSprite([
+  "..........w...........",
+  ".........rr...........",
+  "........rrr...........",
+  "........wwww..........",
+  "..nnn...sks...........",
+  ".nnnnn..wwww..........",
+  ".nnnnn.rrwwrr.......g.",
+  "RRRRRRRRRRRRRRRRRR..g.",
+  "RYYYYYYYYYYYYYYYYR..g.",
+  ".RRRRRRRRRRRRRRRRR.g..",
+  "...g.....g.....g..g...",
+  "..gggggggggggggggg....",
+], { w: [240,240,240], r: [220,30,30], s: [240,180,140], k: [20,10,10], n: [150,110,60], R: [170,20,30], Y: [240,190,50], g: [200,160,60] });
+const NIGHT_ROWS = buildGradient([[0, 2, 4, 16], [0.65, 10, 18, 44], [1, 16, 24, 54]], H);
+class SnowAnim {
+  constructor() {
+    this.name = "snow"; this.title = "Snow";
+    this.blurb = "Moonlit winter night: far hills with pines, a village with lit windows on the snowy foreground, twinkling stars and three depths of snowflakes pushed by a slowly changing wind. Every 9 to 18 seconds Santa's sleigh crosses the sky behind four galloping reindeer, leaving a trail of golden sparkles.";
+    this.params = "150 flakes in 3 layers (5–9, 10–16, 18–26 px/s; far 1 px dim, near 2 px). Wind ±6 px/s, period ~2 min. Sleigh team 22 + 4×17 px, 34 px/s, bob ±1.5 px, legs 2 frames at 150 ms; first pass after 2.5 s. 40 trail sparkles.";
+    this.port = "Static background (sky, moon, hills, houses) built once in start() into a 36 kB buffer and copied each frame (memcpy). Sprites: string rows + small palettes, 2 reindeer frames. Flakes and sparkles in fixed arrays. ~12.3 k byte copy + ~400 pixel writes/frame.";
+    this.bg = new Uint8Array(FB_SIZE);
+    const N = 150; this.N = N;
+    this.fx = new Float32Array(N); this.fy = new Float32Array(N); this.fv = new Float32Array(N); this.fl = new Uint8Array(N); this.fp = new Uint8Array(N);
+    this.sx = new Uint8Array(36); this.sy = new Uint8Array(36); this.sp = new Uint8Array(36);
+    const T = 40; this.T = T;
+    this.tx = new Float32Array(T); this.ty = new Float32Array(T); this.tvx = new Float32Array(T); this.tvy = new Float32Array(T); this.tl = new Float32Array(T); this.tm = new Float32Array(T);
+  }
+  start(fb, rng) {
+    const bg = this.bg;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 3; bg[i] = NIGHT_ROWS[y * 3]; bg[i + 1] = NIGHT_ROWS[y * 3 + 1]; bg[i + 2] = NIGHT_ROWS[y * 3 + 2]; }
+    for (let i = 0; i < 36; i++) { this.sx[i] = rng.below(W); this.sy[i] = rng.below(34); this.sp[i] = rng.below(256); }
+    // moon with glow
+    const mx = 162, my = 12;
+    for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) {
+      const d2 = dx * dx + dy * dy;
+      if (d2 <= 49) setPixel(bg, mx + dx, my + dy, 235, 232, 200);
+      else if (d2 < 144) { const k = ((144 - d2) / 95) * 22; addPixel(bg, mx + dx, my + dy, k | 0, k | 0, (k * 0.8) | 0); }
+    }
+    setPixel(bg, mx - 2, my - 2, 200, 196, 168); setPixel(bg, mx - 3, my - 2, 200, 196, 168); setPixel(bg, mx + 2, my + 1, 200, 196, 168);
+    setPixel(bg, mx - 1, my + 3, 205, 200, 172); setPixel(bg, mx + 3, my - 3, 210, 206, 178);
+    // far hills with pines
+    for (let x = 0; x < W; x++) {
+      const hf = Math.round(44 + 4 * isin(x * 2 + 30) + 3 * isin(x * 5 + 100));
+      for (let y = hf; y < H; y++) setPixel(bg, x, y, 18, 26, 48);
+      setPixel(bg, x, hf, 44, 56, 86);
+      if (rng.below(9) === 0) {
+        const th = 4 + rng.below(6);
+        for (let j = 0; j < th; j++) { const hw = (j * 0.4) | 0; for (let d = -hw; d <= hw; d++) setPixel(bg, x + d, hf - th + j, 8, 18, 24); }
+      }
+    }
+    // near snowy ground
+    const gy = new Uint8Array(W);
+    for (let x = 0; x < W; x++) {
+      gy[x] = Math.round(54 + 2 * isin(x * 3 + 10) + 1.5 * isin(x * 7));
+      for (let y = gy[x]; y < H; y++) {
+        const k = (y - gy[x]) * 4 + rng.below(8);
+        setPixel(bg, x, y, 205 - k, 215 - k, 235 - (k >> 1));
+      }
+    }
+    // village houses
+    const houses = [[18, 11, 7], [33, 9, 6], [112, 12, 8], [128, 9, 6], [176, 10, 7]];
+    for (const [hx, hw, hh] of houses) {
+      const base = gy[hx + (hw >> 1)] + 1;
+      fillRect(bg, hx, base - hh, hw, hh, 52, 36, 46);
+      const roofH = (hw >> 1) + 1;
+      for (let j = 0; j < roofH; j++) { const ind = roofH - 1 - j; for (let x = hx - 1 + ind; x <= hx + hw - ind; x++) setPixel(bg, x, base - hh - roofH + j, 215, 225, 242); }
+      for (let wxp = hx + 2; wxp < hx + hw - 2; wxp += 3) if (rng.below(3)) { setPixel(bg, wxp, base - hh + 2, 255, 190, 80); setPixel(bg, wxp, base - hh + 3, 230, 150, 50); }
+      fillRect(bg, hx + hw - 3, base - 3, 2, 3, 30, 18, 20);
+    }
+    for (let i = 0; i < this.N; i++) this.spawnFlake(i, rng, true);
+    this.tl.fill(0);
+    this.active = false; this.nextAt = 2500; this.x = 0; this.baseY = 12; this.emitAcc = 0;
+  }
+  spawnFlake(i, rng, anywhere) {
+    const l = rng.below(10); this.fl[i] = l < 4 ? 0 : l < 8 ? 1 : 2;
+    this.fx[i] = rng.below(W); this.fy[i] = anywhere ? rng.below(H) : -1 - rng.below(8);
+    this.fv[i] = this.fl[i] === 0 ? rng.range(5, 9) : this.fl[i] === 1 ? rng.range(10, 16) : rng.range(18, 26);
+    this.fp[i] = rng.below(256);
+  }
+  render(fb, now, dt, rng) {
+    fb.set(this.bg);
+    const s = dt / 1000;
+    for (let i = 0; i < 36; i++) {
+      const v = 90 + 80 * isin(this.sp[i] + ((now * 0.06) | 0));
+      if (v > 20) maxPixel(fb, this.sx[i], this.sy[i], v | 0, v | 0, (v * 1.1 > 255 ? 255 : v * 1.1) | 0);
+    }
+    // sleigh
+    if (!this.active && now >= this.nextAt) { this.active = true; this.x = -96; this.baseY = 8 + rng.below(12); }
+    if (this.active) {
+      this.x += 34 * s;
+      const x = this.x, sy = Math.round(this.baseY + isin(((now * 0.25) | 0) - 40) * 1.2);
+      this.emitAcc += dt;
+      while (this.emitAcc > 25) {
+        this.emitAcc -= 25;
+        for (let i = 0; i < this.T; i++) if (this.tl[i] <= 0) {
+          this.tx[i] = x + 1 + rng.below(3); this.ty[i] = sy + 8 + rng.below(3); this.tvx[i] = rng.range(-6, 4); this.tvy[i] = rng.range(3, 10);
+          this.tl[i] = this.tm[i] = rng.range(700, 1300); break;
+        }
+      }
+      let px = x + 12, py = sy + 6;
+      for (let k = 0; k < 4; k++) {
+        const rx = Math.round(x + 27 + k * 17), ry = Math.round(this.baseY + 2 + isin(((now * 0.25) | 0) + k * 48) * 1.5);
+        drawLine(fb, px, py, rx + 3, ry + 6, 170, 130, 50, 0);
+        blitSprite(fb, ((((now / 150) | 0) + k) & 1) ? DEER_A : DEER_B, rx, ry, false);
+        px = rx + 10; py = ry + 6;
+      }
+      blitSprite(fb, SLEIGH, x, sy, false);
+      if (x > 200) { this.active = false; this.nextAt = now + 9000 + rng.below(9000); }
+    }
+    for (let i = 0; i < this.T; i++) {
+      if (this.tl[i] <= 0) continue;
+      this.tl[i] -= dt; this.tx[i] += this.tvx[i] * s; this.ty[i] += this.tvy[i] * s;
+      const k = Math.max(0, this.tl[i] / this.tm[i]);
+      if (rng.next() & 3) addPixel(fb, this.tx[i], this.ty[i], (255 * k) | 0, (210 * k) | 0, (90 * k) | 0);
+    }
+    // snow
+    const wind = isin((now * 0.002) | 0) * 6 + 2;
+    for (let i = 0; i < this.N; i++) {
+      const l = this.fl[i], f = l === 0 ? 0.4 : l === 1 ? 0.7 : 1;
+      this.fy[i] += this.fv[i] * s; this.fx[i] += wind * f * s;
+      if (this.fx[i] < -2) this.fx[i] += W + 4; else if (this.fx[i] > W + 2) this.fx[i] -= W + 4;
+      if (this.fy[i] > H + 1) { this.spawnFlake(i, rng, false); continue; }
+      const x = this.fx[i] + isin(this.fp[i] + ((now * 0.08) | 0)) * 1.5, y = this.fy[i];
+      if (l === 0) maxPixel(fb, x, y, 110, 120, 140);
+      else if (l === 1) maxPixel(fb, x, y, 185, 195, 215);
+      else { setPixel(fb, x, y, 255, 255, 255); maxPixel(fb, x + 1, y, 170, 175, 190); maxPixel(fb, x, y + 1, 170, 175, 190); maxPixel(fb, x + 1, y + 1, 120, 125, 140); }
+    }
+  }
+}
+
+/* =====================================================================
+ * MATRIX: glyph rain on a 48×11 grid of 3×5 glyphs.
+ * ===================================================================== */
+const MATRIX_LUT = new Uint8Array(256 * 3);
+for (let v = 0; v < 256; v++) { const k = v / 255; MATRIX_LUT[v * 3] = (k * k * k * 120) | 0; MATRIX_LUT[v * 3 + 1] = (k * 235 + (k > 0 ? 20 : 0)) | 0; MATRIX_LUT[v * 3 + 2] = (k * k * 90) | 0; }
+class MatrixAnim {
+  constructor() {
+    this.name = "matrix"; this.title = "Matrix";
+    this.blurb = "Glyph rain with real characters rather than pixel streaks: 48 columns of 3×5 alien glyphs, each column with its own speed, trail length and depth. Bright white heads, green trails that fade, and glyphs that keep mutating under the trail.";
+    this.params = "Cells 4×6 px (48 cols × 11 rows), 48 random glyphs generated from the seed (6–10 lit pixels, both edge columns used). Head speed 4–15 rows/s, trail fade 0.35–1.2 s, depth dimming 55–100 %, ~14 glyph mutations/s.";
+    this.port = "Per cell: glyph index + brightness (uint8, 528 cells each). Glyphs are 15-bit masks (uint16). Per-column decay by integer subtraction. Draw: lit cells × 15 bits. ~3–5 k pixel writes/frame, no trig.";
+    this.C = 48; this.R = 11;
+    this.glyph = new Uint16Array(48);
+    this.cg = new Uint8Array(48 * 11); this.cb = new Uint8Array(48 * 11);
+    this.head = new Float32Array(48); this.speed = new Float32Array(48); this.rate = new Float32Array(48); this.acc = new Float32Array(48);
+    this.lastRow = new Int16Array(48); this.dim = new Uint8Array(48);
+  }
+  start(fb, rng) {
+    for (let i = 0; i < 48; i++) {
+      for (;;) {
+        const g = rng.next() & 0x7FFF;
+        let n = 0; for (let b = 0; b < 15; b++) n += (g >> b) & 1;
+        const left = g & 0b100100100100100, right = g & 0b001001001001001;   // column 0 / column 2 of each row
+        if (n >= 6 && n <= 10 && left && right) { this.glyph[i] = g; break; }
+      }
+    }
+    this.cb.fill(0);
+    for (let c = 0; c < 48; c++) this.respawn(c, rng, true);
+    fb.fill(0);
+  }
+  respawn(c, rng, initial) {
+    this.head[c] = initial ? rng.range(-11, 11) : -1 - rng.below(14);
+    this.speed[c] = rng.range(4, 15);
+    this.rate[c] = rng.range(0.21, 0.73);   // brightness units per ms
+    this.dim[c] = 140 + rng.below(116);
+    this.lastRow[c] = Math.floor(this.head[c]);
+  }
+  render(fb, now, dt, rng) {
+    const C = 48, R = 11;
+    for (let c = 0; c < C; c++) {
+      this.acc[c] += dt * this.rate[c];
+      let d = this.acc[c] | 0; this.acc[c] -= d; if (d > 255) d = 255;
+      if (d) for (let r = 0; r < R; r++) { const v = this.cb[r * C + c] - d; this.cb[r * C + c] = v < 0 ? 0 : v; }
+      this.head[c] += this.speed[c] * dt / 1000;
+      const hr = Math.floor(this.head[c]);
+      for (let r = this.lastRow[c] + 1; r <= hr; r++) if (r >= 0 && r < R) { this.cb[r * C + c] = 255; this.cg[r * C + c] = rng.below(48); }
+      this.lastRow[c] = hr;
+      if (hr >= R + 6) this.respawn(c, rng, false);
+    }
+    const muts = Math.min(8, (dt * 0.014 + (rng.next() & 255) / 256) | 0);
+    for (let k = 0; k < muts; k++) { const i = rng.below(C * R); if (this.cb[i]) this.cg[i] = rng.below(48); }
+    fb.fill(0);
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const b = this.cb[r * C + c]; if (!b) continue;
+      const isHead = this.lastRow[c] === r;
+      let cr, cg, cbb;
+      if (isHead) { cr = 200; cg = 255; cbb = 215; }
+      else { const j = b * 3, dm = this.dim[c]; cr = (MATRIX_LUT[j] * dm) >> 8; cg = (MATRIX_LUT[j + 1] * dm) >> 8; cbb = (MATRIX_LUT[j + 2] * dm) >> 8; }
+      const g = this.glyph[this.cg[r * C + c]], x0 = c * 4, y0 = r * 6;
+      for (let bit = 0; bit < 15; bit++) if (g & (1 << (14 - bit))) setPixel(fb, x0 + bit % 3, y0 + ((bit / 3) | 0), cr, cg, cbb);
+    }
+  }
+}
+
+/* =====================================================================
+ * TREES: five Christmas trees, light garlands with three blink modes.
+ * ===================================================================== */
+const STAR = makeSprite([
+  "...Y...",
+  "..YYY..",
+  "YYYWYYY",
+  ".YYWYY.",
+  "..YYY..",
+  ".YY.YY.",
+  "Y.....Y",
+], { Y: [255,205,50], W: [255,255,220] });
+const HALO = new Uint8Array(13 * 13);    // radial falloff, built once
+for (let y = 0; y < 13; y++) for (let x = 0; x < 13; x++) { const d = Math.sqrt((x - 6) ** 2 + (y - 6) ** 2); HALO[y * 13 + x] = d < 6.5 ? Math.round(255 * (1 - d / 6.5) ** 2) : 0; }
+class TreesAnim {
+  constructor() {
+    this.name = "trees"; this.title = "Trees";
+    this.blurb = "Five Christmas trees of three sizes stand on fresh snow under a night sky, with snow on their branch tips, gold tinsel swags and bulbs in the seven legacy colours. The lights cycle every 8 s through twinkle, chase and colour-wave modes; the big tree's star pulses with a halo, presents wait at its foot and a light snow falls.";
+    this.params = "Trees: big 52×48 px, two medium (~36×36), two small (~24×25). Lights placed along swags, one every ~3.5 px, colour from the legacy palette. Modes: twinkle (sine per bulb), chase (1 in 4, 120 ms), wave (colour shift every 400 ms). 50 slow flakes.";
+    this.port = "Trees, tinsel and presents pre-rendered in start() into a static 36 kB buffer; per frame memcpy + ~150 bulbs (1 px + 4-neighbour glow) + 13×13 halo LUT for the star. Light list: fixed arrays (x, y, colour, phase). Very cheap.";
+    this.bg = new Uint8Array(FB_SIZE);
+    const L = 240; this.L = L;
+    this.lx = new Uint8Array(L); this.ly = new Uint8Array(L); this.lc = new Uint8Array(L); this.lp = new Uint8Array(L);
+    this.tinX = new Uint8Array(400); this.tinY = new Uint8Array(400);
+    const N = 50; this.N = N; this.fx = new Float32Array(N); this.fy = new Float32Array(N); this.fv = new Float32Array(N);
+  }
+  tree(cx, h, hw, tiers, trunkH, shade, rng) {
+    const bg = this.bg, topY = 58 - trunkH - h, tierLen = h / tiers;
+    const widthAt = (ry) => { const t = Math.floor(ry / tierLen), f = (ry - t * tierLen) / tierLen; return hw * ((ry + 1) / h) * (0.45 + 0.55 * f) + 0.3; };
+    fillRect(bg, cx - 2, topY + h, 4, trunkH, (70 * shade) | 0, (40 * shade) | 0, (22 * shade) | 0);
+    for (let ry = 0; ry < h; ry++) {
+      const w = widthAt(ry), t = Math.floor(ry / tierLen), f = (ry - t * tierLen) / tierLen, y = topY + ry;
+      for (let dx = -Math.ceil(w); dx <= Math.ceil(w); dx++) {
+        const a = Math.abs(dx); if (a > w) continue;
+        const n = rng.below(46), lit = dx < -w * 0.3 ? 1.2 : dx > w * 0.4 ? 0.72 : 1, edge = a > w - 1.2 ? 0.7 : 1, k = lit * edge * shade;
+        if (f > 0.78 && a > w - 2.6) setPixel(bg, cx + dx, y, (190 * shade) | 0, (205 * shade) | 0, (228 * shade) | 0);
+        else setPixel(bg, cx + dx, y, ((8 + n * 0.2) * k) | 0, ((52 + n) * k) | 0, ((22 + n * 0.3) * k) | 0);
+      }
+    }
+    // swags: tinsel + bulbs
+    for (let t = 0; t < tiers; t++) {
+      const row0 = Math.floor((t + 0.4) * tierLen), sag = tierLen > 10 ? 3 : 2;
+      const w0 = widthAt(Math.min(h - 1, row0 + 2)), nL = Math.max(2, Math.round(w0 / 3.5));
+      for (let u = -0.9; u <= 0.9; u += 0.04) {
+        const ry = Math.min(h - 1, row0 + Math.round((1 - u * u) * sag));
+        if (this.tin < 400) { this.tinX[this.tin] = cx + Math.round(u * (widthAt(ry) - 1)); this.tinY[this.tin] = topY + ry; this.tin++; }
+        setPixel(bg, cx + Math.round(u * (widthAt(ry) - 1)), topY + ry, (150 * shade) | 0, (120 * shade) | 0, (40 * shade) | 0);
+      }
+      for (let k = 0; k <= nL; k++) {
+        const u = -0.9 + 1.8 * k / nL, ry = Math.min(h - 1, row0 + Math.round((1 - u * u) * sag) + 1);
+        if (this.n >= this.L) break;
+        this.lx[this.n] = cx + Math.round(u * (widthAt(ry) - 1)); this.ly[this.n] = topY + ry;
+        this.lc[this.n] = rng.below(7); this.lp[this.n] = rng.below(256); this.n++;
+      }
+    }
+    return topY;
+  }
+  start(fb, rng) {
+    const bg = this.bg; this.n = 0; this.tin = 0;
+    const SKY = NIGHT_ROWS;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 3; bg[i] = SKY[y * 3]; bg[i + 1] = SKY[y * 3 + 1]; bg[i + 2] = SKY[y * 3 + 2]; }
+    for (let i = 0; i < 34; i++) { const v = 60 + rng.below(120); setPixel(bg, rng.below(W), rng.below(44), v, v, (v * 1.1) | 0); }
+    this.tree(14, 24, 11, 3, 2, 0.7, rng);
+    this.tree(178, 26, 12, 3, 2, 0.7, rng);
+    this.mTop1 = this.tree(50, 36, 17, 3, 3, 0.85, rng);
+    this.mTop2 = this.tree(144, 38, 18, 3, 3, 0.85, rng);
+    this.bigTop = this.tree(96, 48, 26, 4, 4, 1, rng);
+    // snow ground
+    for (let x = 0; x < W; x++) {
+      const gy = Math.round(58 + isin(x * 5) * 0.8 + isin(x * 11 + 40) * 0.6);
+      for (let y = gy; y < H; y++) { const k = (y - gy) * 5 + rng.below(8); setPixel(bg, x, y, 205 - k, 215 - k, 236 - (k >> 1)); }
+    }
+    // presents
+    const gifts = [[74, 52, 9, 7, 0, 4], [84, 54, 7, 5, 2, 1], [101, 53, 8, 6, 1, 4], [110, 55, 6, 4, 3, 0], [64, 55, 6, 4, 4, 1]];
+    for (const [x, y, w, h, c1, c2] of gifts) {
+      const a = LEGACY[c1], b = LEGACY[c2];
+      fillRect(bg, x, y, w, h, (a[0] * 0.8) | 0, (a[1] * 0.8) | 0, (a[2] * 0.8) | 0);
+      fillRect(bg, x + (w >> 1), y, 1, h, b[0], b[1], b[2]);
+      fillRect(bg, x, y + (h >> 1), w, 1, b[0], b[1], b[2]);
+      setPixel(bg, x + (w >> 1) - 1, y - 1, b[0], b[1], b[2]); setPixel(bg, x + (w >> 1) + 1, y - 1, b[0], b[1], b[2]);
+    }
+    for (let i = 0; i < this.N; i++) { this.fx[i] = rng.below(W); this.fy[i] = rng.below(H); this.fv[i] = rng.range(4, 9); }
+  }
+  render(fb, now, dt, rng) {
+    fb.set(this.bg);
+    const mode = ((now / 8000) | 0) % 3, chase = (now / 120) | 0, shift = (now / 400) | 0, tw = (now * 0.12) | 0;
+    // tinsel glints
+    for (let k = 0; k < 3; k++) { const i = rng.below(this.tin); addPixel(fb, this.tinX[i], this.tinY[i], 120, 110, 70); }
+    for (let i = 0; i < this.n; i++) {
+      let b, ci = this.lc[i];
+      if (mode === 0) { const s = isin(this.lp[i] + tw); b = 0.3 + 0.7 * (s > 0 ? s : 0); }
+      else if (mode === 1) b = ((i + chase) & 3) === 0 ? 1 : 0.22;
+      else { ci = (ci + shift) % 7; b = 0.75 + 0.25 * isin(this.lp[i] + (tw >> 2)); }
+      const c = LEGACY[ci], x = this.lx[i], y = this.ly[i];
+      setPixel(fb, x, y, (c[0] * b) | 0, (c[1] * b) | 0, (c[2] * b) | 0);
+      if (b > 0.6) {
+        const g = (b - 0.6) * 0.55, r = (c[0] * g) | 0, gg = (c[1] * g) | 0, bb = (c[2] * g) | 0;
+        addPixel(fb, x - 1, y, r, gg, bb); addPixel(fb, x + 1, y, r, gg, bb); addPixel(fb, x, y - 1, r, gg, bb); addPixel(fb, x, y + 1, r, gg, bb);
+      }
+    }
+    // star with pulsing halo on the big tree, small stars on medium trees
+    const pulse = 0.55 + 0.45 * isin((now * 0.09) | 0), cy = this.bigTop - 1;
+    for (let y = 0; y < 13; y++) for (let x = 0; x < 13; x++) {
+      const h = HALO[y * 13 + x]; if (!h) continue;
+      const k = h * pulse;
+      addPixel(fb, 90 + x, cy - 6 + y, (k * 0.45) | 0, (k * 0.36) | 0, (k * 0.1) | 0);
+    }
+    blitSprite(fb, STAR, 93, cy - 3, false);
+    for (const [sx, sy] of [[50, this.mTop1 - 1], [144, this.mTop2 - 1]]) {
+      setPixel(fb, sx, sy, 255, 220, 90);
+      const v = (90 * pulse) | 0;
+      addPixel(fb, sx - 1, sy, v, (v * 0.8) | 0, 10); addPixel(fb, sx + 1, sy, v, (v * 0.8) | 0, 10); addPixel(fb, sx, sy - 1, v, (v * 0.8) | 0, 10);
+    }
+    const s = dt / 1000;
+    for (let i = 0; i < this.N; i++) {
+      this.fy[i] += this.fv[i] * s;
+      if (this.fy[i] > H) { this.fy[i] = -1; this.fx[i] = rng.below(W); }
+      maxPixel(fb, this.fx[i] + isin(i * 37 + ((now * 0.05) | 0)) * 1.2, this.fy[i], 190, 200, 220);
+    }
+  }
+}
+
+/* =====================================================================
+ * ALIENS: original creatures on an alien planet, UFO with tractor beam.
+ * ===================================================================== */
+const KRIK_COLORS = { w: [255,255,255], k: [0,0,0], o: [230,110,30], O: [255,170,70] };
+const KRIK_TOP = [
+  "..wk..wwk...wk.",
+  "...o...o....o..",
+  "...o...o....o..",
+  "..ooooooooooo..",
+  ".oOOOOOOOOOOOo.",
+  "ooOOOOOOOOOOOoo",
+  "ooooooooooooooo",
+];
+const KRIK_A = makeSprite(KRIK_TOP.concat([".o..o.....o..o.", "o..o.......o..o"]), KRIK_COLORS);
+const KRIK_B = makeSprite(KRIK_TOP.concat(["..o..o...o..o..", "..o..o...o..o.."]), KRIK_COLORS);
+const ZIB_COLORS = { p: [130,50,200], P: [190,120,255], w: [255,255,255], k: [0,0,0], m: [70,20,110], t: [255,97,178] };
+const ZIB_TOP = ["...ppppp...", ".pPPPPPPPp.", "pPPwkPwkPPp", "pPPPPPPPPPp", "pPPPmmmPPPp", ".ppppppppp.", ".t.t.t.t.t."];
+const ZIB_A = makeSprite(ZIB_TOP.concat(["t.t.t.t.t.t", ".t.t.t.t.t.", "t...t.t...t"]), ZIB_COLORS);
+const ZIB_B = makeSprite(ZIB_TOP.concat([".t.t.t.t.t.", "t.t.t.t.t.t", ".t...t...t."]), ZIB_COLORS);
+const SAUCER = makeSprite([
+  ".........cccccc.........",
+  ".......ccCCCCCCcc.......",
+  "......cCCCaCCaCCCc......",
+  "...ssssssssssssssssss...",
+  ".sSSSSSSSSSSSSSSSSSSSSs.",
+  "sSS1SS2SS3SS4SS5SS6SS7Ss",
+  ".ssssssssssssssssssssss.",
+  ".....dddddddddddddd.....",
+], { c: [120,220,255], C: [50,120,190], a: [120,255,120], s: [150,150,165], S: [205,205,220], d: [70,70,85],
+     1: [0,0,0], 2: [0,0,0], 3: [0,0,0], 4: [0,0,0], 5: [0,0,0], 6: [0,0,0], 7: [0,0,0] });
+const ALIEN_SKY = buildGradient([[0, 6, 2, 22], [0.6, 26, 10, 50], [0.85, 48, 18, 66], [1, 60, 24, 70]], 56);
+class AliensAnim {
+  constructor() {
+    this.name = "aliens"; this.title = "Aliens";
+    this.blurb = "Original creatures on a purple planet under a ringed giant: Blorbs (one-eyed blobs, green and gold) hop with squash and stretch and blink, Kriks (three-eyed orange scuttlers) walk and pause, Zibs (jellyfish floaters) drift with waving tentacles, and glowing spore plants pulse. From time to time a saucer with chasing lights crosses and sweeps the ground with its tractor beam.";
+    this.params = "3 Blorbs (hop 1 s, arc 9 px, 14–20 px/s), 2 Kriks (12 px/s, legs 120 ms, pause 1–3 s), 2 Zibs (±4 px bob, tentacles 300 ms), 5 spore plants. Saucer every 10–18 s at 30 px/s, beam on over the middle third. Sprites 11–24 px wide.";
+    this.port = "Static background (sky, planet with ring, ground, craters) built in start(), memcpy per frame. Creature state in small fixed arrays; sprite frames are string rows + palettes, colour variants by palette swap, squash/stretch by scaled blit. Saucer lights animate by rewriting 7 palette entries. ~1–2 k pixel writes/frame + memcpy.";
+    this.bg = new Uint8Array(FB_SIZE); this.gy = new Uint8Array(W);
+    this.bx = new Float32Array(3); this.bd = new Int8Array(3); this.bph = new Float32Array(3); this.bs = new Float32Array(3); this.blink = new Float32Array(3);
+    this.kx = new Float32Array(2); this.kd = new Int8Array(2); this.kt = new Float32Array(2); this.kwalk = new Uint8Array(2);
+    this.zx = new Float32Array(2); this.zy = new Float32Array(2); this.zp = new Uint8Array(2); this.zd = new Int8Array(2);
+    this.stars = new Uint8Array(50 * 3);
+  }
+  start(fb, rng) {
+    const bg = this.bg, gy = this.gy;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const r = y < 56 ? y : 55, i = (y * W + x) * 3; bg[i] = ALIEN_SKY[r * 3]; bg[i + 1] = ALIEN_SKY[r * 3 + 1]; bg[i + 2] = ALIEN_SKY[r * 3 + 2]; }
+    for (let i = 0; i < 50; i++) { this.stars[i * 3] = rng.below(W); this.stars[i * 3 + 1] = rng.below(46); this.stars[i * 3 + 2] = rng.below(256); }
+    // ringed planet: back half of ring, body with bands, front half of ring
+    const pcx = 34, pcy = 15, pr = 10;
+    const ring = (front) => { for (let a = 0; a < 256; a++) { const s = isin(a); if ((s >= 0) !== front) continue; for (const rr of [17, 18]) setPixel(bg, pcx + icos(a) * rr + 0.5, pcy + s * 3.2 + 0.5, front ? 210 : 120, front ? 180 : 100, front ? 130 : 80); } };
+    ring(false);
+    for (let dy = -pr; dy <= pr; dy++) for (let dx = -pr; dx <= pr; dx++) {
+      if (dx * dx + dy * dy > pr * pr + pr) continue;
+      const band = ((dy + 12) >> 2) % 3, c = band === 0 ? [200, 120, 90] : band === 1 ? [230, 160, 110] : [170, 90, 80];
+      const shade = dx < 3 ? 1 : 0.6;
+      setPixel(bg, pcx + dx, pcy + dy, (c[0] * shade) | 0, (c[1] * shade) | 0, (c[2] * shade) | 0);
+    }
+    ring(true);
+    fillCircle(bg, 152, 9, 3, 97, 211, 227, 0); setPixel(bg, 153, 10, 50, 140, 160); setPixel(bg, 151, 8, 160, 240, 250);
+    // ground
+    for (let x = 0; x < W; x++) {
+      gy[x] = Math.round(53 + 1.5 * isin(x * 4) + isin(x * 9 + 50));
+      for (let y = gy[x]; y < H; y++) { const k = (y - gy[x]) * 4 + rng.below(10); setPixel(bg, x, y, Math.max(0, 76 - k), Math.max(0, 48 - k), Math.max(0, 96 - k)); }
+      setPixel(bg, x, gy[x], 130, 90, 150);
+    }
+    for (const [cx, cy, rx] of [[20, 59, 6], [70, 61, 4], [120, 58, 7], [172, 60, 5]]) {
+      for (let dx = -rx; dx <= rx; dx++) { setPixel(bg, cx + dx, cy, 30, 16, 44); if (Math.abs(dx) < rx - 1) setPixel(bg, cx + dx, cy + 1, 40, 22, 56); }
+      for (let dx = -rx + 1; dx < rx; dx++) setPixel(bg, cx + dx, cy - 1, 110, 80, 130);
+    }
+    this.plants = [[8, 7], [58, 10], [100, 6], [140, 9], [186, 8]];
+    for (const [x, h] of this.plants) for (let j = 1; j < h; j++) setPixel(bg, x + ((j >> 2) & 1), gy[x] - j, 40, 110, 90);
+    for (let i = 0; i < 3; i++) { this.bx[i] = 20 + i * 62 + rng.below(20); this.bd[i] = rng.below(2) ? 1 : -1; this.bph[i] = rng.below(1000); this.bs[i] = rng.range(14, 20); this.blink[i] = rng.range(1000, 4000); }
+    for (let i = 0; i < 2; i++) { this.kx[i] = 40 + i * 90; this.kd[i] = i ? -1 : 1; this.kt[i] = rng.range(2000, 5000); this.kwalk[i] = 1; }
+    for (let i = 0; i < 2; i++) { this.zx[i] = 60 + i * 70; this.zy[i] = 14 + i * 10; this.zp[i] = rng.below(256); this.zd[i] = i ? -1 : 1; }
+    this.ufoOn = false; this.ufoNext = 4000; this.ufoX = 0;
+  }
+  render(fb, now, dt, rng) {
+    fb.set(this.bg);
+    const s = dt / 1000, gy = this.gy;
+    for (let i = 0; i < 50; i++) { const v = 100 + 90 * isin(this.stars[i * 3 + 2] + ((now * 0.07) | 0)); maxPixel(fb, this.stars[i * 3], this.stars[i * 3 + 1], v | 0, v | 0, (v * 0.9) | 0); }
+    for (let p = 0; p < this.plants.length; p++) {
+      const [x, h] = this.plants[p], v = 0.5 + 0.5 * isin(p * 50 + ((now * 0.1) | 0)), y = gy[x] - h;
+      setPixel(fb, x + 1, y, (97 * v + 40) | 0, (211 * v + 40) | 0, (227 * v + 28) | 0);
+      addPixel(fb, x, y, (40 * v) | 0, (90 * v) | 0, (100 * v) | 0); addPixel(fb, x + 2, y, (40 * v) | 0, (90 * v) | 0, (100 * v) | 0); addPixel(fb, x + 1, y - 1, (40 * v) | 0, (90 * v) | 0, (100 * v) | 0);
+    }
+    // Zibs
+    for (let i = 0; i < 2; i++) {
+      this.zx[i] += this.zd[i] * 6 * s;
+      if (this.zx[i] > W + 12) this.zx[i] = -12; if (this.zx[i] < -12) this.zx[i] = W + 12;
+      const y = this.zy[i] + isin(this.zp[i] + ((now * 0.08) | 0)) * 4;
+      blitSprite(fb, (((now / 300) | 0) + i) & 1 ? ZIB_A : ZIB_B, this.zx[i], y, false);
+    }
+    // Kriks
+    for (let i = 0; i < 2; i++) {
+      this.kt[i] -= dt;
+      if (this.kt[i] <= 0) { this.kwalk[i] ^= 1; this.kt[i] = this.kwalk[i] ? rng.range(2500, 6000) : rng.range(1000, 3000); if (this.kwalk[i] && rng.below(3) === 0) this.kd[i] = -this.kd[i]; }
+      if (this.kwalk[i]) this.kx[i] += this.kd[i] * 12 * s;
+      if (this.kx[i] > W + 4) this.kx[i] = -18; if (this.kx[i] < -18) this.kx[i] = W + 4;
+      const cx = Math.min(W - 1, Math.max(0, (this.kx[i] + 7) | 0));
+      const frame = this.kwalk[i] && (((now / 120) | 0) & 1) ? KRIK_A : KRIK_B;
+      blitSprite(fb, frame, this.kx[i], gy[cx] - 8, this.kd[i] < 0);
+    }
+    // Blorbs
+    for (let i = 0; i < 3; i++) {
+      this.bph[i] += dt;
+      const ph = this.bph[i] % 1000;
+      if (ph < 700) this.bx[i] += this.bd[i] * this.bs[i] * s;
+      if (this.bx[i] > W + 6) this.bx[i] = -16; if (this.bx[i] < -16) this.bx[i] = W + 6;
+      this.blink[i] -= dt; if (this.blink[i] < -130) this.blink[i] = rng.range(1500, 4500);
+      const spr = this.blink[i] < 0 ? BLORB_BLINK : BLORB, pal = i === 1 ? BLORB_GOLD : null;
+      const cx = Math.min(W - 1, Math.max(0, (this.bx[i] + 6) | 0)), ground = gy[cx] - 10 + 1;
+      if (ph < 700) {
+        const u = ph / 700, hop = 9 * 4 * u * (1 - u);
+        if (u < 0.5) blitSpriteScaled(fb, spr, this.bx[i] + 1, ground - hop - 1, 10, 11, this.bd[i] < 0, pal);
+        else blitSprite(fb, spr, this.bx[i], ground - hop, this.bd[i] < 0, pal);
+      } else if (ph < 850) blitSpriteScaled(fb, spr, this.bx[i] - 1, ground + 2, 14, 8, this.bd[i] < 0, pal);
+      else blitSprite(fb, spr, this.bx[i], ground, this.bd[i] < 0, pal);
+    }
+    // saucer
+    if (!this.ufoOn && now >= this.ufoNext) { this.ufoOn = true; this.ufoX = -26; this.ufoDir = rng.below(2) ? 1 : -1; if (this.ufoDir < 0) this.ufoX = W + 2; }
+    if (this.ufoOn) {
+      this.ufoX += this.ufoDir * 30 * s;
+      const ux = this.ufoX, uy = 5 + isin((now * 0.12) | 0) * 1.5;
+      const pal = SAUCER.pal, li = (now / 90) | 0;
+      for (let k = 0; k < 7; k++) { const c = LEGACY[(k + li) % 7], j = (6 + k) * 3; pal[j] = c[0]; pal[j + 1] = c[1]; pal[j + 2] = c[2]; }
+      if (ux > 50 && ux < 120) {
+        const flick = 0.75 + 0.25 * isin((now * 0.5) | 0), top = (uy + 8) | 0;
+        for (let y = top; y < H; y++) {
+          const half = 4 + (y - top) * 0.32, stripe = (((y - ((now / 40) | 0)) & 3) === 0) ? 1.7 : 1;
+          const k = flick * stripe * (y < gy[(ux + 12) | 0] + 2 ? 1 : 0.4);
+          for (let x = Math.ceil(ux + 12 - half); x <= ux + 12 + half; x++) addPixel(fb, x, y, (14 * k) | 0, (60 * k) | 0, (52 * k) | 0);
+        }
+      }
+      blitSprite(fb, SAUCER, ux, uy, false);
+      if (ux > W + 30 || ux < -30) { this.ufoOn = false; this.ufoNext = now + 10000 + rng.below(8000); }
+    }
+  }
+}
+
+/* =====================================================================
+ * AURORA: northern lights over mountains, mirrored in a lake.
+ * ===================================================================== */
+const AUR1 = new Float32Array(40 * 3), AUR2 = new Float32Array(40 * 3);
+for (let k = 0; k < 40; k++) {
+  const d = k - 4, inten = d < 0 ? (1 + d / 4.5) * 0.9 : d < 3 ? 1 : Math.exp(-(d - 3) / 9);
+  const t = Math.min(1, Math.max(0, d / 26));
+  const c1 = t < 0.4 ? [40 + (30 - 40) * t / 0.4, 255 + (200 - 255) * t / 0.4, 120 + (170 - 120) * t / 0.4]
+                     : [30 + 120 * (t - 0.4) / 0.6, 200 - 140 * (t - 0.4) / 0.6, 170 + 50 * (t - 0.4) / 0.6];
+  const c2 = [150 + 60 * t, 60 + 60 * (1 - t), 200];
+  for (let c = 0; c < 3; c++) { AUR1[k * 3 + c] = c1[c] * inten * 1.35; AUR2[k * 3 + c] = c2[c] * inten * 0.6; }
+}
+const AUR_SKY = buildGradient([[0, 0, 2, 10], [0.7, 3, 10, 26], [1, 10, 24, 40]], 46);
+class AuroraAnim {
+  constructor() {
+    this.name = "aurora"; this.title = "Aurora";
+    this.blurb = "Northern lights across the full 480 mm width: a bright green curtain with a sharp lower hem and rays fading up into violet, a second fainter magenta curtain higher up, both folding and shimmering slowly. Snow-capped mountains and a pine treeline stand on the shore of a lake that mirrors everything with a gentle ripple.";
+    this.params = "Horizon y = 46. Curtain 1 base 20–35 px with 2 summed sines, rays from 3 sines; curtain 2 base 11–23 px, 55 % intensity. Colour/intensity LUT of 40 heights per curtain. Overall breathing ±25 % (~64 s). Lake reflection 45 % with ±1–3 px ripple.";
+    this.port = "Per column (192): 6 sine lookups for curtain bases and ray strength. Per sky pixel: 2 LUT reads + adds (≈ 8.8 k pixels). Lake: 18 rows copied from mirrored rows with an x offset per row. No per-pixel trig, all float LUTs (could be Q8 integers).";
+    this.base1 = new Float32Array(W); this.ray1 = new Float32Array(W); this.base2 = new Float32Array(W); this.ray2 = new Float32Array(W);
+    this.hm = new Uint8Array(W); this.tl = new Uint8Array(W); this.stars = new Uint8Array(70 * 3);
+  }
+  start(fb, rng) {
+    const p1 = rng.below(256), p2 = rng.below(256), p3 = rng.below(256);
+    for (let x = 0; x < W; x++) {
+      this.hm[x] = Math.min(45, Math.round(37 + 4 * isin(x * 2 + p1) + 3 * isin(x * 5 + p2) + 1.5 * isin(x * 11 + p3)));
+      this.tl[x] = (x % 4 === 0) ? 3 + rng.below(4) : 0;
+    }
+    for (let i = 0; i < 70; i++) { this.stars[i * 3] = rng.below(W); this.stars[i * 3 + 1] = rng.below(40); this.stars[i * 3 + 2] = rng.below(256); }
+    fb.fill(0);
+  }
+  render(fb, now, dt, rng) {
+    const tA = (now * 0.011) | 0, tB = (now * 0.017) | 0, tC = (now * 0.05) | 0, tD = (now * 0.023) | 0;
+    const g = 0.75 + 0.25 * isin((now * 0.004) | 0);
+    for (let x = 0; x < W; x++) {
+      this.base1[x] = 28 + 5 * isin(x + tA) + 3 * isin(x * 3 - tB);
+      let r = 0.62 + 0.5 * isin(x * 9 + tC) * isin(x * 4 - tD) + 0.3 * isin(x * 23 - ((tC * 1.7) | 0));
+      this.ray1[x] = (r < 0 ? 0 : r > 1 ? 1 : r) * g;
+      this.base2[x] = 17 + 4 * isin(x * 2 - ((tA * 1.3) | 0) + 80) + 2 * isin(x * 5 + tB);
+      r = 0.4 + 0.4 * isin(x * 7 - ((tC * 0.8) | 0) + 40);
+      this.ray2[x] = r * g;
+    }
+    for (let y = 0; y < 46; y++) {
+      const SR = AUR_SKY[y * 3], SG = AUR_SKY[y * 3 + 1], SB = AUR_SKY[y * 3 + 2];
+      for (let x = 0; x < W; x++) {
+        let r = SR, gg = SG, b = SB;
+        let d = this.base1[x] - y + 4;
+        if (d >= 0 && d < 40) { const k = (d | 0) * 3, a = this.ray1[x]; r += AUR1[k] * a; gg += AUR1[k + 1] * a; b += AUR1[k + 2] * a; }
+        d = this.base2[x] - y + 4;
+        if (d >= 0 && d < 40) { const k = (d | 0) * 3, a = this.ray2[x]; r += AUR2[k] * a; gg += AUR2[k + 1] * a; b += AUR2[k + 2] * a; }
+        const i = (y * W + x) * 3;
+        fb[i] = r > 255 ? 255 : r; fb[i + 1] = gg > 255 ? 255 : gg; fb[i + 2] = b > 255 ? 255 : b;
+      }
+    }
+    for (let i = 0; i < 70; i++) { const v = 70 + 60 * isin(this.stars[i * 3 + 2] + ((now * 0.08) | 0)); addPixel(fb, this.stars[i * 3], this.stars[i * 3 + 1], v | 0, v | 0, (v * 1.1) | 0); }
+    for (let x = 0; x < W; x++) {
+      const top = this.hm[x];
+      for (let y = top; y < 46; y++) {
+        const cap = top < 38 && y < top + 2;
+        setPixel(fb, x, y, cap ? 70 : 3, cap ? 82 : 4, cap ? 104 : 9);
+      }
+      const t = this.tl[x];
+      if (t) for (let j = 0; j < t; j++) { const hw = j >> 1; for (let d = -hw; d <= hw; d++) setPixel(fb, x + d, 46 - t + j, 2, 5, 8); }
+    }
+    for (let y = 46; y < H; y++) {
+      const src = 91 - y, off = Math.round(isin(y * 23 + ((now * 0.09) | 0)) * (1 + (y - 46) * 0.12));
+      for (let x = 0; x < W; x++) {
+        let sx = x + off; if (sx < 0) sx = 0; else if (sx >= W) sx = W - 1;
+        const j = (src * W + sx) * 3, i = (y * W + x) * 3;
+        fb[i] = (fb[j] * 0.45) | 0; fb[i + 1] = ((fb[j + 1] * 0.45) | 0) + 2; fb[i + 2] = ((fb[j + 2] * 0.45) | 0) + 7;
+      }
+    }
+  }
+}
+
+/* =====================================================================
+ * WARP: 3D starfield with periodic hyperspace jumps and a HUD.
+ * ===================================================================== */
+class WarpAnim {
+  constructor() {
+    this.name = "warp"; this.title = "Warp";
+    this.blurb = "Cruising through a starfield seen through a military HUD; every 14 seconds the ship jumps to hyperspace: stars stretch into long streaks across the wide screen, the view tints blue, then everything drops back to cruise. Corner brackets frame the centre and the warp factor reads out live.";
+    this.params = "220 stars, x ±2.4, y ±0.8, z 0.02–1, focal 40 px. Cycle 14 s: cruise 0.18 z/s for 7 s, 1.8 s smoothstep ramp to 2.2 z/s, 2 s hold, 1.8 s ramp down. Streak length = speed × 0.06 in z. Warp readout 1.0–9.0.";
+    this.port = "Fixed Float32 arrays (x, y, z, tint). Per star: 2 divisions for head and tail projection + Bresenham line, additive. Cruise ≈ 220 px/frame, jump peak ≈ 6–10 k px/frame. One string format per frame for the readout.";
+    const N = 220; this.N = N;
+    this.x = new Float32Array(N); this.y = new Float32Array(N); this.z = new Float32Array(N); this.t = new Uint8Array(N);
+  }
+  spawn(i, rng, z) {
+    let x, y;
+    do { x = rng.range(-2.4, 2.4); y = rng.range(-0.8, 0.8); } while (Math.abs(x) < 0.06 && Math.abs(y) < 0.06);
+    this.x[i] = x; this.y[i] = y; this.z[i] = z; this.t[i] = rng.below(3);
+  }
+  start(fb, rng) { for (let i = 0; i < this.N; i++) this.spawn(i, rng, rng.range(0.05, 1)); fb.fill(0); }
+  speedAt(now) {
+    const c = now % 14000, lo = 0.18, hi = 2.2;
+    const ss = (u) => u * u * (3 - 2 * u);
+    if (c < 7000) return lo;
+    if (c < 8800) return lo + (hi - lo) * ss((c - 7000) / 1800);
+    if (c < 10800) return hi;
+    if (c < 12600) return hi - (hi - lo) * ss((c - 10800) / 1800);
+    return lo;
+  }
+  render(fb, now, dt, rng) {
+    const sp = this.speedAt(now), jump = (sp - 0.18) / 2.02;
+    fb.fill(0);
+    if (jump > 0.05) { const b = (14 * jump) | 0; for (let i = 0; i < FB_SIZE; i += 3) { fb[i + 1] = b >> 2; fb[i + 2] = b; } }
+    const CX = 96, CY = 32, F = 40, s = dt / 1000;
+    for (let i = 0; i < this.N; i++) {
+      this.z[i] -= sp * s;
+      if (this.z[i] <= 0.02) { this.spawn(i, rng, 1); continue; }
+      const z = this.z[i], hx = CX + this.x[i] / z * F, hy = CY + this.y[i] / z * F;
+      if (hx < -1 || hx > W || hy < -1 || hy > H) { this.spawn(i, rng, 1); continue; }
+      let bri = (1.05 - z) * 255; if (bri > 255) bri = 255;
+      const tint = this.t[i];
+      const r = tint === 2 ? bri : bri * 0.82, g = bri * 0.9, b = tint === 1 ? bri : bri * 0.85;
+      const tz = Math.min(1, z + sp * 0.06);
+      if (tz - z > 0.004) {
+        const tx = CX + this.x[i] / tz * F, ty = CY + this.y[i] / tz * F;
+        drawLine(fb, tx, ty, hx, hy, (r * 0.5) | 0, (g * 0.5) | 0, (b * 0.55) | 0, 1);
+      }
+      addPixel(fb, hx, hy, r | 0, g | 0, b | 0);
+      if (z < 0.25) { addPixel(fb, hx + 1, hy, r | 0, g | 0, b | 0); addPixel(fb, hx, hy + 1, r | 0, g | 0, b | 0); addPixel(fb, hx + 1, hy + 1, r | 0, g | 0, b | 0); }
+    }
+    // HUD
+    const hc = [140, 128, 70];
+    for (const [x, y, dx, dy] of [[84, 24, 1, 1], [108, 24, -1, 1], [84, 40, 1, -1], [108, 40, -1, -1]]) {
+      for (let k = 0; k < 4; k++) { setPixel(fb, x + dx * k, y, hc[0], hc[1], hc[2]); setPixel(fb, x, y + dy * k, hc[0], hc[1], hc[2]); }
+    }
+    setPixel(fb, 96, 32, 200, 60, 40);
+    const wf = 1 + jump * 8, wi = wf | 0, wd = ((wf - wi) * 10) | 0;
+    drawText(fb, 3, 2, 56, "WARP " + wi + "." + wd, 255, 176, 48);
+    const hdg = 42 + (((now / 2000) | 0) % 3);
+    drawText(fb, 3, 149, 56, "HDG 0" + hdg, 140, 128, 70);
+  }
+}
+
+/* =====================================================================
+ * SUNSET: retro sun, mountains and a scrolling perspective grid.
+ * ===================================================================== */
+const SUN_SKY = buildGradient([[0, 6, 2, 24], [0.5, 44, 8, 74], [0.85, 96, 20, 96], [1, 150, 40, 100]], 38);
+const SUN_BODY = buildGradient([[0, 255, 236, 110], [0.5, 255, 150, 60], [1, 255, 50, 140]], 36);
+const SUN_GLOW = new Uint8Array(26 * 26);  // indexed by squared distance, no sqrt at runtime
+for (let d2 = 0; d2 < 676; d2++) { const d = Math.sqrt(d2); SUN_GLOW[d2] = d > 18 && d < 26 ? Math.round(70 * (1 - (d - 18) / 8) ** 2) : 0; }
+class SunsetAnim {
+  constructor() {
+    this.name = "sunset"; this.title = "Sunset";
+    this.blurb = "Retro synthwave horizon made for the wide format: a striped sun sinks behind two ranges of mountains under a violet to orange sky, while a magenta perspective grid rolls toward the viewer and stars twinkle overhead.";
+    this.params = "Horizon y = 38. Sun r = 18 px centred at (96, 27), stripe gaps widen downward and drift 5 px/s. Grid: camera focal 110, depth constant 220, rows every 3 world units scrolling 30 units/s (wraps every 0.1 s of travel per line), columns every 1.5 units. 40 stars.";
+    this.port = "Per-row depth precomputed (26 rows). Grid per row: a row line test, then each column line drawn as a short span between its positions at the row's top and bottom edges (solid diagonals, no per-pixel math). Sun glow from a LUT indexed by squared distance (676 bytes). Mountains: 2 height maps (uint8 × 192). ~12.3 k pixel writes/frame.";
+    this.hf = new Uint8Array(W); this.hn = new Uint8Array(W); this.zt = new Float32Array(H); this.zb = new Float32Array(H); this.stars = new Uint8Array(40 * 3);
+  }
+  start(fb, rng) {
+    const HZ = 38, p1 = rng.below(256), p2 = rng.below(256);
+    for (let x = 0; x < W; x++) {
+      const e = Math.abs(x - 96) / 96, e2 = Math.max(0, (Math.abs(x - 96) - 34) / 62);
+      this.hf[x] = HZ - Math.max(0, Math.round(e * (10 + 3 * isin(x * 4 + p1) + 2 * isin(x * 9 + p2))));
+      this.hn[x] = HZ - Math.max(0, Math.round(e2 * (7 + 2 * isin(x * 6 + p2) + 1.5 * isin(x * 13 + p1))));
+    }
+    for (let y = HZ + 1; y < H; y++) { this.zt[y] = 220 / (y - HZ); this.zb[y] = 220 / (y - HZ + 1); }
+    for (let i = 0; i < 40; i++) { this.stars[i * 3] = rng.below(W); this.stars[i * 3 + 1] = rng.below(18); this.stars[i * 3 + 2] = rng.below(256); }
+    fb.fill(0);
+  }
+  render(fb, now, dt, rng) {
+    const HZ = 38, CX = 96, CY = 27, R = 18;
+    const shift = (now * 0.005) | 0;
+    for (let y = 0; y < HZ; y++) {
+      const SR = SUN_SKY[y * 3], SG = SUN_SKY[y * 3 + 1], SB = SUN_SKY[y * 3 + 2], dy = y - CY;
+      const o = y - (CY - 3), gapW = o >= 0 ? Math.min(4, 1 + ((o / 5) | 0)) : 0, gap = o >= 0 && (((o - shift) % 6 + 6) % 6) < gapW;
+      for (let x = 0; x < W; x++) {
+        let r = SR, g = SG, b = SB;
+        const dx = x - CX;
+        if (dx > -26 && dx < 26 && dy > -26) {
+          const d2 = dx * dx + dy * dy;
+          if (d2 <= R * R + R && !gap) { const k = (y - (CY - R)) * 3; r = SUN_BODY[k]; g = SUN_BODY[k + 1]; b = SUN_BODY[k + 2]; }
+          else if (d2 < 676) { const k = SUN_GLOW[d2]; r += k; g += k * 0.35; b += k * 0.4; }
+        }
+        const i = (y * W + x) * 3;
+        fb[i] = r > 255 ? 255 : r; fb[i + 1] = g > 255 ? 255 : g; fb[i + 2] = b > 255 ? 255 : b;
+      }
+    }
+    for (let i = 0; i < 40; i++) { const v = 90 + 80 * isin(this.stars[i * 3 + 2] + ((now * 0.09) | 0)); addPixel(fb, this.stars[i * 3], this.stars[i * 3 + 1], v | 0, (v * 0.85) | 0, v | 0); }
+    for (let x = 0; x < W; x++) {
+      for (let y = this.hf[x]; y < HZ; y++) setPixel(fb, x, y, 40, 10, 64);
+      if (this.hf[x] < HZ) setPixel(fb, x, this.hf[x], 230, 80, 160);
+      for (let y = this.hn[x]; y < HZ; y++) setPixel(fb, x, y, 16, 3, 30);
+      if (this.hn[x] < HZ) setPixel(fb, x, this.hn[x], 130, 36, 120);
+    }
+    for (let x = 0; x < W; x++) setPixel(fb, x, HZ, 255, 130, 170);
+    const scroll = (now * 0.03) % 3, F = 110, SPC = 1.5;
+    for (let y = HZ + 1; y < H; y++) {
+      const zt = this.zt[y], zb = this.zb[y], fade = Math.min(1, (y - HZ) / 14), f = 0.25 + 0.75 * fade;
+      const base = 6 + (y - HZ) * 0.5;
+      const hline = Math.floor((zt + scroll) / 3) !== Math.floor((zb + scroll) / 3) || zt - zb > 4;
+      const lr = Math.min(255, base * 0.5 + 255 * f) | 0, lg = (50 * f) | 0, lb = Math.min(255, base + 200 * f) | 0;
+      const row = y * W * 3;
+      for (let x = 0, i = row; x < W; x++, i += 3) {
+        if (hline) { fb[i] = lr; fb[i + 1] = lg; fb[i + 2] = lb; } else { fb[i] = (base * 0.5) | 0; fb[i + 1] = 0; fb[i + 2] = base | 0; }
+      }
+      if (hline) continue;
+      const st = SPC * F / zt, sb = SPC * F / zb;      // line spacing in pixels at the row's top and bottom edge
+      if (st < 2.2) { for (let x = 0, i = row; x < W; x++, i += 3) { fb[i] = (base * 0.5 + 115 * f) | 0; fb[i + 1] = (22 * f) | 0; fb[i + 2] = (base + 90 * f) | 0; } continue; }
+      const kmax = Math.ceil(97 / st);
+      for (let k = -kmax; k <= kmax; k++) {          // each column line covers a short span on this row
+        const xa = CX + k * st, xb = CX + k * sb;
+        let x0 = Math.floor(Math.min(xa, xb)), x1 = Math.floor(Math.max(xa, xb));
+        if (x0 < 0) x0 = 0; if (x1 > W - 1) x1 = W - 1;
+        for (let x = x0, i = row + x0 * 3; x <= x1; x++, i += 3) { fb[i] = lr; fb[i + 1] = lg; fb[i + 2] = lb; }
+      }
+    }
+  }
+}
+
+const ANIMATIONS = [new BootAnim(), new SplashAnim(), new FireAnim(), new BubblesAnim(), new SnowAnim(), new MatrixAnim(),
+  new TreesAnim(), new AliensAnim(), new AuroraAnim(), new WarpAnim(), new SunsetAnim()];
+const GROUPS = [["System", ["boot", "splash"]], ["Effects", ["fire", "bubbles", "snow", "matrix", "trees", "aliens"]], ["Wide-format effects", ["aurora", "warp", "sunset"]]];
+const BOOT_STATUS = ["CONNECTING", "SYNCING TIME"];
+</script>
+
+<script>
+"use strict";
+(function () {
+  const SEED = 0x4D5A4C4F;
+  const fb = new Uint8Array(FB_SIZE);
+  const byName = {}; ANIMATIONS.forEach(a => { byName[a.name] = a; });
+  const canvas = document.getElementById("led"), ctx = canvas.getContext("2d");
+  const screen = document.getElementById("screen");
+  const raw = document.createElement("canvas"); raw.width = W; raw.height = H;
+  const rawCtx = raw.getContext("2d"), img = rawCtx.createImageData(W, H);
+  const hasFilter = "filter" in ctx;
+  let cur = null, rng = null, simTime = 0, playing = true, speed = 1, rawMode = false;
+  let cell = 4, gridPattern = null, acc = 0, last = performance.now(), renderMs = 0, lastReadout = 0, frames = 0;
+
+  function hashName(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  function buildGrid() {
+    const t = document.createElement("canvas"); t.width = t.height = cell;
+    const g = t.getContext("2d"), gap = Math.max(1, Math.round(cell * 0.16));
+    const grad = g.createRadialGradient(cell / 2, cell / 2, cell * 0.12, cell / 2, cell / 2, cell * 0.75);
+    grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(0,0,0,0.55)");
+    g.fillStyle = grad; g.fillRect(0, 0, cell, cell);
+    g.fillStyle = "rgba(3,3,2,0.97)"; g.fillRect(0, 0, cell, gap); g.fillRect(0, 0, gap, cell);
+    gridPattern = ctx.createPattern(t, "repeat");
+  }
+  function resize() {
+    const dpr = window.devicePixelRatio || 1, avail = screen.clientWidth * dpr;
+    cell = Math.max(1, Math.ceil(avail / W));          // integer device pixels per LED; CSS scales to the screen width
+    canvas.width = cell * W; canvas.height = cell * H;
+    buildGrid(); present();
+  }
+  function present() {
+    const d = img.data;
+    for (let i = 0, j = 0; i < FB_SIZE; i += 3, j += 4) { d[j] = fb[i]; d[j + 1] = fb[i + 1]; d[j + 2] = fb[i + 2]; d[j + 3] = 255; }
+    rawCtx.putImageData(img, 0, 0);
+    const cw = canvas.width, ch = canvas.height, plain = rawMode || cell < 3;
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; if (hasFilter) ctx.filter = "none";
+    ctx.fillStyle = plain ? "#000" : "#0b0c0a"; ctx.fillRect(0, 0, cw, ch);
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(raw, 0, 0, cw, ch);
+    if (plain) return;
+    ctx.fillStyle = gridPattern; ctx.fillRect(0, 0, cw, ch);
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.42; ctx.imageSmoothingEnabled = true;
+    if (hasFilter) ctx.filter = "blur(" + Math.max(1, cell * 0.9) + "px)";
+    ctx.drawImage(raw, 0, 0, cw, ch);
+    ctx.restore();
+  }
+
+  function step(dtSim) {
+    simTime += dtSim;
+    if (cur.name === "boot") cur.status = BOOT_STATUS[((simTime / 6000) | 0) % BOOT_STATUS.length];
+    const t0 = performance.now();
+    cur.render(fb, simTime, dtSim, rng);
+    const ms = performance.now() - t0;
+    renderMs = renderMs ? renderMs * 0.92 + ms * 0.08 : ms;
+    frames++;
+  }
+  function select(name, keepHash) {
+    cur = byName[name] || ANIMATIONS[0];
+    rng = new XorShift32(SEED ^ hashName(cur.name));
+    fb.fill(0); simTime = 0; acc = 0; renderMs = 0;
+    cur.start(fb, rng);
+    if (!playing) for (let i = 0; i < 75; i++) step(1000 / 30);
+    present();
+    document.querySelectorAll("button.chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.name === cur.name)));
+    document.getElementById("capTitle").innerHTML = cur.title + (cur.name === "splash" ? "<small>ONE SHOT · 5.6 S</small>" : cur.name === "boot" ? "<small>LOOPS UNTIL READY</small>" : "<small>LOOP</small>");
+    document.getElementById("capBlurb").textContent = cur.blurb;
+    document.getElementById("capParams").innerHTML = cur.params;
+    document.getElementById("capPort").innerHTML = cur.port;
+    document.getElementById("restart").textContent = cur.name === "splash" ? "Replay" : "Restart";
+    document.getElementById("fireOpts").hidden = cur.name !== "fire";
+    document.getElementById("replayOverlay").hidden = true;
+    if (!keepHash) try { history.replaceState(null, "", "#" + cur.name); } catch (e) { /* ignore */ }
+  }
+
+  // selector
+  const groupsEl = document.getElementById("groups");
+  for (const [label, names] of GROUPS) {
+    const g = document.createElement("div"); g.className = "group";
+    const l = document.createElement("span"); l.className = "label"; l.textContent = label; g.appendChild(l);
+    const chips = document.createElement("div"); chips.className = "chips";
+    for (const n of names) {
+      const b = document.createElement("button"); b.className = "chip"; b.id = "sel-" + n; b.dataset.name = n;
+      b.textContent = byName[n].title; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => select(n));
+      chips.appendChild(b);
+    }
+    g.appendChild(chips); groupsEl.appendChild(g);
+  }
+  const playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", String(p)); last = performance.now(); }
+  playBtn.addEventListener("click", () => setPlaying(!playing));
+  document.getElementById("restart").addEventListener("click", () => select(cur.name));
+  document.getElementById("replayOverlay").addEventListener("click", () => select("splash"));
+  document.querySelectorAll("#speeds button").forEach(b => b.addEventListener("click", () => {
+    speed = parseFloat(b.dataset.speed);
+    document.querySelectorAll("#speeds button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  }));
+  document.querySelectorAll("#fireBlocks button").forEach(b => b.addEventListener("click", () => {
+    byName.fire.blockSize = parseInt(b.dataset.block, 10);
+    document.querySelectorAll("#fireBlocks button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    select("fire");
+  }));
+  const rawBox = document.getElementById("raw");
+  rawBox.addEventListener("change", () => { rawMode = rawBox.checked; screen.classList.toggle("raw", rawMode); present(); });
+
+  const readout = document.getElementById("readout");
+  function tick(now) {
+    requestAnimationFrame(tick);
+    let dt = now - last; last = now;
+    if (dt > 250) dt = 250;
+    if (playing) {
+      acc += dt;
+      if (acc >= 1000 / 30) {
+        const real = acc; acc = acc % (1000 / 30);
+        step((real - acc) * speed);
+        present();
+        if (cur.name === "splash" && cur.done) document.getElementById("replayOverlay").hidden = false;
+      }
+    }
+    if (now - lastReadout > 300) {
+      lastReadout = now;
+      readout.textContent = "render " + renderMs.toFixed(2) + " ms · 30 fps · t " + (simTime / 1000).toFixed(1) + " s";
+    }
+  }
+
+  window.addEventListener("hashchange", () => { const n = location.hash.slice(1); if (byName[n] && n !== cur.name) select(n, true); });
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(screen); else window.addEventListener("resize", resize);
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  const initial = location.hash.slice(1);
+  select(byName[initial] ? initial : "boot", true);
+  resize();
+  requestAnimationFrame(tick);
+})();
+</script>

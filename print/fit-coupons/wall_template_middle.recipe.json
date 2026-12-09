@@ -1,0 +1,15 @@
+{
+ "description": "Wall drilling template of Megazillo (2026-12-09), piece middle of 3 (171 / 160 / 171 joined by dovetail tabs): outline of the enclosure once hung, 3 mm marking holes at the wall screw axes (x +-180, z 60.3 from the centre), notches at the middle of the sides; 1 mm thick, flat. STL from design/fusion/scripts/wall_template.py then fit_coupons.export(None, 'wall_template', 'wall_template'), Fusion design megazillo-test-coupons. PETG black (head 3 of the u1-petg template); no filament profile.",
+ "template": "u1-petg",
+ "objects": [
+  {
+   "name": "wall_template_middle",
+   "filament": 3,
+   "parts": [
+    {
+     "stl": "wall_template_middle.stl"
+    }
+   ]
+  }
+ ]
+}

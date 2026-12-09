@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refuse a commit that changes the enclosure design without an up-to-date 3D model page (design/mockup/).
+# Enable once per clone: git config core.hooksPath .githooks
+if git diff --cached --name-only | grep -qE '^design/(blender/scripts/(build_enclosure_d|export_mockup)\.py|blender/enclosure-d\.blend|blender/fusion_export/|mockup/(parts\.json|megazillo\.glb))'; then
+  python3 design/mockup/tools/check_mockup.py --quiet || exit 1
+fi

@@ -1,0 +1,34 @@
+# Blender backups
+*.blend1
+*.blend2
+
+# ESPHome build data and secrets
+.esphome/
+secrets.yaml
+
+# Python
+__pycache__/
+
+# Build outputs
+build/
+media/
+
+# Local archive, not part of the project
+archive/
+
+# Private artifact links: stay local
+ARTIFACTS.md
+
+# Personal instructions for Claude: stay local
+/CLAUDE.local.md
+
+# Settings of this machine (paths): .env.example is the template
+/.env
+
+# Maintainer's plan: stays local
+/PLAN.md
+
+# Third-party source documents: only their indexes (sources/README.md, with the URL of each) are published
+/docs/hardware/*/sources/*
+!/docs/hardware/*/sources/README.md
+!/docs/hardware/*/sources/README.fr.md

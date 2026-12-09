@@ -1,0 +1,74 @@
+{
+  "note": "Page settings read by design/blender/scripts/export_mockup.py (and build_enclosure_d.py for the exploded copy) and written into megazillo.glb. Offsets in mm, Blender frame (x right, y towards the wall, z up). Placeholders: {size} = width x height x depth of the group, {count} = number of non-hardware objects in the group, {version} = version of the Fusion design.",
+  "hardware_prefixes": ["shcs_", "fhcs_", "ins_", "lp16_screw"],
+  "edges": ["frame", "covers", "side"],
+  "groups": [
+    {
+      "id": "acrylic",
+      "match": {"collections": ["D_acrylic"]},
+      "offset": [0, -70, 0],
+      "fr": ["Acrylique fumé", "Plaque d'acrylique fumé 30 %, {size} mm, d'un seul morceau, glissée dans la rainure du cadre derrière une lèvre de 3 mm, directement contre les LED. À commander aux cotes finales."],
+      "en": ["Smoked acrylic", "One 30 % smoked acrylic sheet, {size} mm, slid into the frame's slot behind a 3 mm lip, right against the LEDs. To be ordered to the final size."]
+    },
+    {
+      "id": "frame",
+      "match": {"collections": ["D_frame_left", "D_frame_right", "D_frame_top", "D_frame_bottom"]},
+      "offset_by_collection": {"D_frame_left": [-60, 0, 0], "D_frame_right": [60, 0, 0], "D_frame_top": [0, 0, 40], "D_frame_bottom": [0, 0, -40]},
+      "fr": ["Cadre", "PETG kaki, {size} mm, bordure visible de 10 mm. Imprimé en 4 pièces pour tenir sur la Snapmaker U1 : deux côtés en C de 171 mm et deux barres de 160 mm, coupés sur les joints des panneaux. Jonctions sans vis : languettes moulées, 4 clés en queue d'aronde glissées par l'arrière, rainures en V en façade. 12 colonnes à inserts M3 portent le fond."],
+      "en": ["Frame", "Khaki PETG, {size} mm, 10 mm visible border. Printed in 4 pieces to fit the Snapmaker U1: two 171 mm C-shaped sides and two 160 mm bars, cut on the panel joints. Screwless joints: moulded tongues, 4 dovetail keys slid in from the back, V grooves on the front. 12 columns with M3 inserts carry the back cover."]
+    },
+    {
+      "id": "panels",
+      "match": {"collections": ["D_panels"]},
+      "offset": [0, 110, 0],
+      "fr": ["Panneaux", "{count} panneaux HUB75 P2,5 64 × 32 (MuenLed, dessinés avec le modèle Adafruit 5036), 480 × 160 mm en tout, soit 192 × 64 pixels. Contre l'acrylique, la rangée du bas retournée ; chacun est vissé au fond par ses 4 inserts d'angle."],
+      "en": ["Panels", "{count} HUB75 P2.5 64 × 32 panels (MuenLed, drawn with the Adafruit 5036 model), 480 × 160 mm in all, i.e. 192 × 64 pixels. Against the acrylic, bottom row turned over; each one is screwed to the back cover by its 4 corner inserts."]
+    },
+    {
+      "id": "links",
+      "match": {"collections": ["D_links"]},
+      "offset": [0, 160, 0],
+      "fr": ["Barrettes de liaison", "{count} barrettes PETG noir de 23 × 8 × 3 mm, à deux tétons Ø 7,2 emmanchés en force dans les bossages vides des panneaux, à 15 mm d'entraxe : elles alignent les panneaux d'un joint à l'autre."],
+      "en": ["Panel links", "{count} black PETG 23 × 8 × 3 mm bars, with two Ø 7.2 pins pressed into the empty bosses of the panels, 15 mm apart: they line the panels up across each joint."]
+    },
+    {
+      "id": "controller",
+      "match": {"collections": ["D_controller"]},
+      "offset": [0, 200, 0],
+      "fr": ["Contrôleur", "Waveshare ESP32-S3-RGB-Matrix (PSRAM octale 16 Mo), enfiché sur l'entrée HUB75 du panneau en haut à droite, alimenté par ses écrous +5 V / masse."],
+      "en": ["Controller", "Waveshare ESP32-S3-RGB-Matrix (16 MB octal PSRAM), plugged into the HUB75 input of the top right panel, powered through its +5 V / ground nuts."]
+    },
+    {
+      "id": "power",
+      "match": {"collections": ["D_power"]},
+      "offset": [0, 250, 0],
+      "fr": ["Distribution 5 V", "2 borniers WAGO 221-415, un par polarité, clipsés dans des supports du fond : l'arrivée de la LP-16 (ses deux paires réunies par un Y, après un fusible par paire), 3 câbles en Y pour les 6 panneaux et le contrôleur."],
+      "en": ["5 V distribution", "2 WAGO 221-415 lever connectors, one per polarity, clipped into holders of the back cover: the LP-16 feed (its two pairs joined by a Y, after one fuse per pair), 3 Y cables for the 6 panels, and the controller."]
+    },
+    {
+      "id": "covers",
+      "match": {"collections": ["D_covers"]},
+      "offset": [0, 310, 0],
+      "fr": ["Fond", "PETG noir, 3 pièces logées dans le cadre et vissées à ses colonnes par 12 FHC M3×12. Des puits mènent les 24 CHC M3×12 aux inserts des panneaux ; des appuis tiennent le milieu de chaque côté. Supports des WAGO et 2 trous de serrure pour l'accrochage au mur."],
+      "en": ["Back cover", "Black PETG, 3 pieces seated in the frame and screwed to its columns with 12 M3×12 countersunk screws. Wells guide the 24 M3×12 socket head screws to the panel inserts; supports hold the middle of each side. WAGO holders and 2 keyholes to hang it on the wall."]
+    },
+    {
+      "id": "side",
+      "match": {"collections": ["D_side_left"]},
+      "offset": [-110, 0, 0],
+      "fr": ["Plaque de flanc", "Plaque PETG noir de 144 × 32 mm sur le flanc gauche, logée dans une feuillure et vissée par 4 CHC M3×6 sur inserts. Même interface des deux côtés : d'autres connecteurs pourront s'y monter."],
+      "en": ["Side plate", "Black PETG 144 × 32 mm plate on the left side, seated in a rabbet and held by 4 M3×6 socket head screws in inserts. Same interface on both sides: other connectors can be fitted later."]
+    },
+    {
+      "id": "inlet",
+      "match": {"collections": ["D_inlet"]},
+      "offset": [110, 0, 0],
+      "fr": ["Embase LP-16", "Plaque kaki du flanc droit, à bossage incliné de 30°, portant l'embase LP-16 4 pôles connecteur vers le bas (dessinée avec le modèle 2 pôles, même extérieur) : arrivée des deux paires +5 V / masse de l'alimentation. Vis de l'embase fournies avec elle."],
+      "en": ["LP-16 inlet", "Khaki plate on the right side, with a boss inclined at 30°, carrying the 4-pole LP-16 socket facing down (drawn with the 2-pole model, same outside): brings in the two +5 V / ground pairs from the power supply. Socket screws supplied with it."]
+    }
+  ],
+  "page": {
+    "fr": {"note": "Boîtier {size:frame} mm, conçu dans Fusion (design « megazillo » v{version}) ; maquette reconstruite dans Blender depuis cet export."},
+    "en": {"note": "{size:frame} mm enclosure, designed in Fusion (design \"megazillo\" v{version}); mockup rebuilt in Blender from that export."}
+  }
+}

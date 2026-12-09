@@ -1,0 +1,162 @@
+{
+ "description": "Panel link bars of the final assembly (2026-12-09): 12 identical bars (10 in the model + 2 spares), pin pitch 15 mm (from the pitch coupons, tried across the row joint; these also test it along the rows), pins 7.2 mm (fit -0.2, press fit), bar flat on the bed, pins up. STL from design/fusion/scripts/fit_coupons.py (run_final, export(ctx, 'link_final', 'links_final')), Fusion design megazillo-test-coupons. PETG black (head 3 of the u1-petg template); no filament profile.",
+ "template": "u1-petg",
+ "objects": [
+  {
+   "name": "link_01",
+   "filament": 3,
+   "position": [
+    95,
+    80
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_02",
+   "filament": 3,
+   "position": [
+    125,
+    80
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_03",
+   "filament": 3,
+   "position": [
+    155,
+    80
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_04",
+   "filament": 3,
+   "position": [
+    95,
+    100
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_05",
+   "filament": 3,
+   "position": [
+    125,
+    100
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_06",
+   "filament": 3,
+   "position": [
+    155,
+    100
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_07",
+   "filament": 3,
+   "position": [
+    95,
+    120
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_08",
+   "filament": 3,
+   "position": [
+    125,
+    120
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_09",
+   "filament": 3,
+   "position": [
+    155,
+    120
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_10",
+   "filament": 3,
+   "position": [
+    95,
+    140
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_11",
+   "filament": 3,
+   "position": [
+    125,
+    140
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  },
+  {
+   "name": "link_12",
+   "filament": 3,
+   "position": [
+    155,
+    140
+   ],
+   "parts": [
+    {
+     "stl": "link_final.stl"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+# Test bench for the Hi-Link HLK-LD6004 60 GHz presence radar, alone on an ESP32-S3-DevKitC-1.
+# Setup, wiring and test protocol: docs/presence-radar-test.md. Hardware facts: docs/hardware/hlk-ld6004/specs.md.
+# Needs ESPHome >= 2026.11 (the ld6004 component was added in 2026.11.0). Not compiled yet: compile only on request.
+#
+# Wiring (ESP32-S3-DevKitC-1 v1.1, header J1):
+#   GPIO17 (U1TXD, J1-10) -> radar RX0
+#   GPIO18 (U1RXD, J1-11) <- radar TX0
+#   GPIO16 (J1-9)         <- radar OUT / P20 (optional)
+#   5V (J1-21)            -> MCP1826S-3.3 LDO input; LDO output -> radar 3V3. Never the board's 3V3 pin.
+#   G                     -> radar GND, LDO GND; radar BOOT1 tied to GND.
+
+substitutions:
+  # Update rate of the X/Y/Z target sensors sent to Home Assistant and the logs. The component default is 1 s;
+  # lower it (e.g. 100ms) only for a short rate test: every update also goes to the Home Assistant recorder.
+  position_throttle: 250ms
+
+esphome:
+  name: radar-test
+  friendly_name: Radar Test
+  min_version: 2026.11.0   # first release with the ld6004 component
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+  hardware_uart: USB_SERIAL_JTAG   # logs on the board's "USB" port; UART0 stays free
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret radar_test_api_key
+
+ota:
+  - platform: esphome
+
+uart:
+  id: radar_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO18
+  baud_rate: 115200
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+ld6004:
+  id: radar
+  uart_id: radar_uart
+
+binary_sensor:
+  - platform: ld6004
+    ld6004_id: radar
+    target:
+      name: Presence
+    target_1:
+      name: Target 1 Presence
+    target_2:
+      name: Target 2 Presence
+    target_3:
+      name: Target 3 Presence
+    detection_area_0:
+      name: Left Seat Presence     # detection area 0 = left seat
+    detection_area_1:
+      name: Right Seat Presence    # detection area 1 = right seat
+    detection_area_2:
+      name: Area 2 Presence
+    detection_area_3:
+      name: Area 3 Presence
+  # Physical level of the radar OUT / P20 pin, independent of the UART reports.
+  - platform: gpio
+    name: Radar OUT Pin
+    pin:
+      number: GPIO16
+      mode:
+        input: true
+        pulldown: true   # reads off if the wire is not fitted
+
+sensor:
+  - platform: ld6004
+    ld6004_id: radar
+    target_count:
+      name: Target Count
+    point_count:
+      name: Point Count            # only while the Point Cloud switch is on
+    target_1:
+      x:
+        name: Target 1 X
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      y:
+        name: Target 1 Y
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      z:
+        name: Target 1 Z
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      doppler_index:
+        name: Target 1 Doppler Index
+      cluster_id:
+        name: Target 1 Cluster
+    target_2:
+      x:
+        name: Target 2 X
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      y:
+        name: Target 2 Y
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      z:
+        name: Target 2 Z
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      doppler_index:
+        name: Target 2 Doppler Index
+      cluster_id:
+        name: Target 2 Cluster
+    target_3:
+      x:
+        name: Target 3 X
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      y:
+        name: Target 3 Y
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      z:
+        name: Target 3 Z
+        filters:
+          - throttle_with_priority: ${position_throttle}
+      doppler_index:
+        name: Target 3 Doppler Index
+      cluster_id:
+        name: Target 3 Cluster
+    # Stored areas, read back on boot and with the Get Areas button.
+    detection_area_0:
+      x_min: {name: Detection 0 X Min}
+      x_max: {name: Detection 0 X Max}
+      y_min: {name: Detection 0 Y Min}
+      y_max: {name: Detection 0 Y Max}
+      z_min: {name: Detection 0 Z Min}
+      z_max: {name: Detection 0 Z Max}
+    detection_area_1:
+      x_min: {name: Detection 1 X Min}
+      x_max: {name: Detection 1 X Max}
+      y_min: {name: Detection 1 Y Min}
+      y_max: {name: Detection 1 Y Max}
+      z_min: {name: Detection 1 Z Min}
+      z_max: {name: Detection 1 Z Max}
+    detection_area_2:
+      x_min: {name: Detection 2 X Min}
+      x_max: {name: Detection 2 X Max}
+      y_min: {name: Detection 2 Y Min}
+      y_max: {name: Detection 2 Y Max}
+      z_min: {name: Detection 2 Z Min}
+      z_max: {name: Detection 2 Z Max}
+    detection_area_3:
+      x_min: {name: Detection 3 X Min}
+      x_max: {name: Detection 3 X Max}
+      y_min: {name: Detection 3 Y Min}
+      y_max: {name: Detection 3 Y Max}
+      z_min: {name: Detection 3 Z Min}
+      z_max: {name: Detection 3 Z Max}
+    interference_area_0:
+      x_min: {name: Interference 0 X Min}
+      x_max: {name: Interference 0 X Max}
+      y_min: {name: Interference 0 Y Min}
+      y_max: {name: Interference 0 Y Max}
+      z_min: {name: Interference 0 Z Min}
+      z_max: {name: Interference 0 Z Max}
+    interference_area_1:
+      x_min: {name: Interference 1 X Min}
+      x_max: {name: Interference 1 X Max}
+      y_min: {name: Interference 1 Y Min}
+      y_max: {name: Interference 1 Y Max}
+      z_min: {name: Interference 1 Z Min}
+      z_max: {name: Interference 1 Z Max}
+    interference_area_2:
+      x_min: {name: Interference 2 X Min}
+      x_max: {name: Interference 2 X Max}
+      y_min: {name: Interference 2 Y Min}
+      y_max: {name: Interference 2 Y Max}
+      z_min: {name: Interference 2 Z Min}
+      z_max: {name: Interference 2 Z Max}
+    interference_area_3:
+      x_min: {name: Interference 3 X Min}
+      x_max: {name: Interference 3 X Max}
+      y_min: {name: Interference 3 Y Min}
+      y_max: {name: Interference 3 Y Max}
+      z_min: {name: Interference 3 Z Min}
+      z_max: {name: Interference 3 Z Max}
+    dwell_area_0:
+      x_min: {name: Dwell 0 X Min}
+      x_max: {name: Dwell 0 X Max}
+      y_min: {name: Dwell 0 Y Min}
+      y_max: {name: Dwell 0 Y Max}
+      z_min: {name: Dwell 0 Z Min}
+      z_max: {name: Dwell 0 Z Max}
+  # Link health during long tests.
+  - platform: wifi_signal
+    name: WiFi Signal
+    update_interval: 60s
+  - platform: uptime
+    name: Uptime
+
+text_sensor:
+  - platform: ld6004
+    ld6004_id: radar
+    work_mode:
+      name: Work Mode
+    ota_version:
+      name: Radar Firmware Version
+
+number:
+  - platform: ld6004
+    ld6004_id: radar
+    hold_delay:
+      name: Hold Delay
+    z_min:
+      name: Global Z Min
+    z_max:
+      name: Global Z Max
+    dwell_lifetime:
+      name: Dwell Lifetime         # raw counter: seconds x 20
+    output_interval:
+      name: Output Interval        # frames of 50 ms
+    area_config:
+      x_min: {name: Area X Min}
+      x_max: {name: Area X Max}
+      y_min: {name: Area Y Min}
+      y_max: {name: Area Y Max}
+      z_min: {name: Area Z Min}
+      z_max: {name: Area Z Max}
+
+select:
+  - platform: ld6004
+    ld6004_id: radar
+    sensitivity:
+      name: Sensitivity
+    trigger_speed:
+      name: Trigger Speed
+    installation_mode:
+      name: Installation Mode
+    area_id:
+      name: Area ID
+    work_mode:
+      name: Work Mode Setting
+    p20_mode:
+      name: P20 Mode
+
+switch:
+  - platform: ld6004
+    ld6004_id: radar
+    point_cloud:
+      name: Point Cloud            # heavy stream on 115200 baud: on only while reading Point Count
+    target_display:
+      name: Target Display
+
+button:
+  - platform: ld6004
+    ld6004_id: radar
+    apply_area:
+      name: Apply Area
+    auto_interference:
+      name: Auto Interference
+    get_areas:
+      name: Get Areas
+    clear_interference:
+      name: Clear Interference
+    reset_detection_area:
+      name: Reset Detection Area
+    get_delay:
+      name: Get Hold Delay
+    get_sensitivity:
+      name: Get Sensitivity
+    get_trigger_speed:
+      name: Get Trigger Speed
+    get_z_range:
+      name: Get Z Range
+    get_installation:
+      name: Get Installation
+    reset_unattended:
+      name: Reset Unattended
+    clear_dwell:
+      name: Clear Dwell
+  - platform: restart
+    name: Restart

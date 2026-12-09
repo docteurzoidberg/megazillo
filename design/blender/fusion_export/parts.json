@@ -1,0 +1,3068 @@
+{
+ "source": {
+  "document": "megazillo",
+  "version": 20,
+  "modified": false
+ },
+ "units": "mm, Fusion frame: x right, y from the front face towards the wall, z up",
+ "materials": {
+  "mz_petg_khaki": {
+   "rgb": [
+    84,
+    113,
+    23
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "mz_black_oxide": {
+   "rgb": [
+    35,
+    35,
+    38
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "mz_petg_black": {
+   "rgb": [
+    22,
+    22,
+    22
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "Opaque(126,126,134)": {
+   "rgb": [
+    126,
+    126,
+    134
+   ],
+   "metal": false,
+   "roughness": 0.2,
+   "opacity": 1.0
+  },
+  "Opaque(14,14,16)": {
+   "rgb": [
+    14,
+    14,
+    16
+   ],
+   "metal": false,
+   "roughness": 0.2,
+   "opacity": 1.0
+  },
+  "PETG noir - logo": {
+   "rgb": [
+    27,
+    27,
+    27
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "Brass - Polished": {
+   "rgb": [
+    243,
+    203,
+    124
+   ],
+   "metal": true,
+   "roughness": 0.077,
+   "opacity": 1.0
+  },
+  "Steel - Satin": {
+   "rgb": [
+    160,
+    160,
+    160
+   ],
+   "metal": true,
+   "roughness": 0.265,
+   "opacity": 1.0
+  },
+  "mz_smoke": {
+   "rgb": [
+    5,
+    5,
+    6
+   ],
+   "metal": false,
+   "roughness": 0.05,
+   "opacity": 0.88
+  },
+  "PEEK": {
+   "rgb": [
+    153,
+    130,
+    94
+   ],
+   "metal": false,
+   "roughness": 0.447,
+   "opacity": 1.0
+  },
+  "Polymide (Kapton)": {
+   "rgb": [
+    200,
+    142,
+    7
+   ],
+   "metal": false,
+   "roughness": 0.265,
+   "opacity": 1.0
+  },
+  "mz_controller_pcb": {
+   "rgb": [
+    24,
+    74,
+    160
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "mz_controller_metal": {
+   "rgb": [
+    190,
+    190,
+    195
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "mz_controller_black": {
+   "rgb": [
+    25,
+    25,
+    25
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "mz_controller_white": {
+   "rgb": [
+    235,
+    232,
+    222
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "mz_controller_keepout": {
+   "rgb": [
+    120,
+    120,
+    120
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 0.35
+  },
+  "mz_controller_brass": {
+   "rgb": [
+    200,
+    170,
+    100
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "mz_link": {
+   "rgb": [
+    60,
+    150,
+    220
+   ],
+   "metal": false,
+   "roughness": 0.707,
+   "opacity": 1.0
+  },
+  "Acrylic (Clear)": {
+   "rgb": [
+    246,
+    246,
+    243
+   ],
+   "metal": false,
+   "roughness": 0.0,
+   "opacity": 1.0
+  },
+  "PLA-orange": {
+   "rgb": [
+    254,
+    80,
+    0
+   ],
+   "metal": false,
+   "roughness": 0.265,
+   "opacity": 1.0
+  }
+ },
+ "meshes": {
+  "body:frame/frame_left": [
+   {
+    "material": "mz_petg_khaki",
+    "offset": 0,
+    "verts": 1372,
+    "tris": 1188
+   }
+  ],
+  "body:frame/frame_bottom": [
+   {
+    "material": "mz_petg_khaki",
+    "offset": 47184,
+    "verts": 450,
+    "tris": 356
+   }
+  ],
+  "body:frame/frame_top": [
+   {
+    "material": "mz_petg_khaki",
+    "offset": 62256,
+    "verts": 450,
+    "tris": 356
+   }
+  ],
+  "body:frame/frame_right": [
+   {
+    "material": "mz_petg_khaki",
+    "offset": 77328,
+    "verts": 1372,
+    "tris": 1188
+   }
+  ],
+  "body:frame/key_3": [
+   {
+    "material": "mz_black_oxide",
+    "offset": 124512,
+    "verts": 36,
+    "tris": 20
+   }
+  ],
+  "body:frame/key_2": [
+   {
+    "material": "mz_black_oxide",
+    "offset": 125616,
+    "verts": 36,
+    "tris": 20
+   }
+  ],
+  "body:frame/key_1": [
+   {
+    "material": "mz_black_oxide",
+    "offset": 126720,
+    "verts": 36,
+    "tris": 20
+   }
+  ],
+  "body:frame/key_4": [
+   {
+    "material": "mz_black_oxide",
+    "offset": 127824,
+    "verts": 36,
+    "tris": 20
+   }
+  ],
+  "body:side_plate/side_plate": [
+   {
+    "material": "mz_petg_black",
+    "offset": 128928,
+    "verts": 628,
+    "tris": 604
+   }
+  ],
+  "body:side_plate_lp16/side_plate_lp16": [
+   {
+    "material": "mz_petg_khaki",
+    "offset": 151248,
+    "verts": 1244,
+    "tris": 1192
+   }
+  ],
+  "model:connector_LP-16_2pole": [
+   {
+    "material": "Opaque(126,126,134)",
+    "offset": 195408,
+    "verts": 158,
+    "tris": 156
+   },
+   {
+    "material": "Opaque(14,14,16)",
+    "offset": 201072,
+    "verts": 948,
+    "tris": 844
+   },
+   {
+    "material": "PETG noir - logo",
+    "offset": 233952,
+    "verts": 982,
+    "tris": 896
+   }
+  ],
+  "model:heat_insert_M3": [
+   {
+    "material": "Brass - Polished",
+    "offset": 268272,
+    "verts": 148,
+    "tris": 144
+   }
+  ],
+  "model:screw_FHCS_M3x12": [
+   {
+    "material": "Steel - Satin",
+    "offset": 273552,
+    "verts": 158,
+    "tris": 136
+   }
+  ],
+  "body:acrylic/acrylic_smoked_30": [
+   {
+    "material": "mz_smoke",
+    "offset": 278976,
+    "verts": 24,
+    "tris": 12
+   }
+  ],
+  "model:panel_P2.5_64x32_adafruit_5036": [
+   {
+    "material": "PEEK",
+    "offset": 279696,
+    "verts": 24,
+    "tris": 12
+   },
+   {
+    "material": "Steel - Satin",
+    "offset": 280416,
+    "verts": 52348,
+    "tris": 47964
+   },
+   {
+    "material": "Polymide (Kapton)",
+    "offset": 2112336,
+    "verts": 984,
+    "tris": 960
+   }
+  ],
+  "model:controller_waveshare_ESP32-S3-RGB-Matrix": [
+   {
+    "material": "mz_controller_pcb",
+    "offset": 2147472,
+    "verts": 158,
+    "tris": 136
+   },
+   {
+    "material": "mz_controller_metal",
+    "offset": 2152896,
+    "verts": 144,
+    "tris": 72
+   },
+   {
+    "material": "mz_controller_black",
+    "offset": 2157216,
+    "verts": 96,
+    "tris": 48
+   },
+   {
+    "material": "mz_controller_white",
+    "offset": 2160096,
+    "verts": 72,
+    "tris": 36
+   },
+   {
+    "material": "mz_controller_brass",
+    "offset": 2162256,
+    "verts": 420,
+    "tris": 408
+   }
+  ],
+  "body:back_cover/cover_left": [
+   {
+    "material": "mz_petg_black",
+    "offset": 2177232,
+    "verts": 2412,
+    "tris": 2344
+   }
+  ],
+  "body:back_cover/cover_middle": [
+   {
+    "material": "mz_petg_black",
+    "offset": 2263248,
+    "verts": 2280,
+    "tris": 2220
+   }
+  ],
+  "body:back_cover/cover_right": [
+   {
+    "material": "mz_petg_black",
+    "offset": 2344608,
+    "verts": 2968,
+    "tris": 2808
+   }
+  ],
+  "body:panel_links/link_01": [
+   {
+    "material": "mz_link",
+    "offset": 2449536,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_02": [
+   {
+    "material": "mz_link",
+    "offset": 2466720,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_03": [
+   {
+    "material": "mz_link",
+    "offset": 2483904,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_04": [
+   {
+    "material": "mz_link",
+    "offset": 2501088,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_05": [
+   {
+    "material": "mz_link",
+    "offset": 2518272,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_06": [
+   {
+    "material": "mz_link",
+    "offset": 2535456,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_07": [
+   {
+    "material": "mz_link",
+    "offset": 2552640,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_08": [
+   {
+    "material": "mz_link",
+    "offset": 2569824,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_09": [
+   {
+    "material": "mz_link",
+    "offset": 2587008,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "body:panel_links/link_10": [
+   {
+    "material": "mz_link",
+    "offset": 2604192,
+    "verts": 484,
+    "tris": 464
+   }
+  ],
+  "model:screw_SHCS_M3x12": [
+   {
+    "material": "Steel - Satin",
+    "offset": 2621376,
+    "verts": 144,
+    "tris": 124
+   }
+  ],
+  "model:screw_SHCS_M3x6": [
+   {
+    "material": "Steel - Satin",
+    "offset": 2626320,
+    "verts": 164,
+    "tris": 144
+   }
+  ],
+  "model:wago_221-415": [
+   {
+    "material": "Acrylic (Clear)",
+    "offset": 2631984,
+    "verts": 280,
+    "tris": 188
+   },
+   {
+    "material": "PLA-orange",
+    "offset": 2640960,
+    "verts": 800,
+    "tris": 600
+   }
+  ]
+ },
+ "items": [
+  {
+   "name": "frame_left",
+   "component": "frame",
+   "path": "frame:1",
+   "mesh": "body:frame/frame_left",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "frame_bottom",
+   "component": "frame",
+   "path": "frame:1",
+   "mesh": "body:frame/frame_bottom",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "frame_top",
+   "component": "frame",
+   "path": "frame:1",
+   "mesh": "body:frame/frame_top",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "frame_right",
+   "component": "frame",
+   "path": "frame:1",
+   "mesh": "body:frame/frame_right",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "key_3",
+   "component": "frame",
+   "path": "frame:1",
+   "mesh": "body:frame/key_3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "key_2",
+   "component": "frame",
+   "path": "frame:1",
+   "mesh": "body:frame/key_2",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "key_1",
+   "component": "frame",
+   "path": "frame:1",
+   "mesh": "body:frame/key_1",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "key_4",
+   "component": "frame",
+   "path": "frame:1",
+   "mesh": "body:frame/key_4",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "side_plate",
+   "component": "side_plate",
+   "path": "side_plate:2",
+   "mesh": "body:side_plate/side_plate",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -248.0,
+    1.0,
+    0.0,
+    0.0,
+    26.5,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "side_plate_lp16",
+   "component": "side_plate_lp16",
+   "path": "side_plate_lp16:1",
+   "mesh": "body:side_plate_lp16/side_plate_lp16",
+   "matrix": [
+    0.0,
+    0.0,
+    1.0,
+    248.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    26.5,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "connector_LP-16_2pole:1",
+   "component": "connector_LP-16_2pole",
+   "path": "side_plate_lp16:1/connector_LP-16_2pole:1",
+   "mesh": "model:connector_LP-16_2pole",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    261.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    26.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    5.509619,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:1",
+   "component": "heat_insert_M3",
+   "path": "side_plate_lp16:1/heat_insert_M3:1",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    266.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    36.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    14.169873,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:2",
+   "component": "heat_insert_M3",
+   "path": "side_plate_lp16:1/heat_insert_M3:2",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    266.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    16.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    14.169873,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:3",
+   "component": "heat_insert_M3",
+   "path": "side_plate_lp16:1/heat_insert_M3:3",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    256.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    16.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    -3.150635,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:4",
+   "component": "heat_insert_M3",
+   "path": "side_plate_lp16:1/heat_insert_M3:4",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    256.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    36.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    -3.150635,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:1",
+   "component": "screw_FHCS_M3x12",
+   "path": "side_plate_lp16:1/screw_FHCS_M3x12:1",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    269.204294,
+    -1.0,
+    -0.0,
+    -0.0,
+    36.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    12.319873,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:2",
+   "component": "screw_FHCS_M3x12",
+   "path": "side_plate_lp16:1/screw_FHCS_M3x12:2",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    259.204294,
+    -1.0,
+    -0.0,
+    -0.0,
+    36.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    -5.000635,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:3",
+   "component": "screw_FHCS_M3x12",
+   "path": "side_plate_lp16:1/screw_FHCS_M3x12:3",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    269.204294,
+    -1.0,
+    -0.0,
+    -0.0,
+    16.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    12.319873,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:4",
+   "component": "screw_FHCS_M3x12",
+   "path": "side_plate_lp16:1/screw_FHCS_M3x12:4",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    -0.0,
+    -0.5,
+    0.866025,
+    259.204294,
+    -1.0,
+    -0.0,
+    -0.0,
+    16.5,
+    0.0,
+    -0.866025,
+    -0.5,
+    -5.000635,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "acrylic_smoked_30",
+   "component": "acrylic",
+   "path": "acrylic:1",
+   "mesh": "body:acrylic/acrylic_smoked_30",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "panel_P2.5_64x32_adafruit_5036:1",
+   "component": "panel_P2.5_64x32_adafruit_5036",
+   "path": "panels:1/panel_P2.5_64x32_adafruit_5036:1",
+   "mesh": "model:panel_P2.5_64x32_adafruit_5036",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -240.0,
+    0.0,
+    0.0,
+    1.0,
+    6.2,
+    0.0,
+    -1.0,
+    0.0,
+    80.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "panel_P2.5_64x32_adafruit_5036:2",
+   "component": "panel_P2.5_64x32_adafruit_5036",
+   "path": "panels:1/panel_P2.5_64x32_adafruit_5036:2",
+   "mesh": "model:panel_P2.5_64x32_adafruit_5036",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -80.0,
+    0.0,
+    0.0,
+    1.0,
+    6.2,
+    0.0,
+    -1.0,
+    0.0,
+    80.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "panel_P2.5_64x32_adafruit_5036:3",
+   "component": "panel_P2.5_64x32_adafruit_5036",
+   "path": "panels:1/panel_P2.5_64x32_adafruit_5036:3",
+   "mesh": "model:panel_P2.5_64x32_adafruit_5036",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    80.0,
+    0.0,
+    0.0,
+    1.0,
+    6.2,
+    0.0,
+    -1.0,
+    0.0,
+    80.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "panel_P2.5_64x32_adafruit_5036:4",
+   "component": "panel_P2.5_64x32_adafruit_5036",
+   "path": "panels:1/panel_P2.5_64x32_adafruit_5036:4",
+   "mesh": "model:panel_P2.5_64x32_adafruit_5036",
+   "matrix": [
+    -1.0,
+    0.0,
+    0.0,
+    -80.0,
+    0.0,
+    0.0,
+    1.0,
+    6.2,
+    0.0,
+    1.0,
+    0.0,
+    -80.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "panel_P2.5_64x32_adafruit_5036:5",
+   "component": "panel_P2.5_64x32_adafruit_5036",
+   "path": "panels:1/panel_P2.5_64x32_adafruit_5036:5",
+   "mesh": "model:panel_P2.5_64x32_adafruit_5036",
+   "matrix": [
+    -1.0,
+    0.0,
+    0.0,
+    80.0,
+    0.0,
+    0.0,
+    1.0,
+    6.2,
+    0.0,
+    1.0,
+    0.0,
+    -80.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "panel_P2.5_64x32_adafruit_5036:6",
+   "component": "panel_P2.5_64x32_adafruit_5036",
+   "path": "panels:1/panel_P2.5_64x32_adafruit_5036:6",
+   "mesh": "model:panel_P2.5_64x32_adafruit_5036",
+   "matrix": [
+    -1.0,
+    0.0,
+    0.0,
+    240.0,
+    0.0,
+    0.0,
+    1.0,
+    6.2,
+    0.0,
+    1.0,
+    0.0,
+    -80.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "controller_waveshare_ESP32-S3-RGB-Matrix:1",
+   "component": "controller_waveshare_ESP32-S3-RGB-Matrix",
+   "path": "controller_waveshare_ESP32-S3-RGB-Matrix:1",
+   "mesh": "model:controller_waveshare_ESP32-S3-RGB-Matrix",
+   "matrix": [
+    -1.0,
+    0.0,
+    0.0,
+    217.5,
+    0.0,
+    0.0,
+    1.0,
+    20.8,
+    0.0,
+    1.0,
+    0.0,
+    7.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "cover_left",
+   "component": "back_cover",
+   "path": "back_cover:1",
+   "mesh": "body:back_cover/cover_left",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "cover_middle",
+   "component": "back_cover",
+   "path": "back_cover:1",
+   "mesh": "body:back_cover/cover_middle",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "cover_right",
+   "component": "back_cover",
+   "path": "back_cover:1",
+   "mesh": "body:back_cover/cover_right",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_01",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_01",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_02",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_02",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_03",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_03",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_04",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_04",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_05",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_05",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_06",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_06",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_07",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_07",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_08",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_08",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_09",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_09",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "link_10",
+   "component": "panel_links",
+   "path": "panel_links:1",
+   "mesh": "body:panel_links/link_10",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:5",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:5",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -239.616295,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    -79.616295,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:6",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:6",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -239.616295,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    79.616295,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:7",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:7",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -130.0,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    -80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:8",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:8",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -130.0,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:9",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:9",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -40.0,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    -80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:10",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:10",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -40.0,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:11",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:11",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    40.0,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    -80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:12",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:12",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    40.0,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:13",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:13",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    130.0,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    -80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:14",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:14",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    130.0,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:15",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:15",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    239.616295,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    -79.616295,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:16",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:16",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    239.616295,
+    0.0,
+    0.0,
+    1.0,
+    44.0,
+    0.0,
+    -1.0,
+    0.0,
+    79.616295,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:17",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:17",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -248.0,
+    0.0,
+    1.0,
+    0.0,
+    38.5,
+    1.0,
+    0.0,
+    0.0,
+    -68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:18",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:18",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -248.0,
+    0.0,
+    1.0,
+    0.0,
+    14.5,
+    1.0,
+    0.0,
+    0.0,
+    -68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:19",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:19",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -248.0,
+    0.0,
+    1.0,
+    0.0,
+    14.5,
+    1.0,
+    0.0,
+    0.0,
+    68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:20",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:20",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -248.0,
+    0.0,
+    1.0,
+    0.0,
+    38.5,
+    1.0,
+    0.0,
+    0.0,
+    68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:21",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:21",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    0.0,
+    0.0,
+    1.0,
+    248.0,
+    0.0,
+    -1.0,
+    0.0,
+    14.5,
+    1.0,
+    0.0,
+    0.0,
+    -68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:22",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:22",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    0.0,
+    0.0,
+    1.0,
+    248.0,
+    0.0,
+    -1.0,
+    0.0,
+    38.5,
+    1.0,
+    0.0,
+    0.0,
+    -68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:23",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:23",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    0.0,
+    0.0,
+    1.0,
+    248.0,
+    0.0,
+    -1.0,
+    0.0,
+    38.5,
+    1.0,
+    0.0,
+    0.0,
+    68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:24",
+   "component": "heat_insert_M3",
+   "path": "hardware:1/heat_insert_M3:24",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    0.0,
+    0.0,
+    1.0,
+    248.0,
+    0.0,
+    -1.0,
+    0.0,
+    14.5,
+    1.0,
+    0.0,
+    0.0,
+    68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:1",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:1",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -223.309767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:2",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:2",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -223.309767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:3",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:3",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -223.290233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:4",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:4",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -223.290233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:5",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:5",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -96.709767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:6",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:6",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -96.709767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:7",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:7",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -96.690233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:8",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:8",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -96.690233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:9",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:9",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -63.309767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:10",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:10",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -63.309767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:11",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:11",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -63.290233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:12",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:12",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -63.290233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:13",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:13",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    63.290233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:14",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:14",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    63.290233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:15",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:15",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    63.309767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:16",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:16",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    63.309767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:17",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:17",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    96.690233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:18",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:18",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    96.690233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:19",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:19",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    96.709767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:20",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:20",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    96.709767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:21",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:21",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    223.290233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:22",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:22",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    223.290233,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    -7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:23",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:23",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    223.309767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    7.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x12:24",
+   "component": "screw_SHCS_M3x12",
+   "path": "hardware:1/screw_SHCS_M3x12:24",
+   "mesh": "model:screw_SHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    223.309767,
+    0.0,
+    0.0,
+    1.0,
+    25.7,
+    0.0,
+    -1.0,
+    0.0,
+    72.322001,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x6:1",
+   "component": "screw_SHCS_M3x6",
+   "path": "hardware:1/screw_SHCS_M3x6:1",
+   "mesh": "model:screw_SHCS_M3x6",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -250.0,
+    1.0,
+    0.0,
+    0.0,
+    38.5,
+    0.0,
+    -1.0,
+    0.0,
+    -68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x6:2",
+   "component": "screw_SHCS_M3x6",
+   "path": "hardware:1/screw_SHCS_M3x6:2",
+   "mesh": "model:screw_SHCS_M3x6",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -250.0,
+    1.0,
+    0.0,
+    0.0,
+    14.5,
+    0.0,
+    -1.0,
+    0.0,
+    -68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x6:3",
+   "component": "screw_SHCS_M3x6",
+   "path": "hardware:1/screw_SHCS_M3x6:3",
+   "mesh": "model:screw_SHCS_M3x6",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -250.0,
+    1.0,
+    0.0,
+    0.0,
+    38.5,
+    0.0,
+    -1.0,
+    0.0,
+    68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x6:4",
+   "component": "screw_SHCS_M3x6",
+   "path": "hardware:1/screw_SHCS_M3x6:4",
+   "mesh": "model:screw_SHCS_M3x6",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    -250.0,
+    1.0,
+    0.0,
+    0.0,
+    14.5,
+    0.0,
+    -1.0,
+    0.0,
+    68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x6:5",
+   "component": "screw_SHCS_M3x6",
+   "path": "hardware:1/screw_SHCS_M3x6:5",
+   "mesh": "model:screw_SHCS_M3x6",
+   "matrix": [
+    -0.0,
+    -0.0,
+    1.0,
+    250.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    14.5,
+    0.0,
+    -1.0,
+    0.0,
+    -68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x6:6",
+   "component": "screw_SHCS_M3x6",
+   "path": "hardware:1/screw_SHCS_M3x6:6",
+   "mesh": "model:screw_SHCS_M3x6",
+   "matrix": [
+    -0.0,
+    -0.0,
+    1.0,
+    250.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    38.5,
+    0.0,
+    -1.0,
+    0.0,
+    -68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x6:7",
+   "component": "screw_SHCS_M3x6",
+   "path": "hardware:1/screw_SHCS_M3x6:7",
+   "mesh": "model:screw_SHCS_M3x6",
+   "matrix": [
+    -0.0,
+    -0.0,
+    1.0,
+    250.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    14.5,
+    0.0,
+    -1.0,
+    0.0,
+    68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_SHCS_M3x6:8",
+   "component": "screw_SHCS_M3x6",
+   "path": "hardware:1/screw_SHCS_M3x6:8",
+   "mesh": "model:screw_SHCS_M3x6",
+   "matrix": [
+    -0.0,
+    -0.0,
+    1.0,
+    250.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    38.5,
+    0.0,
+    -1.0,
+    0.0,
+    68.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:5",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:5",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -239.616295,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    -79.616295,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:6",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:6",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -239.616295,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    79.616295,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:7",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:7",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -130.0,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    -80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:8",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:8",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -130.0,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:9",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:9",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -40.0,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    -80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:10",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:10",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    -40.0,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:11",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:11",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    40.0,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    -80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:12",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:12",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    40.0,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:13",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:13",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    130.0,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    -80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:14",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:14",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    130.0,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    80.7,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:15",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:15",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    239.616295,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    -79.616295,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:16",
+   "component": "screw_FHCS_M3x12",
+   "path": "hardware:1/screw_FHCS_M3x12:16",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    239.616295,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    79.616295,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "wago_221-415:1",
+   "component": "wago_221-415",
+   "path": "hardware:1/wago_221-415:1",
+   "mesh": "model:wago_221-415",
+   "matrix": [
+    -1.0,
+    0.0,
+    0.0,
+    188.45,
+    0.0,
+    0.258819,
+    -0.965926,
+    35.955375,
+    0.0,
+    -0.965926,
+    -0.258819,
+    -43.906743,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "wago_221-415:2",
+   "component": "wago_221-415",
+   "path": "hardware:1/wago_221-415:2",
+   "mesh": "model:wago_221-415",
+   "matrix": [
+    -1.0,
+    0.0,
+    0.0,
+    224.75,
+    0.0,
+    0.258819,
+    -0.965926,
+    35.955375,
+    0.0,
+    -0.965926,
+    -0.258819,
+    -43.906743,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}
