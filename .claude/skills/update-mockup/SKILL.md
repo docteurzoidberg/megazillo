@@ -106,7 +106,8 @@ mv ~/mz-shot-tmp/*.png "$W"/ ; rm -rf ~/mz-shot-tmp ; fuser -k 8931/tcp
 
 ## 4. Publish
 
-Only when the maintainer asks. The page's link is in `ARTIFACTS.md` (local, not in git). With the artifact tools:
+GitHub Pages follows by itself: the workflow `.github/workflows/pages.yml` deploys the page on the next push to
+`main`. The private artifact: only when the maintainer asks. The page's link is in `ARTIFACTS.md` (local, not in git). With the artifact tools:
 read the artifact first (current version), then republish `$W/megazillo-exploded.html` to it as its `index.html`,
 keeping its title and icon.
 

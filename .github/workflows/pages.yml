@@ -1,0 +1,43 @@
+# Publishes the 3D mockup page (design/mockup/) on GitHub Pages: only the files the page loads (three.js and the
+# fonts come from their CDN). Runs when the page or its model changes on main, or by hand.
+name: Deploy the 3D mockup to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "design/mockup/index.html"
+      - "design/mockup/main.js"
+      - "design/mockup/style.css"
+      - "design/mockup/megazillo.glb"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect the page files
+        run: |
+          mkdir -p _site
+          cp design/mockup/index.html design/mockup/main.js design/mockup/style.css design/mockup/megazillo.glb _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

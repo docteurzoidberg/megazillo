@@ -5,8 +5,9 @@
 Page statique pour voir Megazillo assemblé ou éclaté, en français et en anglais : `index.html`, `main.js`,
 `style.css` et le modèle `megazillo.glb`. Pas de npm ni de build : three.js vient de jsDelivr (version fixée dans
 l'importmap de `index.html`). Reprise des pages du Raidmaster 403 et du Claudemètre. Elle montre le boîtier conçu dans Fusion
-(`docs/fr/enclosure.md`), par la maquette Blender qui en dérive. La même page, en un seul
-fichier, est publiée en artefact privé « Megazillo éclaté » (lien dans `ARTIFACTS.md`, hors git).
+(`docs/fr/enclosure.md`), par la maquette Blender qui en dérive. Elle est publiée sur GitHub
+Pages, https://docteurzoidberg.github.io/megazillo/, par le workflow `.github/workflows/pages.yml` (à chaque envoi sur `main` qui
+change la page ou son modèle). La version en un seul fichier ci-dessous sert à l'artefact privé du mainteneur.
 
 Pour la voir en local :
 

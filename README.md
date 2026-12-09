@@ -8,6 +8,8 @@ LED wall display: 6 HUB75 64×32 P2.5 panels (192 × 64 pixels, 480 × 160 mm), 
 ESPHome, integrated with Home Assistant. Enclosure printed on a Snapmaker U1, retro / military style, khaki frame,
 smoked acrylic front (no egg-crate grid, decided on 2026-12-09).
 
+**[3D mockup](https://docteurzoidberg.github.io/megazillo/?lang=en)**: the enclosure assembled or exploded, in your browser.
+
 **Status (2026-12-09)**: 3 MuenLed panels and the Waveshare controller received and measured; enclosure designed in
 Fusion (technical description: `docs/enclosure.md`), panel links and drilling template ready to print,
 enclosure parts not printed yet. Firmware done on the simulator, not flashed yet.

@@ -8,6 +8,8 @@ Afficheur mural à LED : 6 panneaux HUB75 64×32 P2,5 (192 × 64 pixels, 480 × 
 ESPHome, intégré à Home Assistant. Boîtier imprimé sur Snapmaker U1, style rétro / militaire, cadre kaki, façade
 en acrylique fumé (sans grille alvéolée, décision du 2026-12-09).
 
+**[Maquette 3D](https://docteurzoidberg.github.io/megazillo/?lang=fr)** : le boîtier assemblé ou éclaté, dans le navigateur.
+
 **État (2026-12-09)** : 3 dalles MuenLed et le contrôleur Waveshare reçus et mesurés ; boîtier conçu dans Fusion
 (description technique : `docs/fr/enclosure.md`), barrettes de liaison et patron de perçage prêts à imprimer, pièces du
 boîtier pas encore imprimées. Firmware fait sur le simulateur, pas encore flashé.
