@@ -32,3 +32,6 @@ ARTIFACTS.md
 /docs/hardware/*/sources/*
 !/docs/hardware/*/sources/README.md
 !/docs/hardware/*/sources/README.fr.md
+
+# README renders (made from the open Blender by render_readme.py; the published images are in docs/images/)
+/design/blender/renders/

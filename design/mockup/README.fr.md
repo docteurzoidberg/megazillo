@@ -7,7 +7,9 @@ Page statique pour voir Megazillo assemblé ou éclaté, en français et en angl
 l'importmap de `index.html`). Reprise des pages du Raidmaster 403 et du Claudemètre. Elle montre le boîtier conçu dans Fusion
 (`docs/fr/enclosure.md`), par la maquette Blender qui en dérive. Elle est publiée sur GitHub
 Pages, https://docteurzoidberg.github.io/megazillo/, par le workflow `.github/workflows/pages.yml` (à chaque envoi sur `main` qui
-change la page ou son modèle). La version en un seul fichier ci-dessous sert à l'artefact privé du mainteneur.
+change la page ou son modèle). La version en un seul fichier ci-dessous sert à l'artefact privé du mainteneur. Les images du README dans
+`docs/images/` (rendus) viennent de `design/blender/scripts/render_readme.py`, lancé dans Blender après une
+reconstruction de la maquette, puis converties en WebP (`ffmpeg -i <rendu>.png -c:v libwebp -quality 88 docs/images/render-<nom>.webp`).
 
 Pour la voir en local :
 

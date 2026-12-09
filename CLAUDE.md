@@ -63,6 +63,9 @@ in `CLAUDE.local.md` when it exists (not in git).
   repository as Windows sees it); the maintainer's value is in `CLAUDE.local.md`.
 - The 3D page is deployed on GitHub Pages (https://docteurzoidberg.github.io/megazillo/) by
   `.github/workflows/pages.yml` on every push to `main` that changes `design/mockup/` page files or the GLB.
+- README images (`docs/images/`): renders by `design/blender/scripts/render_readme.py` (separate scene, nothing
+  modelled, file not saved) and effect captures from the simulator, all WebP; redo the renders when the enclosure
+  changes visibly.
 - Never change a `.blend` file of another project: check `bpy.data.filepath` first.
 - Units: 1 Blender unit = 1 m; the Fusion export is in mm, Fusion frame (x right, y towards the wall, z up).
 - Hooks: `.claude/hooks/mockup-reminder.sh` flags a stale 3D page after a change of its inputs; `.githooks/pre-commit`

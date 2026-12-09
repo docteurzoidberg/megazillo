@@ -2,21 +2,47 @@
 
 **English** | [Français](README.fr.md)
 
-*A [Zilloscope](https://docteurzoidberg.github.io/zilloscope-docs/) project.*
+[![3D mockup](https://img.shields.io/badge/3D_mockup-live-f2a93b)](https://docteurzoidberg.github.io/megazillo/?lang=en)
+[![Zilloscope](https://img.shields.io/badge/Zilloscope-project-887f53)](https://docteurzoidberg.github.io/zilloscope-docs/)
+[![ESPHome](https://img.shields.io/badge/ESPHome-hub75-18bcf2)](https://esphome.io/components/display/hub75/)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/docs_%26_design-CC_BY_4.0-lightgrey)](LICENSE-CC-BY-4.0.md)
 
-LED wall display: 6 HUB75 64×32 P2.5 panels (192 × 64 pixels, 480 × 160 mm), driven by an ESP32-S3 running
-ESPHome, integrated with Home Assistant. Enclosure printed on a Snapmaker U1, retro / military style, khaki frame,
-smoked acrylic front (no egg-crate grid, decided on 2026-12-09).
+*A [Zilloscope](https://docteurzoidberg.github.io/zilloscope-docs/) project.* LED wall display: 6 HUB75 64×32 P2.5 panels (192 × 64 pixels, 480 × 160 mm),
+driven by an ESP32-S3 running ESPHome, integrated with Home Assistant. Enclosure printed on a Snapmaker U1,
+retro / military style, khaki frame, smoked acrylic front.
 
-**[3D mockup](https://docteurzoidberg.github.io/megazillo/?lang=en)**: the enclosure assembled or exploded, in your browser.
+<a href="https://docteurzoidberg.github.io/megazillo/?lang=en"><img src="docs/images/render-hero.webp" alt="Megazillo on a wall: khaki frame, smoked front, the screen showing the time and a spectrum" width="100%"></a>
 
-**Status (2026-12-09)**: 3 MuenLed panels and the Waveshare controller received and measured; enclosure designed in
-Fusion (technical description: `docs/enclosure.md`), panel links and drilling template ready to print,
-enclosure parts not printed yet. Firmware done on the simulator, not flashed yet.
+<sub>Blender render of the Fusion design. **[Open the interactive 3D mockup](https://docteurzoidberg.github.io/megazillo/?lang=en)**: assembled or exploded, every part named.</sub>
+
+## At a glance
+
+| | |
+|---|---|
+| **Screen** | 192 × 64 RGB pixels (12,288 LEDs), 480 × 160 mm, 6 HUB75 P2.5 64×32 panels |
+| **Enclosure** | 502 × 182 × 48 mm, hung on the wall by 2 keyholes |
+| **Controller** | Waveshare ESP32-S3-RGB-Matrix, 16 MB octal PSRAM |
+| **Firmware** | ESPHome `hub75`, 8-bit double buffer, 30-50 fps, from [zilloscope-sdk](https://github.com/docteurzoidberg/zilloscope-sdk) |
+| **Power** | 5 V from the PC power supply, 4-pole LP-16 inlet, ~40 W realistic worst case |
+| **Printing** | Snapmaker U1: khaki PETG frame in 4 pieces, black PETG back cover in 3, no visible screw on the front |
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/effect-clock.webp" alt="Clock screen"></td>
+<td width="33%"><img src="docs/images/effect-weather.webp" alt="Weather screen"></td>
+<td width="33%"><img src="docs/images/effect-fire.webp" alt="Fire effect"></td>
+</tr>
+</table>
+
+<sub>A few screens and effects of the firmware, captured on its simulator (zilloscope-sdk).</sub>
+
+**Status (2026-12-10)**: 3 MuenLed panels and the Waveshare controller received and measured; enclosure designed in
+Fusion (technical description: [`docs/enclosure.md`](docs/enclosure.md)), panel links and drilling template ready
+to print, enclosure parts not printed yet. Firmware done on the simulator, not flashed yet.
 
 This repository covers the hardware: studies, component sheets, enclosure, assembly. The software lives elsewhere
-(below). The documents are in English in `docs/`, with their French version in `docs/fr/`; a few READMEs of
-subfolders are in French only.
+(below). Every document is in English, with its French version (`docs/fr/`, `README.fr.md`).
 
 ## Software
 
@@ -68,16 +94,44 @@ models, pages) with the URL of each one; the documents themselves are third-part
 
 ## Design
 
+<img src="docs/images/render-exploded.webp" alt="Exploded view: back cover with its wells, panels, frame in 4 pieces, smoked acrylic, side plates, LP-16 inlet and hardware" width="100%">
+
+<sub>Exploded view, from the back: back cover, panels and their links, frame in 4 pieces, smoked acrylic; side plates and LP-16 inlet on the sides.</sub>
+
+The enclosure is designed in Fusion only; everything else derives from it:
+
+```mermaid
+flowchart LR
+  F["Fusion design<br/>megazillo"] -->|export_mockup_parts.py| E["Fusion export<br/>meshes + parts"]
+  E -->|build_enclosure_d.py| B["Blender mockup<br/>enclosure-d.blend"]
+  B -->|export_mockup.py| G["megazillo.glb"]
+  G -->|GitHub Actions| P["3D page<br/>GitHub Pages"]
+  B -->|render_readme.py| R["README renders"]
+  F -->|STL| S["print recipes"] -->|impression-3d| M["3MF for the U1"]
+```
+
+Power wiring (star distribution, one WAGO 221-415 per polarity):
+
+```mermaid
+flowchart LR
+  PSU["PC power supply<br/>2 × Molex 5 V"] -->|"2 pairs +5 V / GND"| LP["LP-16 inlet<br/>4-pole"]
+  LP -->|"1 fuse per pair, then a Y"| W["2 × WAGO 221-415<br/>+5 V and GND"]
+  W -->|3 Y cables| PN["6 panels<br/>(2 per cable)"]
+  W --> C["Waveshare controller"]
+  C -->|HUB75| PN
+```
+
 | File | Content |
 |---|---|
 | `design/blender/fusion_export/` | export of the parts of the Fusion design (`export_mockup_parts.py`): source of the Blender mockup |
 | `design/blender/enclosure-d.blend` | Blender mockup of the enclosure, assembled and exploded, rebuilt from the Fusion export |
 | `design/blender/scripts/build_enclosure_d.py` | script that rebuilds the mockup from the Fusion export |
 | `design/blender/scripts/export_mockup.py` | export of the mockup to the 3D page (`design/mockup/megazillo.glb`) |
+| `design/blender/scripts/render_readme.py` | renders of this README (`docs/images/`), made in Blender from the mockup |
 | `design/fusion/scripts/controller_model.py` | Fusion script of the space model of the Waveshare controller (2D drawing + photos) |
 | `design/fusion/scripts/*.py` | scripts of the Fusion designs `megazillo` (enclosure) and `megazillo-test-coupons` (test coupons, drilling template): frame and its cut into 4 pieces, side plates and LP-16, acrylic, panels and controller, back cover, panel links, hardware; role of each in `docs/enclosure.md` § 13 |
 | `print/` | print files: panel links and drilling template (`print/fit-coupons/`); see `print/README.md` |
-| `design/mockup/` | 3D page, assembled / exploded, French and English (three.js); see its `README.md` |
+| `design/mockup/` | 3D page, assembled / exploded, French and English (three.js), [online](https://docteurzoidberg.github.io/megazillo/); see its `README.md` |
 | `design/blender/models/lp16/` | LP-16 meshes exported from Fusion (former mockup; the socket now comes from the Fusion export) |
 
 ## Main choices

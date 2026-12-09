@@ -7,7 +7,9 @@ Static page to view Megazillo assembled or as an exploded view, in French and En
 importmap of `index.html`). Adapted from the Raidmaster 403 and Claudemètre pages. It shows the enclosure designed in Fusion
 (`docs/enclosure.md`), through the Blender mockup derived from it. It is published on GitHub Pages,
 https://docteurzoidberg.github.io/megazillo/, by the workflow `.github/workflows/pages.yml` (on every push to `main` that
-changes the page or its model). The single-file version below is for the maintainer's private artifact.
+changes the page or its model). The single-file version below is for the maintainer's private artifact. The README images in `docs/images/`
+(renders) come from `design/blender/scripts/render_readme.py`, run in Blender after a rebuild of the mockup, then
+converted to WebP (`ffmpeg -i <render>.png -c:v libwebp -quality 88 docs/images/render-<name>.webp`).
 
 To view it locally:
 
