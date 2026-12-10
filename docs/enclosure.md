@@ -2,10 +2,10 @@
 
 **English** | [Français](fr/enclosure.md)
 
-Status as of 2026-12-09: Fusion design "megazillo" **version 20**, test coupons and drilling template in
-"megazillo-test-coupons" **version 3** (Fusion folder `megazillo/`). Dimensions
-come from the design's user parameters (names in backticks, e.g. `out_w`). The Blender mockup (`design/blender/`) and the 3D page "Megazillo éclaté" are
-rebuilt from this design (§ 13).
+Status as of 2026-12-10: Fusion design "megazillo" **version 22** (relief: flutes and fins; acrylic slot widened),
+test coupons and drilling template in "megazillo-test-coupons" **version 5** (Fusion folder `megazillo/`). Dimensions
+come from the design's user parameters (names in backticks, e.g. `out_w`). The Blender mockup (`design/blender/`) and
+the 3D page "Megazillo éclaté" are rebuilt from this design (§ 13).
 
 Coordinate system used throughout: **x** to the right seen from the front, **z** up, **y** from the front face
 (y = 0) towards the wall (y = 48). Origin at the centre of the front face. Dimensions in mm.
@@ -27,7 +27,8 @@ Coordinate system used throughout: **x** to the right seen from the front, **z**
 
 - 6 P2.5 64 × 32 panels (160 × 80) edge to edge, in 3 columns × 2 rows: 480 × 160 of lit area
   (192 × 64 pixels). The bottom row is turned 180°.
-- Front: a single piece of 30 % smoked acrylic, 3 mm thick, directly against the LEDs. There is no egg-crate
+- Front: a single piece of smoked grey acrylic, 3 mm thick, PLEXIGLAS GS Grey 7C83 (21 % light
+  transmission, dark enough to hide the unlit panels), directly against the LEDs. There is no egg-crate
   grid (dropped on 2026-12-09).
 - Khaki PETG frame in 4 pieces, with a visible 10 mm border. Only the front edges are rounded; the back is flat
   against the wall.
@@ -45,7 +46,7 @@ Coordinate system used throughout: **x** to the right seen from the front, **z**
 | Visible border | 10 (window 482 × 162, 1 mm beyond the lit area) | `border`, `win_w`, `win_h` |
 | Wall behind the front band | 3 (cavity with R 11 corners) | `wall` |
 | Lip in front of the acrylic | 3 | `lip_t` |
-| Acrylic slot | 3.2 deep, 0.3 clearance per side | `slot_t`, `acr_clear` |
+| Acrylic slot | 3.2 deep, 0.6 clearance per side (489.2 × 169.2: room for a saw-cut sheet ordered at 488 × 168) | `slot_t`, `acr_clear` |
 | Acrylic | 488 × 168 × 3, 3 overlap under the lip | `acr_w`, `acr_h`, `acr_t`, `acr_overlap` |
 | Panel pocket | 480.4 × 160.4 × 14.5 (0.2 clearance per side) | `pocket_w`, `pocket_h`, `panel_t` |
 | Back cover | 4 thick, from y = 44 to 48, 0.3 clearance against the walls | `cover_t`, `cover_clr` |
@@ -87,8 +88,8 @@ The joints show no screws on the front (style constraint, `CLAUDE.md`).
 | Item | Dimensions | Parameters |
 | --- | --- | --- |
 | Bar tongue in a groove of the side pieces | 3 (z) × 4 (x), from y = 7.2 to 13.7, at z = ±85.6; 0.15 clearance per side | `tongue_*` |
-| Dovetail keys, slid in from the back into the band | 24 long, 6 at the ends, 3 at the neck, 6 deep from the back of the band; at z = ±84.1; 0.1 clearance per side (to be tuned with a test coupon) | `key_*` |
-| V-groove on the front, on each cut | 2 wide, 1 deep: the cut reads as a deliberate line | `vgroove_w`, `vgroove_d` |
+| Dovetail keys, slid in from the back into the band | 24 long, 6 at the ends, 3 at the neck, 6 deep from the back of the band; at z = ±84.1; 0.1 clearance per side (to be tuned with the flute coupon, keys 1 to 6) | `key_*`, `key_fit` |
+| V-groove on the front, on each cut | 2 wide, 1 deep; now inside the flute that runs over each cut (below) | `vgroove_w`, `vgroove_d` |
 
 ### Back cover screw columns
 
@@ -110,6 +111,22 @@ Each side has a rabbet for its plate, with a 24 × 126 window in the middle (`si
 It is cut through the front band down to the panel pocket (`side_win_d` = 10.8), to let the socket wires through.
 Under the rabbet, pillars and a rib on the wall side carry 4 blind M3 insert holes per side, at y = 26.5 ± 12 and
 z = ±68 (7 deep, `side_hole_p`).
+
+### Relief: flutes
+
+Decision of 2026-12-10, after concept renders, khaki kept: the top and bottom of the frame are fluted. Each flute
+runs from the wall over the top (or bottom) face, the R5 front edge and the whole front border down to the window.
+The pitch divides `frame_cut`, so each cut sits at the bottom of a flute and disappears in the pattern; the flute
+also swallows the V-groove.
+
+| Item | Dimensions | Parameters |
+| --- | --- | --- |
+| Flutes | 29 per face, 4 wide, 0.9 deep, pitch 16, centred on x = 0, the last at x = ±224, off the R14 corners (`flute_x_max` = 230); first 2.5 at pitch 5, spaced and widened on request | `flute_w`, `flute_d`, `flute_pitch`, `flute_x_max`, `flute_n` |
+| Front lip at the bottom of a flute | 2.1 (`lip_t` − `flute_d`) | |
+
+Width, depth and pitch are favourite parameters, to be set from the flute coupon (`flute_coupon.py`, which copies a fluted slice,
+`print/fit-coupons/flute_coupon.3mf`). `relief.py` builds them: one sketched band per border (fixed outer contour,
+inner contour offset by `flute_d`), cut over `flute_w` through the 4 pieces, patterned along x.
 
 ## 4. Front: acrylic and panels
 
@@ -176,6 +193,7 @@ and any plate derived from the generic plate fits on it.
 | Position | centred on the flat part of the side: y from 10.5 to 42.5 | `side_y` = 26.5 |
 | Screws | 4 SHCS M3 × 6 in Ø 6 × 2 counterbores, 4 from the edges | `cb_d`, `cb_p`, `plate_screw_m` |
 | Plate `side_plate_lp16` (right side) | same plate, with the Claudemètre's compact boss in the middle (86 long); face tilted from 33 to 30°, ridge 17.5 from the side | `boss_len`, `boss_face`, `boss_angle`, `boss_sail` |
+| Fins of the generic plate | 19 slots 26 × 3, 1.5 deep (2.5 left), pitch 6, centred between the screws; none on the LP-16 plate | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
 | LP-16 socket | Ø 16.5 bore; 4 screws 20 apart into 5 deep M3 inserts; **connector facing down** (180°), can be turned to face up with the same piece | `lp16_hole`, `lp16_screws`, `insert_p_min`, `lp16_turn` |
 
 The model carries a **2-pole** LP-16: the planned 4-pole one has the same exterior. Its screws come with the socket
@@ -249,7 +267,7 @@ each run (`tpl_*` parameters).
 | SHCS M3 × 6 | 8 | side plates |
 | LP-16 socket screws | 4 | supplied with the socket, to be confirmed |
 | WAGO 221-415 | 2 | holders of `cover_right`, one per polarity |
-| 30 % smoked acrylic, 3 mm | 1 | 488 × 168, to be ordered at the final dimensions |
+| Smoked acrylic PLEXIGLAS GS Grey 7C83 (21 %), 3 mm | 1 | 488 × 168, to be ordered at the final dimensions |
 | Wood screws and wall plugs | 2 | wall (Ø 8 head, Ø 4 shank under the head, to be chosen and measured) |
 
 Insert hole rule (sheet `docs/hardware/insert-m3-hangtife/specs.md`): Ø 4.3, at least 5 deep, at least 1.6 of
@@ -296,6 +314,8 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
 - Insert holes: closed bottom or shoulder, walls at least 1.6 (24 holes probed).
 - Side plates with the socket in both orientations (`check_side_plates.py`).
 - Wall screw head path clear.
+- Flutes and fins (`relief.py`, `probe`): depths probed at the flutes, the lands, the cuts and past `flute_x_max`;
+  `flute_d`, `flute_pitch` and `fin_n` changed then restored, the model follows.
 
 ## 13. Design files
 
@@ -310,13 +330,15 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
 | `back_cover.py` | back cover: frame columns, pieces, screws, wells, supports, WAGO holders, keyholes |
 | `panel_links.py` | links between panels |
 | `hardware.py` | inserts and screws, placed by joints; WAGOs placed in their holders |
+| `relief.py` | relief: flutes of the frame, fins of the generic side plate; depth probe |
 | `fit_coupons.py` | test coupons (press fit, spacing, final links) and STL export of a component |
+| `flute_coupon.py` | flute coupon: fluted slice of the frame around a cut, copied from "megazillo", keys 1 to 6 |
 | `wall_template.py` | wall drilling template |
 | `export_mockup_parts.py` | export of the visible parts (meshes, positions, colours) to `design/blender/fusion_export/`, source of the Blender mockup and the 3D page |
 
 - Each script is run in Fusion through the MCP; the call line is at the top of the file.
 - Dimensions are user parameters. Favourite parameters: `border`, `panel_screw_l`, `panel_screw_e`,
-  `boss_pin_l`, `link_pitch`, `link_pin_fit`, `key_fit`, `keyhole_head_d`, `keyhole_shank_d`.
+  `boss_pin_l`, `link_pitch`, `link_pin_fit`, `key_fit`, `keyhole_head_d`, `keyhole_shank_d`, `flute_*`, `fin_*`.
 - Regenerating the print files: see `print/README.md`.
 - Blender mockup and 3D page: after each version of the design, `export_mockup_parts.py`, then
   `build_enclosure_d.py` in Blender and `export_mockup.py` (skill `update-mockup`, `design/mockup/README.md`
@@ -324,7 +346,8 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
 
 ## 14. Still to do
 
-- Fit test coupon for the frame keys in PETG (`key_fit`).
+- Print the flute coupon (`print/fit-coupons/flute_coupon.3mf`): front lip, flutes on the edge, hidden cut, fit of
+  the keys 1 to 6; then set `flute_*` and `key_fit`.
 - Choose where to cut the back cover: ±80, like the frame, or ±40.
 - Vents: up to about 40 W inside the enclosure, ventilation to be validated.
 - Controller mounting, cable routing and retention, fuse holders (one per pair: model, location, rating).

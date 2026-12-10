@@ -2,10 +2,10 @@
 
 [English](../enclosure.md) | **Français**
 
-État au 2026-12-09 : design Fusion « megazillo » **version 20**, épreuves et patron de perçage dans
-« megazillo-test-coupons » **version 3** (dossier Fusion `megazillo/`). Les cotes
-viennent des paramètres utilisateur du design (noms entre crochets droits, ex. `out_w`). La maquette Blender (`design/blender/`) et la page 3D « Megazillo
-éclaté » sont reconstruites depuis ce design (§ 13).
+État au 2026-12-10 : design Fusion « megazillo » **version 22** (relief : cannelures et ailettes ; rainure de
+l'acrylique élargie), épreuves et patron de perçage dans « megazillo-test-coupons » **version 5** (dossier Fusion
+`megazillo/`). Les cotes viennent des paramètres utilisateur du design (noms entre crochets droits, ex. `out_w`). La
+maquette Blender (`design/blender/`) et la page 3D « Megazillo éclaté » sont reconstruites depuis ce design (§ 13).
 
 Repère utilisé partout : **x** vers la droite vu de face, **z** vers le haut, **y** de la façade (y = 0) vers le mur
 (y = 48). Origine au centre de la façade. Cotes en mm.
@@ -27,7 +27,8 @@ Repère utilisé partout : **x** vers la droite vu de face, **z** vers le haut, 
 
 - 6 dalles P2,5 64 × 32 (160 × 80) bord à bord, en 3 colonnes × 2 rangées : 480 × 160 de surface allumée
   (192 × 64 pixels). La rangée du bas est retournée de 180°.
-- Façade : un acrylique fumé 30 % de 3 mm, une seule pièce, directement contre les LED. Il n'y a pas de grille
+- Façade : un acrylique gris fumé de 3 mm, une seule pièce, PLEXIGLAS GS Grey 7C83 (21 % de transmission
+  lumineuse, assez sombre pour cacher les dalles éteintes), directement contre les LED. Il n'y a pas de grille
   alvéolée (abandonnée le 2026-12-09).
 - Cadre PETG kaki en 4 pièces, avec une bordure visible de 10 mm. Seules les arêtes avant sont arrondies ; le dos
   est plat contre le mur.
@@ -44,7 +45,7 @@ Repère utilisé partout : **x** vers la droite vu de face, **z** vers le haut, 
 | Bordure visible | 10 (fenêtre 482 × 162, 1 mm au-delà de la surface allumée) | `border`, `win_w`, `win_h` |
 | Paroi derrière la bande avant | 3 (cavité aux angles R 11) | `wall` |
 | Lèvre devant l'acrylique | 3 | `lip_t` |
-| Rainure de l'acrylique | 3,2 de profondeur, 0,3 de jeu par côté | `slot_t`, `acr_clear` |
+| Rainure de l'acrylique | 3,2 de profondeur, 0,6 de jeu par côté (489,2 × 169,2 : marge pour une plaque sciée commandée à 488 × 168) | `slot_t`, `acr_clear` |
 | Acrylique | 488 × 168 × 3, recouvrement de 3 sous la lèvre | `acr_w`, `acr_h`, `acr_t`, `acr_overlap` |
 | Logement des dalles | 480,4 × 160,4 × 14,5 (0,2 de jeu par côté) | `pocket_w`, `pocket_h`, `panel_t` |
 | Fond | 4 d'épaisseur, de y = 44 à 48, 0,3 de jeu contre les parois | `cover_t`, `cover_clr` |
@@ -86,8 +87,8 @@ Les jonctions ne montrent aucune vis en façade (contrainte de style, `CLAUDE.md
 | Élément | Cotes | Paramètres |
 | --- | --- | --- |
 | Languette des barres dans une rainure des côtés | 3 (z) × 4 (x), de y = 7,2 à 13,7, à z = ±85,6 ; jeu 0,15 par côté | `tongue_*` |
-| Clés en queue d'aronde, glissées par l'arrière dans la bande | 24 de long, 6 aux bouts, 3 au col, 6 de profondeur depuis le dos de la bande ; à z = ±84,1 ; jeu 0,1 par côté (à régler par une épreuve) | `key_*` |
-| Rainure en V en façade, sur chaque coupe | 2 de large, 1 de profondeur : la coupe se lit comme un trait voulu | `vgroove_w`, `vgroove_d` |
+| Clés en queue d'aronde, glissées par l'arrière dans la bande | 24 de long, 6 aux bouts, 3 au col, 6 de profondeur depuis le dos de la bande ; à z = ±84,1 ; jeu 0,1 par côté (à régler par l'épreuve des cannelures, clés 1 à 6) | `key_*`, `key_fit` |
+| Rainure en V en façade, sur chaque coupe | 2 de large, 1 de profondeur ; désormais dans la cannelure qui passe sur chaque coupe (ci-dessous) | `vgroove_w`, `vgroove_d` |
 
 ### Colonnes des vis du fond
 
@@ -108,6 +109,23 @@ Chaque flanc a une feuillure pour sa plaque, avec une fenêtre de 24 × 126 au m
 Elle est creusée à travers la bande avant jusqu'au logement des dalles (`side_win_d` = 10,8), pour laisser passer
 les fils de l'embase. Sous la feuillure, des piliers et une nervure côté mur portent 4 logements d'inserts M3
 borgnes par flanc, à y = 26,5 ± 12 et z = ±68 (7 de profondeur, `side_hole_p`).
+
+### Relief : cannelures
+
+Décision du 2026-12-10, après des rendus de concept, kaki conservé : le dessus et le dessous du cadre sont cannelés.
+Chaque cannelure part du mur, passe sur le dessus (ou le dessous), l'arrondi R5 et toute la bordure de façade
+jusqu'à la fenêtre. Le pas divise `frame_cut` : chaque coupe tombe au fond d'une cannelure et disparaît dans le
+motif ; la cannelure englobe aussi la rainure en V.
+
+| Élément | Cotes | Paramètres |
+| --- | --- | --- |
+| Cannelures | 29 par face, 4 de large, 0,9 de profondeur, pas de 16, centrées sur x = 0, la dernière à x = ±224, hors des coins R14 (`flute_x_max` = 230) ; d'abord 2,5 au pas de 5, espacées et élargies à la demande | `flute_w`, `flute_d`, `flute_pitch`, `flute_x_max`, `flute_n` |
+| Lèvre de façade au fond d'une cannelure | 2,1 (`lip_t` − `flute_d`) | |
+
+Largeur, profondeur et pas sont des paramètres favoris, à régler d'après l'épreuve des cannelures
+(`flute_coupon.py`, qui copie une tranche cannelée, `print/fit-coupons/flute_coupon.3mf`). `relief.py` les construit : une bande esquissée par
+bordure (contour extérieur figé, contour intérieur décalé de `flute_d`), coupée sur `flute_w` dans les 4 pièces,
+répétée le long de x.
 
 ## 4. Façade : acrylique et dalles
 
@@ -174,6 +192,7 @@ côtés, et toute plaque partant de la plaque générique s'y monte.
 | Position | centrée sur la partie plate du flanc : y de 10,5 à 42,5 | `side_y` = 26,5 |
 | Vis | 4 CHC M3 × 6 dans des lamages Ø 6 × 2, à 4 des bords | `cb_d`, `cb_p`, `plate_screw_m` |
 | Plaque `side_plate_lp16` (flanc droit) | même plaque, avec au milieu le bossage compact du Claudemètre (86 de long) ; face inclinée de 33 à 30°, crête à 17,5 du flanc | `boss_len`, `boss_face`, `boss_angle`, `boss_sail` |
+| Ailettes de la plaque générique | 19 fentes de 26 × 3, 1,5 de profondeur (il reste 2,5), pas de 6, centrées entre les vis ; aucune sur la plaque LP-16 | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
 | Embase LP-16 | alésage Ø 16,5 ; 4 vis à 20 d'entraxe sur inserts M3 de 5 de profondeur ; **connecteur vers le bas** (180°), retournable vers le haut avec la même pièce | `lp16_hole`, `lp16_screws`, `insert_p_min`, `lp16_turn` |
 
 Le modèle porte une LP-16 **2 pôles** : la 4 pôles prévue a le même extérieur. Ses vis sont fournies avec l'embase
@@ -247,7 +266,7 @@ chaque exécution (paramètres `tpl_*`).
 | CHC M3 × 6 | 8 | plaques de flanc |
 | Vis de l'embase LP-16 | 4 | fournies avec l'embase, à confirmer |
 | WAGO 221-415 | 2 | supports de `cover_right`, un par polarité |
-| Acrylique fumé 30 %, 3 mm | 1 | 488 × 168, à commander aux cotes finales |
+| Acrylique fumé PLEXIGLAS GS Grey 7C83 (21 %), 3 mm | 1 | 488 × 168, à commander aux cotes finales |
 | Vis à bois et chevilles | 2 | mur (tête Ø 8, tige Ø 4 sous la tête, à choisir et mesurer) |
 
 Règle de perçage des inserts (fiche `docs/fr/hardware/insert-m3-hangtife/specs.md`) : Ø 4,3, au moins 5 de profondeur,
@@ -294,6 +313,8 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
 - Logements d'inserts : fond fermé ou épaulement, parois d'au moins 1,6 (24 logements sondés).
 - Plaques de flanc dans les deux sens de l'embase (`check_side_plates.py`).
 - Chemin des têtes de vis murales libre.
+- Cannelures et ailettes (`relief.py`, `probe`) : profondeurs sondées aux cannelures, aux méplats, aux coupes et
+  au-delà de `flute_x_max` ; `flute_d`, `flute_pitch` et `fin_n` changés puis remis, le modèle suit.
 
 ## 13. Fichiers de conception
 
@@ -308,20 +329,23 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
 | `back_cover.py` | fond : colonnes du cadre, pièces, vis, puits, appuis, supports de WAGO, trous de serrure |
 | `panel_links.py` | barrettes de liaison entre dalles |
 | `hardware.py` | inserts et vis, posés par liaisons ; WAGO posés dans leurs supports |
+| `relief.py` | relief : cannelures du cadre, ailettes de la plaque de flanc générique ; sonde de profondeur |
 | `fit_coupons.py` | épreuves (emmanchement, entraxe, barrettes définitives) et export STL d'un composant |
+| `flute_coupon.py` | épreuve des cannelures : tranche cannelée du cadre autour d'une coupe, copiée de « megazillo », clés 1 à 6 |
 | `wall_template.py` | patron de perçage du mur |
 | `export_mockup_parts.py` | export des pièces visibles (maillages, positions, couleurs) vers `design/blender/fusion_export/`, source de la maquette Blender et de la page 3D |
 
 - Chaque script se lance dans Fusion par le MCP ; la ligne d'appel est en tête de fichier.
 - Les cotes sont des paramètres utilisateur. Paramètres favoris : `border`, `panel_screw_l`, `panel_screw_e`,
-  `boss_pin_l`, `link_pitch`, `link_pin_fit`, `key_fit`, `keyhole_head_d`, `keyhole_shank_d`.
+  `boss_pin_l`, `link_pitch`, `link_pin_fit`, `key_fit`, `keyhole_head_d`, `keyhole_shank_d`, `flute_*`, `fin_*`.
 - Régénérer les fichiers d'impression : voir `print/README.fr.md`.
 - Maquette Blender et page 3D : après chaque version du design, `export_mockup_parts.py`, puis
   `build_enclosure_d.py` dans Blender et `export_mockup.py` (skill `update-mockup`, `design/mockup/README.fr.md`).
 
 ## 14. Reste à faire
 
-- Épreuve d'ajustement des clés du cadre en PETG (`key_fit`).
+- Imprimer l'épreuve des cannelures (`print/fit-coupons/flute_coupon.3mf`) : lèvre de façade, cannelures sur
+  l'arrondi, coupe cachée, ajustement des clés 1 à 6 ; puis régler `flute_*` et `key_fit`.
 - Choisir l'emplacement des coupes du fond : ±80, comme le cadre, ou ±40.
 - Aérations : jusqu'à environ 40 W dans le boîtier, ventilation à valider.
 - Fixation du contrôleur, passage et maintien des câbles, porte-fusibles (un par paire : modèle, place, calibre).

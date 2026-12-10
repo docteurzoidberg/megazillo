@@ -1,0 +1,97 @@
+{
+ "description": "Flute coupon (2026-12-10): 39 mm slice of the top frame border around the cut x = -80 (end of frame_left, end of frame_top), copied with its flutes from Fusion design megazillo (relief.py: flutes 4 x 0.9 mm at 16 mm pitch, from the wall over the top, the R5 edge and the front border down to the window; 3 on the coupon, the cut in the middle one), and 6 dovetail keys numbered on their back face, clearance per side in the pocket (mm): 1 = 0.20, 2 = 0.15, 3 = 0.10 (key_fit), 4 = 0.05, 5 = 0, 6 = -0.05. To judge: the front lip (2.1 mm left at the bottom of a flute), the flutes on the rounded edge and their spacing, the hidden cut, and the key that goes in with a light press (then set key_fit). Frame pieces front face on the bed, as planned for the frame, with a 5 mm brim; keys flat, number up. Frame pieces in khaki PETG (head 2, colour set here), keys in black PETG (head 3). STL from design/fusion/scripts/flute_coupon.py (run, export), Fusion design megazillo-test-coupons. No filament profile.",
+ "template": "u1-petg",
+ "colours": {
+  "2": "#6B7A33"
+ },
+ "objects": [
+  {
+   "name": "coupon_frame_left",
+   "filament": 2,
+   "down": "-y",
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "5"
+   },
+   "parts": [
+    {
+     "stl": "coupon_frame_left.stl"
+    }
+   ]
+  },
+  {
+   "name": "coupon_frame_top",
+   "filament": 2,
+   "down": "-y",
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "5"
+   },
+   "parts": [
+    {
+     "stl": "coupon_frame_top.stl"
+    }
+   ]
+  },
+  {
+   "name": "coupon_key_1",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "coupon_key_1.stl"
+    }
+   ]
+  },
+  {
+   "name": "coupon_key_2",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "coupon_key_2.stl"
+    }
+   ]
+  },
+  {
+   "name": "coupon_key_3",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "coupon_key_3.stl"
+    }
+   ]
+  },
+  {
+   "name": "coupon_key_4",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "coupon_key_4.stl"
+    }
+   ]
+  },
+  {
+   "name": "coupon_key_5",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "coupon_key_5.stl"
+    }
+   ]
+  },
+  {
+   "name": "coupon_key_6",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "coupon_key_6.stl"
+    }
+   ]
+  }
+ ]
+}

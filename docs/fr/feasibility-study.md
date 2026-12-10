@@ -77,7 +77,7 @@ d'une entrée HC en 5 V : ça marche presque toujours, à tester.
 ## 5. Alimentation
 
 - Panneau P2,5 64×32 (Waveshare) : 12 W maximum, soit 2,5 A en plein blanc à pleine luminosité.
-- Avec l'acrylique fumé à 30 % de transmission, la luminosité doit monter :
+- Avec l'acrylique fumé à 21 % de transmission (PLEXIGLAS GS Grey 7C83), la luminosité doit monter :
 
 | Contenu | Puissance estimée (6 panneaux) |
 |---|---|
@@ -98,7 +98,8 @@ Style **D** retenu (rétro / militaire, cadre kaki arrondi), étudié dans la ma
 Le boîtier a ensuite été conçu dans Fusion sur les dalles reçues ; sa description technique est dans
 `docs/fr/enclosure.md`. En bref (2026-12-09) :
 
-- façade : acrylique fumé 30 % de 3 mm en un seul morceau, directement contre les LED, sans grille alvéolée ;
+- façade : acrylique fumé de 3 mm à 21 % de transmission (PLEXIGLAS GS Grey 7C83), en un seul morceau, directement
+  contre les LED, sans grille alvéolée ;
 - cadre 502 × 182 × 48 en 4 pièces (coupes à ±80, toutes ≤ 250 × 250 mm pour la U1), jonctions invisibles :
   languettes moulées, clés en queue d'aronde glissées par l'arrière, rainure en V en façade ;
 - dalles vissées au fond par leurs 4 inserts d'angle (CHC M3×12 dans des puits), liées entre elles par des

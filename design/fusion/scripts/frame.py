@@ -29,7 +29,7 @@ PARAMS = [
     ('acr_w', 'win_w + 2 * acr_overlap', 'Acrylic: width (488)'),
     ('acr_h', 'win_h + 2 * acr_overlap', 'Acrylic: height (168)'),
     ('acr_t', '3 mm', 'Acrylic: thickness (30 % smoked)'),
-    ('acr_clear', '0.3 mm', 'Frame: acrylic slot clearance per side'),
+    ('acr_clear', '0.6 mm', 'Frame: acrylic slot clearance per side'),
     ('slot_t', 'acr_t + 0.2 mm', 'Frame: acrylic slot depth along y'),
     ('pocket_w', '480.4 mm', 'Frame: panel pocket width (6 panels edge to edge + 0.2 per side)'),
     ('pocket_h', '160.4 mm', 'Frame: panel pocket height'),

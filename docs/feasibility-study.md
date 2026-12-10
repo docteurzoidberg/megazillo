@@ -77,7 +77,7 @@ for an HC input at 5 V: it almost always works, to be tested.
 ## 5. Power
 
 - P2.5 64×32 panel (Waveshare): 12 W maximum, i.e. 2.5 A in full white at full brightness.
-- With the 30 % transmission smoked acrylic, the brightness has to go up:
+- With the 21 % transmission smoked acrylic (PLEXIGLAS GS Grey 7C83), the brightness has to go up:
 
 | Content | Estimated power (6 panels) |
 |---|---|
@@ -98,7 +98,7 @@ Style **D** chosen (retro / military, rounded khaki frame), studied in the Blend
 The enclosure was then designed in Fusion on the received panels; its technical description is in
 `docs/enclosure.md`. In short (2026-12-09):
 
-- front: 3 mm 30 % smoked acrylic in a single piece, directly against the LEDs, without an egg-crate grid;
+- front: 3 mm smoked acrylic, 21 % transmission (PLEXIGLAS GS Grey 7C83), in a single piece, directly against the LEDs, without an egg-crate grid;
 - frame 502 × 182 × 48 in 4 parts (cuts at ±80, all ≤ 250 × 250 mm for the U1), invisible joints:
   moulded tabs, dovetail keys slid in from the back, V-groove on the front;
 - panels screwed to the back by their 4 corner inserts (M3×12 socket head screws in wells), linked to each other by
