@@ -1,7 +1,7 @@
 {
  "source": {
   "document": "megazillo",
-  "version": 22,
+  "version": 23,
   "modified": false
  },
  "units": "mm, Fusion frame: x right, y from the front face towards the wall, z up",

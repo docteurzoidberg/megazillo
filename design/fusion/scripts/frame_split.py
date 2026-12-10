@@ -25,7 +25,7 @@ SPLIT_PARAMS = [
     ('key_neck', '3 mm', 'Frame keys: bow tie height at the neck (on the cut)'),
     ('key_d', '6 mm', 'Frame keys: depth of the pockets and keys, from the back face of the band'),
     ('key_z', '( pocket_h / 2 + out_h / 2 - wall ) / 2', 'Frame keys: centre height, between the panel pocket and the wall'),
-    ('key_fit', '0.1 mm', 'Frame keys: clearance per side of the key in its pocket (to set from a coupon) (favourite)'),
+    ('key_fit', '-0.05 mm', 'Frame keys: clearance per side of the key in its pocket (to set from a coupon) (favourite)'),
     ('tongue_h', '3 mm', 'Frame pieces: tongue height (z), middle piece into the side pieces'),
     ('tongue_l', '4 mm', 'Frame pieces: groove depth along x (the tongue is tongue_fit shorter)'),
     ('tongue_y0', 'lip_t + slot_t + 1 mm', 'Frame pieces: tongue start along the depth'),

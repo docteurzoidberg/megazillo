@@ -2,10 +2,10 @@
 
 **English** | [Français](fr/enclosure.md)
 
-Status as of 2026-12-10: Fusion design "megazillo" **version 22** (relief: flutes and fins; acrylic slot widened),
-test coupons and drilling template in "megazillo-test-coupons" **version 5** (Fusion folder `megazillo/`). Dimensions
-come from the design's user parameters (names in backticks, e.g. `out_w`). The Blender mockup (`design/blender/`) and
-the 3D page "Megazillo éclaté" are rebuilt from this design (§ 13).
+Status as of 2026-12-10: Fusion design "megazillo" **version 23** (relief: flutes and fins; acrylic slot widened; key
+fit set), test coupons and drilling template in "megazillo-test-coupons" **version 5** (Fusion folder `megazillo/`).
+Dimensions come from the design's user parameters (names in backticks, e.g. `out_w`). The Blender mockup
+(`design/blender/`) and the 3D page "Megazillo éclaté" are rebuilt from this design (§ 13).
 
 Coordinate system used throughout: **x** to the right seen from the front, **z** up, **y** from the front face
 (y = 0) towards the wall (y = 48). Origin at the centre of the front face. Dimensions in mm.
@@ -88,7 +88,7 @@ The joints show no screws on the front (style constraint, `CLAUDE.md`).
 | Item | Dimensions | Parameters |
 | --- | --- | --- |
 | Bar tongue in a groove of the side pieces | 3 (z) × 4 (x), from y = 7.2 to 13.7, at z = ±85.6; 0.15 clearance per side | `tongue_*` |
-| Dovetail keys, slid in from the back into the band | 24 long, 6 at the ends, 3 at the neck, 6 deep from the back of the band; at z = ±84.1; 0.1 clearance per side (to be tuned with the flute coupon, keys 1 to 6) | `key_*`, `key_fit` |
+| Dovetail keys, slid in from the back into the band | 24 long, 6 at the ends, 3 at the neck, 6 deep from the back of the band; at z = ±84.1; −0.05 clearance per side, i.e. keys 0.1 larger than their pockets (key 6 of the flute coupon, 2026-12-10: printed pockets come out slightly small) | `key_*`, `key_fit` |
 | V-groove on the front, on each cut | 2 wide, 1 deep; now inside the flute that runs over each cut (below) | `vgroove_w`, `vgroove_d` |
 
 ### Back cover screw columns

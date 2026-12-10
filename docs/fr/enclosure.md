@@ -2,10 +2,11 @@
 
 [English](../enclosure.md) | **Français**
 
-État au 2026-12-10 : design Fusion « megazillo » **version 22** (relief : cannelures et ailettes ; rainure de
-l'acrylique élargie), épreuves et patron de perçage dans « megazillo-test-coupons » **version 5** (dossier Fusion
-`megazillo/`). Les cotes viennent des paramètres utilisateur du design (noms entre crochets droits, ex. `out_w`). La
-maquette Blender (`design/blender/`) et la page 3D « Megazillo éclaté » sont reconstruites depuis ce design (§ 13).
+État au 2026-12-10 : design Fusion « megazillo » **version 23** (relief : cannelures et ailettes ; rainure de
+l'acrylique élargie ; jeu des clés réglé), épreuves et patron de perçage dans « megazillo-test-coupons » **version 5**
+(dossier Fusion `megazillo/`). Les cotes viennent des paramètres utilisateur du design (noms entre crochets droits,
+ex. `out_w`). La maquette Blender (`design/blender/`) et la page 3D « Megazillo éclaté » sont reconstruites depuis ce
+design (§ 13).
 
 Repère utilisé partout : **x** vers la droite vu de face, **z** vers le haut, **y** de la façade (y = 0) vers le mur
 (y = 48). Origine au centre de la façade. Cotes en mm.
@@ -87,7 +88,7 @@ Les jonctions ne montrent aucune vis en façade (contrainte de style, `CLAUDE.md
 | Élément | Cotes | Paramètres |
 | --- | --- | --- |
 | Languette des barres dans une rainure des côtés | 3 (z) × 4 (x), de y = 7,2 à 13,7, à z = ±85,6 ; jeu 0,15 par côté | `tongue_*` |
-| Clés en queue d'aronde, glissées par l'arrière dans la bande | 24 de long, 6 aux bouts, 3 au col, 6 de profondeur depuis le dos de la bande ; à z = ±84,1 ; jeu 0,1 par côté (à régler par l'épreuve des cannelures, clés 1 à 6) | `key_*`, `key_fit` |
+| Clés en queue d'aronde, glissées par l'arrière dans la bande | 24 de long, 6 aux bouts, 3 au col, 6 de profondeur depuis le dos de la bande ; à z = ±84,1 ; jeu −0,05 par côté, soit des clés plus larges de 0,1 que leur logement (clé 6 de l'épreuve des cannelures, 2026-12-10 : les logements imprimés sortent un peu petits) | `key_*`, `key_fit` |
 | Rainure en V en façade, sur chaque coupe | 2 de large, 1 de profondeur ; désormais dans la cannelure qui passe sur chaque coupe (ci-dessous) | `vgroove_w`, `vgroove_d` |
 
 ### Colonnes des vis du fond
