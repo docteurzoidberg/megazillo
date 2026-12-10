@@ -7,8 +7,8 @@
       "id": "acrylic",
       "match": {"collections": ["D_acrylic"]},
       "offset": [0, -70, 0],
-      "fr": ["Acrylique fumé", "Plaque d'acrylique fumé 30 %, {size} mm, d'un seul morceau, glissée dans la rainure du cadre derrière une lèvre de 3 mm, directement contre les LED. À commander aux cotes finales."],
-      "en": ["Smoked acrylic", "One 30 % smoked acrylic sheet, {size} mm, slid into the frame's slot behind a 3 mm lip, right against the LEDs. To be ordered to the final size."]
+      "fr": ["Acrylique fumé", "Plaque d'acrylique fumé PLEXIGLAS GS gris 7C83 (21 % de lumière transmise, cache les LED éteintes), {size} mm, d'un seul morceau, glissée dans la rainure du cadre derrière une lèvre de 3 mm, directement contre les LED. Rainure de 0,6 mm de jeu par côté pour une plaque sciée."],
+      "en": ["Smoked acrylic", "One PLEXIGLAS GS grey 7C83 smoked acrylic sheet (21 % light transmission, hides the unlit LEDs), {size} mm, slid into the frame's slot behind a 3 mm lip, right against the LEDs. The slot leaves 0.6 mm per side for a saw-cut sheet."]
     },
     {
       "id": "frame",

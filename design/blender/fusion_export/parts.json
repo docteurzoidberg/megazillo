@@ -1,7 +1,7 @@
 {
  "source": {
   "document": "megazillo",
-  "version": 20,
+  "version": 22,
   "modified": false
  },
  "units": "mm, Fusion frame: x right, y from the front face towards the wall, z up",
@@ -212,38 +212,38 @@
    {
     "material": "mz_petg_khaki",
     "offset": 0,
-    "verts": 1372,
-    "tris": 1188
+    "verts": 2736,
+    "tris": 2248
    }
   ],
   "body:frame/frame_bottom": [
    {
     "material": "mz_petg_khaki",
-    "offset": 47184,
-    "verts": 450,
-    "tris": 356
+    "offset": 92640,
+    "verts": 1202,
+    "tris": 948
    }
   ],
   "body:frame/frame_top": [
    {
     "material": "mz_petg_khaki",
-    "offset": 62256,
-    "verts": 450,
-    "tris": 356
+    "offset": 132864,
+    "verts": 1202,
+    "tris": 948
    }
   ],
   "body:frame/frame_right": [
    {
     "material": "mz_petg_khaki",
-    "offset": 77328,
-    "verts": 1372,
-    "tris": 1188
+    "offset": 173088,
+    "verts": 2736,
+    "tris": 2248
    }
   ],
   "body:frame/key_3": [
    {
     "material": "mz_black_oxide",
-    "offset": 124512,
+    "offset": 265728,
     "verts": 36,
     "tris": 20
    }
@@ -251,7 +251,7 @@
   "body:frame/key_2": [
    {
     "material": "mz_black_oxide",
-    "offset": 125616,
+    "offset": 266832,
     "verts": 36,
     "tris": 20
    }
@@ -259,7 +259,7 @@
   "body:frame/key_1": [
    {
     "material": "mz_black_oxide",
-    "offset": 126720,
+    "offset": 267936,
     "verts": 36,
     "tris": 20
    }
@@ -267,7 +267,7 @@
   "body:frame/key_4": [
    {
     "material": "mz_black_oxide",
-    "offset": 127824,
+    "offset": 269040,
     "verts": 36,
     "tris": 20
    }
@@ -275,15 +275,15 @@
   "body:side_plate/side_plate": [
    {
     "material": "mz_petg_black",
-    "offset": 128928,
-    "verts": 628,
-    "tris": 604
+    "offset": 270144,
+    "verts": 1084,
+    "tris": 908
    }
   ],
   "body:side_plate_lp16/side_plate_lp16": [
    {
     "material": "mz_petg_khaki",
-    "offset": 151248,
+    "offset": 307056,
     "verts": 1244,
     "tris": 1192
    }
@@ -291,19 +291,19 @@
   "model:connector_LP-16_2pole": [
    {
     "material": "Opaque(126,126,134)",
-    "offset": 195408,
+    "offset": 351216,
     "verts": 158,
     "tris": 156
    },
    {
     "material": "Opaque(14,14,16)",
-    "offset": 201072,
+    "offset": 356880,
     "verts": 948,
     "tris": 844
    },
    {
     "material": "PETG noir - logo",
-    "offset": 233952,
+    "offset": 389760,
     "verts": 982,
     "tris": 896
    }
@@ -311,7 +311,7 @@
   "model:heat_insert_M3": [
    {
     "material": "Brass - Polished",
-    "offset": 268272,
+    "offset": 424080,
     "verts": 148,
     "tris": 144
    }
@@ -319,7 +319,7 @@
   "model:screw_FHCS_M3x12": [
    {
     "material": "Steel - Satin",
-    "offset": 273552,
+    "offset": 429360,
     "verts": 158,
     "tris": 136
    }
@@ -327,7 +327,7 @@
   "body:acrylic/acrylic_smoked_30": [
    {
     "material": "mz_smoke",
-    "offset": 278976,
+    "offset": 434784,
     "verts": 24,
     "tris": 12
    }
@@ -335,19 +335,19 @@
   "model:panel_P2.5_64x32_adafruit_5036": [
    {
     "material": "PEEK",
-    "offset": 279696,
+    "offset": 435504,
     "verts": 24,
     "tris": 12
    },
    {
     "material": "Steel - Satin",
-    "offset": 280416,
+    "offset": 436224,
     "verts": 52348,
     "tris": 47964
    },
    {
     "material": "Polymide (Kapton)",
-    "offset": 2112336,
+    "offset": 2268144,
     "verts": 984,
     "tris": 960
    }
@@ -355,31 +355,31 @@
   "model:controller_waveshare_ESP32-S3-RGB-Matrix": [
    {
     "material": "mz_controller_pcb",
-    "offset": 2147472,
+    "offset": 2303280,
     "verts": 158,
     "tris": 136
    },
    {
     "material": "mz_controller_metal",
-    "offset": 2152896,
+    "offset": 2308704,
     "verts": 144,
     "tris": 72
    },
    {
     "material": "mz_controller_black",
-    "offset": 2157216,
+    "offset": 2313024,
     "verts": 96,
     "tris": 48
    },
    {
     "material": "mz_controller_white",
-    "offset": 2160096,
+    "offset": 2315904,
     "verts": 72,
     "tris": 36
    },
    {
     "material": "mz_controller_brass",
-    "offset": 2162256,
+    "offset": 2318064,
     "verts": 420,
     "tris": 408
    }
@@ -387,7 +387,7 @@
   "body:back_cover/cover_left": [
    {
     "material": "mz_petg_black",
-    "offset": 2177232,
+    "offset": 2333040,
     "verts": 2412,
     "tris": 2344
    }
@@ -395,7 +395,7 @@
   "body:back_cover/cover_middle": [
    {
     "material": "mz_petg_black",
-    "offset": 2263248,
+    "offset": 2419056,
     "verts": 2280,
     "tris": 2220
    }
@@ -403,7 +403,7 @@
   "body:back_cover/cover_right": [
    {
     "material": "mz_petg_black",
-    "offset": 2344608,
+    "offset": 2500416,
     "verts": 2968,
     "tris": 2808
    }
@@ -411,7 +411,7 @@
   "body:panel_links/link_01": [
    {
     "material": "mz_link",
-    "offset": 2449536,
+    "offset": 2605344,
     "verts": 484,
     "tris": 464
    }
@@ -419,7 +419,7 @@
   "body:panel_links/link_02": [
    {
     "material": "mz_link",
-    "offset": 2466720,
+    "offset": 2622528,
     "verts": 484,
     "tris": 464
    }
@@ -427,7 +427,7 @@
   "body:panel_links/link_03": [
    {
     "material": "mz_link",
-    "offset": 2483904,
+    "offset": 2639712,
     "verts": 484,
     "tris": 464
    }
@@ -435,7 +435,7 @@
   "body:panel_links/link_04": [
    {
     "material": "mz_link",
-    "offset": 2501088,
+    "offset": 2656896,
     "verts": 484,
     "tris": 464
    }
@@ -443,7 +443,7 @@
   "body:panel_links/link_05": [
    {
     "material": "mz_link",
-    "offset": 2518272,
+    "offset": 2674080,
     "verts": 484,
     "tris": 464
    }
@@ -451,7 +451,7 @@
   "body:panel_links/link_06": [
    {
     "material": "mz_link",
-    "offset": 2535456,
+    "offset": 2691264,
     "verts": 484,
     "tris": 464
    }
@@ -459,7 +459,7 @@
   "body:panel_links/link_07": [
    {
     "material": "mz_link",
-    "offset": 2552640,
+    "offset": 2708448,
     "verts": 484,
     "tris": 464
    }
@@ -467,7 +467,7 @@
   "body:panel_links/link_08": [
    {
     "material": "mz_link",
-    "offset": 2569824,
+    "offset": 2725632,
     "verts": 484,
     "tris": 464
    }
@@ -475,7 +475,7 @@
   "body:panel_links/link_09": [
    {
     "material": "mz_link",
-    "offset": 2587008,
+    "offset": 2742816,
     "verts": 484,
     "tris": 464
    }
@@ -483,7 +483,7 @@
   "body:panel_links/link_10": [
    {
     "material": "mz_link",
-    "offset": 2604192,
+    "offset": 2760000,
     "verts": 484,
     "tris": 464
    }
@@ -491,7 +491,7 @@
   "model:screw_SHCS_M3x12": [
    {
     "material": "Steel - Satin",
-    "offset": 2621376,
+    "offset": 2777184,
     "verts": 144,
     "tris": 124
    }
@@ -499,7 +499,7 @@
   "model:screw_SHCS_M3x6": [
    {
     "material": "Steel - Satin",
-    "offset": 2626320,
+    "offset": 2782128,
     "verts": 164,
     "tris": 144
    }
@@ -507,13 +507,13 @@
   "model:wago_221-415": [
    {
     "material": "Acrylic (Clear)",
-    "offset": 2631984,
+    "offset": 2787792,
     "verts": 280,
     "tris": 188
    },
    {
     "material": "PLA-orange",
-    "offset": 2640960,
+    "offset": 2796768,
     "verts": 800,
     "tris": 600
    }
