@@ -11,6 +11,11 @@ filament ni de `project_settings.config` : imprimante, process et filaments sont
 | `fit-coupons/links_final.3mf`, `links_final.recipe.json` | 12 barrettes de liaison définitives (entraxe 15, tétons Ø 7,2 en force ; 10 + 2 de rechange), PETG noir (tête 3) : 8,8 g, 29 min |
 | `fit-coupons/wall_template_left.3mf`, `_middle`, `_right` (+ recettes) | patron de perçage du mur en 3 morceaux à queues d'aronde : contour du boîtier accroché, trous Ø 3 sur l'axe des vis (x ±180, z 60,3), 1 mm, PETG noir (tête 3) : 3 × 12 g, 3 × 23 min |
 | `fit-coupons/flute_coupon.3mf`, `flute_coupon.recipe.json` | épreuve des cannelures : tranche de 39 mm de la bordure haute autour de la coupe x = −80 (frame_left, frame_top), copiée avec ses cannelures (4 × 0,9 au pas de 16, 3 sur l'épreuve) jusqu'à la fenêtre ; lèvre de façade, cannelures sur l'arrondi R5, coupe cachée dans une cannelure. 6 clés numérotées de 1 à 6, jeu par côté 0,20 / 0,15 / 0,10 / 0,05 / 0 / −0,05 mm, pour choisir `key_fit` (légèrement en force). Pièces du cadre façade sur le plateau avec une bordure de 5 mm, PETG kaki (tête 2) ; clés à plat, PETG noir (tête 3) : 13,1 g, 1 h 08 |
+| `enclosure/frame_left.3mf`, `frame_right.3mf` (+ recettes) | côtés du cadre (en C, 155 × 182 × 48, coupes à x = ±96), design Fusion « megazillo » v25, façade sur le plateau avec une bordure de 5 mm, PETG kaki (tête 2) ; supports arborescents imposés seulement à l'extérieur du flanc, sous la feuillure de la plaque et la fenêtre de flanc : 100 % de remplissage dans un cylindre de 10,3 autour de chaque insert M3 (colonnes du fond, plaque de flanc) : 2 × 88 g, 2 × 3 h 44 |
+| `enclosure/frame_{left,right,bars}_front_up.3mf` (+ recettes) | variante des trois fichiers du cadre **façade en haut** (chant arrière des parois sur le plateau, bordure de 5 mm), supports normaux automatiques (rebord de la bande avant, feuillure et fenêtre de flanc, poches des clés), mêmes modificateurs d'inserts : côtés 2 × 111 g, 2 × 3 h 58 ; barres, clés et plaque 98 g + 21 g, 4 h 18 (en supports arborescents : 2 × 109 g mais 2 × 5 h 45 ; 94 g + 19 g, 5 h 35) |
+| `enclosure/frame_bars.3mf`, `frame_bars.recipe.json` | barres haute et basse du cadre (199,7 × 15,3 × 48), façade sur le plateau avec une bordure de 5 mm, PETG kaki (tête 2) ; 4 clés en queue d'aronde (`key_fit` −0,05) et plaque de flanc gauche (ailettes, face intérieure en bas), PETG noir (tête 3) ; sans support ; 100 % de remplissage autour des inserts des colonnes : 74 g + 18 g, 3 h 28 |
+| `enclosure/cover_left.3mf`, `cover_middle.3mf`, `cover_right.3mf` (+ recettes) | pièces du fond (2 dalles chacune ; trous de serrure sur la gauche et la droite, supports de WAGO sur la droite), face extérieure sur le plateau, PETG noir (tête 3), sans support, sans aérations pour l'instant : 90 g, 86 g, 95 g ; 2 h 55, 2 h 50, 3 h 09 |
+| `enclosure/side_plate_lp16_fuse.3mf` (+ recette) | plaque de flanc LP-16 avec porte-fusible et 6 ailettes (design v28), face d'appui sur le plateau, PETG kaki (tête 2) ; supports arborescents (auto) seulement dans le creux derrière la LP-16, retirés par le dos ; bloqueur de supports dans l'alésage du fusible (ses parois à 45° s'impriment seules) ; 100 % de remplissage autour des 4 inserts de la LP-16 : 21 g, 57 min |
 
 Les STL viennent du dossier d'export de Fusion (`%TEMP%\megazillo\export` sous Windows), donné par `MZ_FUSION_EXPORT`
 dans `.env` (modèle : `.env.example`). Charger `.env` avant les commandes ci-dessous :
@@ -36,6 +41,15 @@ Patron de perçage : dans Fusion, `wall_template.py` (`run`, lit les cotes du de
 
 ```bash
 for p in left middle right; do impression-3d projet print/fit-coupons/wall_template_$p.recipe.json --stl-dir "$MZ_FUSION_EXPORT/wall_template" -o print/fit-coupons/wall_template_$p.3mf; done
+```
+
+## Régénérer le cadre, les clés, la plaque gauche, le fond et la plaque à fusible
+
+Dans Fusion (design « megazillo »), `export_print` de `design/fusion/scripts/frame_split.py` (maillages en haute
+qualité dans `export/enclosure`), puis :
+
+```bash
+for r in frame_left frame_right frame_bars frame_left_front_up frame_right_front_up frame_bars_front_up cover_left cover_middle cover_right side_plate_lp16_fuse; do impression-3d projet print/enclosure/$r.recipe.json --stl-dir "$MZ_FUSION_EXPORT/enclosure" -o print/enclosure/$r.3mf; done
 ```
 
 ## Régénérer l'épreuve des cannelures

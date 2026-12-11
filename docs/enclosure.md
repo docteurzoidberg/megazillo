@@ -2,8 +2,8 @@
 
 **English** | [Français](fr/enclosure.md)
 
-Status as of 2026-12-10: Fusion design "megazillo" **version 23** (relief: flutes and fins; acrylic slot widened; key
-fit set), test coupons and drilling template in "megazillo-test-coupons" **version 5** (Fusion folder `megazillo/`).
+Status as of 2026-12-10: Fusion design "megazillo" **version 25** (relief: flutes and fins; acrylic slot widened; key
+fit set; frame cuts moved to ±96), test coupons and drilling template in "megazillo-test-coupons" **version 5** (Fusion folder `megazillo/`).
 Dimensions come from the design's user parameters (names in backticks, e.g. `out_w`). The Blender mockup
 (`design/blender/`) and the 3D page "Megazillo éclaté" are rebuilt from this design (§ 13).
 
@@ -22,7 +22,7 @@ Coordinate system used throughout: **x** to the right seen from the front, **z**
  │ └───────────────┘ │ └──────────────────┘ │ └───────────────┘ │ ◄ LP-16
  ╰───────────────────┴──────────────────────┴───────────────────╯   (right side)
         x = −80 ─────┘                      └───── x = +80
-        frame and back cover cuts, on the panel joints
+        back cover cuts, on the panel joints; frame cut at x = ±96
 ```
 
 - 6 P2.5 64 × 32 panels (160 × 80) edge to edge, in 3 columns × 2 rows: 480 × 160 of lit area
@@ -34,7 +34,8 @@ Coordinate system used throughout: **x** to the right seen from the front, **z**
   against the wall.
 - Black PETG back cover in 3 pieces seated in the frame. The panels are screwed to the back cover, which is
   screwed to the frame.
-- Sides: a plain plate on the left; on the right, a plate with a boss carrying the LP-16 power socket.
+- Sides: a plain plate on the left; on the right, a plate with a boss carrying the LP-16 power socket and its
+  fuse holder (a version without the fuse stays in the model, hidden).
 - Wall mounting: 2 keyholes in the back cover.
 
 ## 2. Overall dimensions and depth stack
@@ -71,12 +72,17 @@ with a ruler on the MuenLed panels received; it is the flat back of the panel, w
 ### Pieces
 
 The acrylic (488) does not fit through the panel pocket (480.4): the frame must therefore open. It is cut at
-x = ±80 (`frame_cut`), on the panel joints. Between the two cuts only the borders remain, hence 4 pieces.
+x = ±96 (`frame_cut`). Between the two cuts only the borders remain, hence 4 pieces.
+
+The frame cuts are offset by 16 from the panel and back cover joints (x = ±80), so that no hinge line runs through
+all the layers (decision of 2026-12-10, back cover already printed): at x = ±80 the frame bars bridge the joint; at
+x = ±96 the panels and the back cover do, screwed together there by the corner wells. ±96 sits at the bottom of a
+flute (a multiple of the 16 pitch) and keeps the keys (x from 84 to 108) clear of the cover columns (±40 and ±130).
 
 | Piece | Dimensions (x × z × y) | Model volume |
 | --- | --- | --- |
-| `frame_left`, `frame_right` (C-shaped) | 171 × 182 × 48 | 141.9 cm³ each |
-| `frame_top`, `frame_bottom` (bars) | 167.7 × 15.3 × 48 (160 + 2 tongues) | 50.1 cm³ each |
+| `frame_left`, `frame_right` (C-shaped) | 155 × 182 × 48 | 129.0 cm³ each |
+| `frame_top`, `frame_bottom` (bars) | 199.7 × 15.3 × 48 (192 + 2 tongues) | 56.6 cm³ each |
 | `key_1` to `key_4` (keys) | 24 × 6 × 6 | 0.6 cm³ each |
 
 All pieces fit on the U1 bed (≤ 250 × 250).
@@ -193,16 +199,44 @@ and any plate derived from the generic plate fits on it.
 | Position | centred on the flat part of the side: y from 10.5 to 42.5 | `side_y` = 26.5 |
 | Screws | 4 SHCS M3 × 6 in Ø 6 × 2 counterbores, 4 from the edges | `cb_d`, `cb_p`, `plate_screw_m` |
 | Plate `side_plate_lp16` (right side) | same plate, with the Claudemètre's compact boss in the middle (86 long); face tilted from 33 to 30°, ridge 17.5 from the side | `boss_len`, `boss_face`, `boss_angle`, `boss_sail` |
-| Fins of the generic plate | 19 slots 26 × 3, 1.5 deep (2.5 left), pitch 6, centred between the screws; none on the LP-16 plate | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
+| Fins of the generic plate | 19 slots 26 × 3, 1.5 deep (2.5 left), pitch 6, centred between the screws; on the LP-16 plates, the same slots where the face is flat (`fins` of `side_plate_fuse.py`): 6 on the fuse plate (±42 to ±54 from the centre), 10 on the plate without the fuse (−54 to −42 and 18 to 54, plate frame) | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
 | LP-16 socket | Ø 16.5 bore; 4 screws 20 apart into 5 deep M3 inserts; **connector facing down** (180°), can be turned to face up with the same piece | `lp16_hole`, `lp16_screws`, `insert_p_min`, `lp16_turn` |
 
 The model carries a **2-pole** LP-16: the planned 4-pole one has the same exterior. Its screws come with the socket
-(Phillips FHCS, as on the Claudemètre). The countersinks and M3 inserts of the plate are assumed from the latter:
-**type and length to be confirmed** on the socket received. The socket's sheet is in the wiki
+(Phillips FHCS, 4 nuts not used), the same as on the Claudemètre: they go into M3 heat-set inserts, as in the
+Claudemètre's plates, **checked by the user** (2026-12-09). The socket's sheet is in the wiki
 ("CNLinko LP-16").
 
 Check (`check_side_plates.py`, with the socket in both orientations): the only overlap is the expected ring of the
 inserts. The socket stays 4.6 from the frame, and the screw tips 0.8.
+
+### Plate with a fuse `side_plate_lp16_fuse`
+
+Port of the Claudemètre's fuse plate (`plaque_bossage_fusible`, "Gorge" shape): the LP-16 and a 5 × 20 panel fuse
+holder (`docs/hardware/fuse-holder-5x20/specs.md`) on two stepped faces, parallel axes at 45°. **One fuse protects
+the feed of both pairs** (decision of 2026-12-11). It does not protect the pins of a pair if the other one fails: the
+remaining pair then carries the whole current. This is the plate shown on the right side. `side_plate_lp16`, without
+the fuse, stays in the model, hidden, for a build without it: both mount on the same interface.
+
+Script `side_plate_fuse.py` (`build`, `check`). The shape dimensions are at the top of the script, not in the
+design parameters: to change them, delete the component and build it again. Outline, rails, interface screws, LP-16
+bore and inserts come from the parameters of the other plates. The plate is turned by `lp16_turn` like
+`side_plate_lp16`: connector facing down, fuse above it, cap facing down too.
+
+| Item | Dimensions |
+| --- | --- |
+| LP-16 face | 34 long, 45°; upper foot 38 from the plate centre (34.4 on the Claudemètre: shape centred on the long plate); LP-16 18 from the foot |
+| Fuse face | 20 below the LP-16 face; axis 8.5 past the step, 1 between the collar and the boss |
+| Tube | drop-shaped section, sides tangent to the boss corners, Ø 22, nose R 8; boss corners R 4.5, edges R 0.5; flush with the seating face |
+| Groove | Ø 20 around the cap, stopped 2.5 under the LP-16 face |
+| Hollow | width of the window; walls of 6 under the LP-16 face, 4.5 under the step |
+| Inside the tube | wall of 4, hole Ø 11.5, hexagonal pocket 15.3 across flats × 3.5 that holds the nut (the holder is tightened from outside), bore Ø 18 |
+
+The plate stands 24.8 proud of the side. Check (`check`, connector facing down): the only overlaps are the expected
+ones, the 4 inserts of the plate in their seats (81.8 mm³, like the 4 of the frame side). Nothing touches the panels,
+the controller, the back cover or the hardware. Gaps to the frame: LP-16 5.5, fuse holder 9.5, LP-16 screws 3.1. To
+be confirmed on a printed part, as on the Claudemètre: thread (Ø 11 on the model, or M12), nut and strength of the
+tube.
 
 ## 7. Controller and wiring
 
@@ -210,9 +244,9 @@ inserts. The socket stays 4.6 from the frame, and the screw tips 0.8.
   from the user's close-up photo (±1 mm), its bottom edge level with the bottom row of inserts. It covers the
   bottom middle insert (`docs/hardware/panel-p2.5-64x32/specs.md`); the corner insert, which is used, stays free.
   Its envelope model comes from `controller_model.py`.
-- Power: the 4-pole LP-16 socket receives 2 pairs +5 V / GND, joined by a Y after their
-  fuses. Distribution is in a star, through one WAGO 221-415 per polarity, with 5 wires on each:
-  - the feed (the Y from the LP-16);
+- Power: the 4-pole LP-16 socket receives 2 pairs +5 V / GND, joined by a Y, then through
+  a single fuse on the side plate (§ 6). Distribution is in a star, through one WAGO 221-415 per polarity, with 5 wires on each:
+  - the feed (the Y from the LP-16, after the fuse);
   - the 3 Y cables supplied with the panels, each for 2 panels;
   - the controller, through its H2 / H3 nuts.
 
@@ -252,8 +286,8 @@ each run (`tpl_*` parameters).
   - That is 30.7 below the top of the enclosure and 71 from the side edges.
 - To hang the enclosure, present it 10.6 higher (`tpl_drop`), heads in the large holes, then let it
   drop.
-- The template is 502 × 182, too large for the bed. It is therefore cut into 3 pieces (171 / 160 / 171) at the
-  frame cuts, joined by 4 / 7 × 5 dovetails (0.15 clearance) on the rails and the bar. An upright
+- The template is 502 × 182, too large for the bed. It is therefore cut into 3 pieces (171 / 160 / 171) at
+  x = ±80, joined by 4 / 7 × 5 dovetails (0.15 clearance) on the rails and the bar. An upright
   lines each cut.
 - The print files are `print/fit-coupons/wall_template_{left,middle,right}.3mf`.
 
@@ -265,7 +299,8 @@ each run (`tpl_*` parameters).
 | FHCS M3 × 12 | 12 | back cover → frame columns (stock has exactly 12) |
 | SHCS M3 × 12 | 24 | back cover wells → panel inserts |
 | SHCS M3 × 6 | 8 | side plates |
-| LP-16 socket screws | 4 | supplied with the socket, to be confirmed |
+| LP-16 socket screws | 4 | supplied with the socket (Phillips FHCS M3), into 4 inserts of the plate |
+| Panel fuse holder 5 × 20 and fuse | 1 | fuse plate (`docs/hardware/fuse-holder-5x20/specs.md`), rating to be chosen |
 | WAGO 221-415 | 2 | holders of `cover_right`, one per polarity |
 | Smoked acrylic PLEXIGLAS GS Grey 7C83 (21 %), 3 mm | 1 | 488 × 168, to be ordered at the final dimensions |
 | Wood screws and wall plugs | 2 | wall (Ø 8 head, Ø 4 shank under the head, to be chosen and measured) |
@@ -280,15 +315,22 @@ Everything is in PETG. Model colours: frame and LP-16 plate khaki; back cover, l
 
 | Part | Quantity | Print file |
 | --- | --- | --- |
-| Frame sides, bars, keys | 4 + 4 | to do (after the key test coupon) |
-| Back cover, 3 pieces | 3 | to do |
-| Left plate, LP-16 plate | 2 | to do (after the socket screws are confirmed) |
+| Frame sides | 2 | `print/enclosure/frame_left.3mf`, `frame_right.3mf` (2 × 89 g, 2 × 3 h 38) |
+| Frame bars, keys, left plate | 2 + 4 + 1 | `print/enclosure/frame_bars.3mf` (61 g khaki + 18 g black, 2 h 54) |
+| Back cover, 3 pieces | 3 | `print/enclosure/cover_left.3mf`, `cover_middle.3mf`, `cover_right.3mf` (90 g, 86 g, 95 g; 2 h 55, 2 h 50, 3 h 09), no vents yet |
+| LP-16 plate, with the fuse (`side_plate_lp16_fuse`) or without (`side_plate_lp16`) | 1 | `print/enclosure/side_plate_lp16_fuse.3mf` (21 g, 57 min); without the fuse: STL exported, no 3MF yet |
 | Panel links | 10 + 2 spares | `print/fit-coupons/links_final.3mf` (8.8 g, 29 min) |
 | Drilling template | 3 | `print/fit-coupons/wall_template_*.3mf` (3 × 12 g, 3 × 23 min) |
 
 The volumes given in § 3 and § 5 are those of the solid bodies. The printed weight depends on the infill: it will
-be given at slicing. The print orientation of each part is still to be set. The frame is planned front face on the
-bed (tongues moulded without supports); the back cover, outer face on the bed.
+be given at slicing (Snorca, 0.20 mm layers, 15 % infill). The frame pieces are printed front face on the bed, like
+the flute coupon: flutes, lip, acrylic slot (4.4 mm overhang) and tongues without support. The only enforced
+supports are tree supports on the outside of each side piece, under the top of the plate rebate (138 mm bridge) and
+of the side window (126 mm); none in the acrylic slot. The left plate prints inner face down, the keys flat. The back
+cover prints outer face on the bed, without support (only overhangs: the 1.5 mm ring at the bottom of the
+screw wells and the WAGO holders, under 45°). The fuse plate prints seating face on the bed, with tree supports only in
+the hollow behind the LP-16 (removed from the back) and a support blocker in the fuse bore, whose 45° walls print
+alone.
 
 ## 11. Assembly (planned order, not tried yet)
 
@@ -312,7 +354,8 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
   holes (Ø 5 in Ø 4.3), the ring of the LP-16 inserts, and the deviations of the Adafruit model (§ 4).
 - No feature in error in the timeline.
 - Insert holes: closed bottom or shoulder, walls at least 1.6 (24 holes probed).
-- Side plates with the socket in both orientations (`check_side_plates.py`).
+- Side plates with the socket in both orientations (`check_side_plates.py`); fuse plate, connector facing down
+  (`side_plate_fuse.py`, `check`).
 - Wall screw head path clear.
 - Flutes and fins (`relief.py`, `probe`): depths probed at the flutes, the lands, the cuts and past `flute_x_max`;
   `flute_d`, `flute_pitch` and `fin_n` changed then restored, the model follows.
@@ -323,8 +366,9 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
 | --- | --- |
 | `lib.py` | common functions (parameters, sketches, extrusions, colours), taken from the Claudemètre |
 | `frame.py` | one-piece frame: box, window, slot, pocket, cavity, side interface |
-| `frame_split.py` | cutting the frame into 4 pieces, tongues, keys, V-grooves; STL export of the assembly |
+| `frame_split.py` | cutting the frame into 4 pieces, tongues, keys, V-grooves; STL export of the assembly and of the parts to print (`export_print`) |
 | `side_plates.py`, `check_side_plates.py` | side plates, LP-16 socket, check |
+| `side_plate_fuse.py` | LP-16 plate with a fuse holder (Claudemètre port), check |
 | `front_stack.py` | acrylic, panels (Adafruit 5036 model), controller |
 | `controller_model.py` | envelope model of the Waveshare controller |
 | `back_cover.py` | back cover: frame columns, pieces, screws, wells, supports, WAGO holders, keyholes |
@@ -348,10 +392,9 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
 
 - Print the flute coupon (`print/fit-coupons/flute_coupon.3mf`): front lip, flutes on the edge, hidden cut, fit of
   the keys 1 to 6; then set `flute_*` and `key_fit`.
-- Choose where to cut the back cover: ±80, like the frame, or ±40.
 - Vents: up to about 40 W inside the enclosure, ventilation to be validated.
-- Controller mounting, cable routing and retention, fuse holders (one per pair: model, location, rating).
-  A side plate with a fuse, taken from the Claudemètre, is to be studied.
-- LP-16 socket screws to be confirmed; wall screws to be chosen and measured.
-- Print orientation and 3MF of the enclosure parts.
+- Controller mounting, cable routing and retention. Fuse: rating to be chosen; thread (Ø 11 or M12) and rating
+  of the fuse holder to be confirmed on the part bought.
+- Wall screws to be chosen and measured.
+- The back cover 3MF again once the vents are added.
 - Printing the middle section with 2 panels for the trial, then the whole; ordering the acrylic.

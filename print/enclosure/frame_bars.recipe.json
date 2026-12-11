@@ -1,0 +1,171 @@
+{
+ "description": "Frame top and bottom bars (199.7 x 15.3 x 48, tongues at both ends), front face on the bed with a 5 mm brim, khaki PETG (head 2, colour set here); the 4 dovetail keys (key_fit -0.05 from the flute coupon, key 6) and the left side plate (fins, inner face on the bed) in black PETG (head 3). Fusion design megazillo v25 (frame cuts at x = +-96), STL from design/fusion/scripts/frame_split.py (export_print). No support. Insert modifiers: 100% infill in a 10.3 mm cylinder around each M3 insert seat (cover columns, side plate inserts). No filament profile.",
+ "template": "u1-petg",
+ "colours": {
+  "2": "#6B7A33"
+ },
+ "objects": [
+  {
+   "name": "frame_top",
+   "filament": 2,
+   "down": "-y",
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "5"
+   },
+   "parts": [
+    {
+     "stl": "frame_top.stl"
+    }
+   ],
+   "modifiers": [
+    {
+     "name": "insert_01",
+     "cylinder": [
+      [
+       -40,
+       31.0,
+       80.7
+      ],
+      [
+       -40,
+       43.4,
+       80.7
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_02",
+     "cylinder": [
+      [
+       40,
+       31.0,
+       80.7
+      ],
+      [
+       40,
+       43.4,
+       80.7
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    }
+   ]
+  },
+  {
+   "name": "frame_bottom",
+   "filament": 2,
+   "down": "-y",
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "5"
+   },
+   "parts": [
+    {
+     "stl": "frame_bottom.stl"
+    }
+   ],
+   "modifiers": [
+    {
+     "name": "insert_01",
+     "cylinder": [
+      [
+       -40,
+       31.0,
+       -80.7
+      ],
+      [
+       -40,
+       43.4,
+       -80.7
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_02",
+     "cylinder": [
+      [
+       40,
+       31.0,
+       -80.7
+      ],
+      [
+       40,
+       43.4,
+       -80.7
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    }
+   ]
+  },
+  {
+   "name": "side_plate_left",
+   "filament": 3,
+   "down": "+x",
+   "parts": [
+    {
+     "stl": "side_plate_left.stl"
+    }
+   ]
+  },
+  {
+   "name": "key_1",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "key_1.stl"
+    }
+   ]
+  },
+  {
+   "name": "key_2",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "key_2.stl"
+    }
+   ]
+  },
+  {
+   "name": "key_3",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "key_3.stl"
+    }
+   ]
+  },
+  {
+   "name": "key_4",
+   "filament": 3,
+   "down": "-y",
+   "parts": [
+    {
+     "stl": "key_4.stl"
+    }
+   ]
+  }
+ ]
+}

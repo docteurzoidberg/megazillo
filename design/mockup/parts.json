@@ -63,8 +63,8 @@
       "id": "inlet",
       "match": {"collections": ["D_inlet"]},
       "offset": [110, 0, 0],
-      "fr": ["Embase LP-16", "Plaque kaki du flanc droit, à bossage incliné de 30°, portant l'embase LP-16 4 pôles connecteur vers le bas (dessinée avec le modèle 2 pôles, même extérieur) : arrivée des deux paires +5 V / masse de l'alimentation. Vis de l'embase fournies avec elle."],
-      "en": ["LP-16 inlet", "Khaki plate on the right side, with a boss inclined at 30°, carrying the 4-pole LP-16 socket facing down (drawn with the 2-pole model, same outside): brings in the two +5 V / ground pairs from the power supply. Socket screws supplied with it."]
+      "fr": ["Embase LP-16 et fusible", "Plaque kaki du flanc droit, à deux faces en marche inclinées de 45° : l'embase LP-16 4 pôles connecteur vers le bas (dessinée avec le modèle 2 pôles, même extérieur), arrivée des deux paires +5 V / masse de l'alimentation, et au-dessus le porte-fusible 5 × 20, un seul fusible pour les deux paires. Vis de l'embase fournies avec elle. Une plaque sans fusible existe aussi."],
+      "en": ["LP-16 inlet and fuse", "Khaki plate on the right side, with two stepped faces inclined at 45°: the 4-pole LP-16 socket facing down (drawn with the 2-pole model, same outside), which brings in the two +5 V / ground pairs from the power supply, and above it the 5 × 20 fuse holder, one fuse for both pairs. Socket screws supplied with it. A plate without the fuse exists too."]
     }
   ],
   "page": {

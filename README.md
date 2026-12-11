@@ -89,6 +89,7 @@ media/           animation GIFs, ignored by git
 | `docs/hardware/panel-p2.5-64x32/specs.md` | panel dimensions (Waveshare) and mounting of the Adafruit 5036 model |
 | `docs/hardware/hlk-ld6004/specs.md` | HLK-LD6004 60 GHz presence radar |
 | `docs/hardware/insert-m3-hangtife/specs.md` | Hangtife M3 heat-set inserts: hole rule for their seats |
+| `docs/hardware/fuse-holder-5x20/specs.md` | 5 × 20 panel fuse holder of the fuse side plate |
 
 Each document has its French version under `docs/fr/`, same path. Each `docs/hardware/*/sources/` folder has a `README.md` listing the original documents (schematics, drawings, 3D
 models, pages) with the URL of each one; the documents themselves are third-party and not in this repository.
@@ -145,7 +146,7 @@ flowchart LR
   except in stream mode where the relay serves it the E1.31 stream.
 - **Power**: 5 V from 2 Molex cables of the PC power supply, 4-pole LP-16 inlet on the right side, ~40 W realistic
   worst case, brightness capped by the firmware.
-- **Enclosure**: 502 × 182 × 48, khaki PETG frame in 4 pieces (cuts at ±80, tongues and dovetail keys, no screw on
+- **Enclosure**: 502 × 182 × 48, khaki PETG frame in 4 pieces (cuts at ±96, tongues and dovetail keys, no screw on
   the front), smoked acrylic against the LEDs, panels held by 4 screws each on a 3-piece back cover screwed to the
   frame, LP-16 on the right side, hung on the wall by 2 keyholes. Details: `docs/enclosure.md`.
 

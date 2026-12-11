@@ -1,0 +1,120 @@
+{
+ "description": "LP-16 side plate with a fuse holder (side_plate_lp16_fuse, port of the Claudemetre fuse plate), Fusion design megazillo v28, STL from design/fusion/scripts/frame_split.py (export_print). 6 fins on the flat parts (as the left plate), seating face on the bed, khaki PETG (head 2, colour set here). Tree supports (auto): as on the Claudemetre, expected only in the hollow behind the LP-16, removed from the back; the bore and the nut pocket of the fuse tube (45 deg walls) print without support: support blocker along the fuse axis (\u00d8 19, from the fuse face to the bed). Insert modifiers: 100% infill in a 10.3 mm cylinder around each of the 4 M3 insert seats of the LP-16 (inclined at 45 deg). No filament profile.",
+ "template": "u1-petg",
+ "colours": {
+  "2": "#6B7A33"
+ },
+ "supports": "tree(auto)",
+ "objects": [
+  {
+   "name": "side_plate_lp16_fuse",
+   "filament": 2,
+   "down": "-x",
+   "parts": [
+    {
+     "stl": "side_plate_lp16_fuse.stl"
+    }
+   ],
+   "modifiers": [
+    {
+     "name": "insert_01",
+     "cylinder": [
+      [
+       271.8,
+       16.5,
+       -18.2
+      ],
+      [
+       267.56,
+       16.5,
+       -13.96
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_02",
+     "cylinder": [
+      [
+       271.8,
+       36.5,
+       -18.2
+      ],
+      [
+       267.56,
+       36.5,
+       -13.96
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_03",
+     "cylinder": [
+      [
+       257.66,
+       16.5,
+       -32.34
+      ],
+      [
+       253.42,
+       16.5,
+       -28.1
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_04",
+     "cylinder": [
+      [
+       257.66,
+       36.5,
+       -32.34
+      ],
+      [
+       253.42,
+       36.5,
+       -28.1
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    }
+   ],
+   "blockers": [
+    {
+     "name": "fuse_bore",
+     "cylinder": [
+      [
+       269.32,
+       26.5,
+       4.78
+      ],
+      [
+       239.63,
+       26.5,
+       34.47
+      ],
+      19
+     ]
+    }
+   ]
+  }
+ ]
+}

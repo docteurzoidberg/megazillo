@@ -2,8 +2,8 @@
 
 [English](../enclosure.md) | **Français**
 
-État au 2026-12-10 : design Fusion « megazillo » **version 23** (relief : cannelures et ailettes ; rainure de
-l'acrylique élargie ; jeu des clés réglé), épreuves et patron de perçage dans « megazillo-test-coupons » **version 5**
+État au 2026-12-10 : design Fusion « megazillo » **version 25** (relief : cannelures et ailettes ; rainure de
+l'acrylique élargie ; jeu des clés réglé ; coupes du cadre décalées à ±96), épreuves et patron de perçage dans « megazillo-test-coupons » **version 5**
 (dossier Fusion `megazillo/`). Les cotes viennent des paramètres utilisateur du design (noms entre crochets droits,
 ex. `out_w`). La maquette Blender (`design/blender/`) et la page 3D « Megazillo éclaté » sont reconstruites depuis ce
 design (§ 13).
@@ -23,7 +23,7 @@ Repère utilisé partout : **x** vers la droite vu de face, **z** vers le haut, 
  │ └───────────────┘ │ └──────────────────┘ │ └───────────────┘ │ ◄ LP-16
  ╰───────────────────┴──────────────────────┴───────────────────╯   (flanc droit)
         x = −80 ─────┘                      └───── x = +80
-        coupes du cadre et du fond, sur les joints des dalles
+        coupes du fond, sur les joints des dalles ; cadre coupé à x = ±96
 ```
 
 - 6 dalles P2,5 64 × 32 (160 × 80) bord à bord, en 3 colonnes × 2 rangées : 480 × 160 de surface allumée
@@ -34,7 +34,8 @@ Repère utilisé partout : **x** vers la droite vu de face, **z** vers le haut, 
 - Cadre PETG kaki en 4 pièces, avec une bordure visible de 10 mm. Seules les arêtes avant sont arrondies ; le dos
   est plat contre le mur.
 - Fond PETG noir en 3 pièces logées dans le cadre. Les dalles sont vissées au fond, qui est vissé au cadre.
-- Flancs : une plaque pleine à gauche ; à droite, une plaque à bossage portant l'embase LP-16 de l'alimentation.
+- Flancs : une plaque pleine à gauche ; à droite, une plaque à bossage portant l'embase LP-16 de l'alimentation
+  et son porte-fusible (une version sans fusible reste dans le modèle, masquée).
 - Fixation murale : 2 trous de serrure dans le fond.
 
 ## 2. Cotes générales et empilement en profondeur
@@ -71,12 +72,17 @@ règle sur les dalles MuenLed reçues ; c'est le dos plat de la dalle, sans ses 
 ### Pièces
 
 L'acrylique (488) ne passe pas par le logement des dalles (480,4) : le cadre doit donc s'ouvrir. Il est coupé à
-x = ±80 (`frame_cut`), sur les joints des dalles. Entre les deux coupes il ne reste que les bordures, d'où 4 pièces.
+x = ±96 (`frame_cut`). Entre les deux coupes il ne reste que les bordures, d'où 4 pièces.
+
+Les coupes du cadre sont décalées de 16 par rapport aux joints des dalles et du fond (x = ±80), pour éviter une
+charnière (décision du 2026-12-10, fond déjà imprimé) : à x = ±80, les barres du cadre font la liaison ; à x = ±96,
+ce sont les dalles et le fond, vissés ensemble à cet endroit par les puits d'angle. ±96 tombe au fond d'une cannelure
+(multiple du pas de 16) et laisse les clés (x de 84 à 108) à l'écart des colonnes du fond (±40 et ±130).
 
 | Pièce | Dimensions (x × z × y) | Volume du modèle |
 | --- | --- | --- |
-| `frame_left`, `frame_right` (en C) | 171 × 182 × 48 | 141,9 cm³ chacune |
-| `frame_top`, `frame_bottom` (barres) | 167,7 × 15,3 × 48 (160 + 2 languettes) | 50,1 cm³ chacune |
+| `frame_left`, `frame_right` (en C) | 155 × 182 × 48 | 129,0 cm³ chacune |
+| `frame_top`, `frame_bottom` (barres) | 199,7 × 15,3 × 48 (192 + 2 languettes) | 56,6 cm³ chacune |
 | `key_1` à `key_4` (clés) | 24 × 6 × 6 | 0,6 cm³ chacune |
 
 Toutes les pièces tiennent sur le plateau de la U1 (≤ 250 × 250).
@@ -193,16 +199,45 @@ côtés, et toute plaque partant de la plaque générique s'y monte.
 | Position | centrée sur la partie plate du flanc : y de 10,5 à 42,5 | `side_y` = 26,5 |
 | Vis | 4 CHC M3 × 6 dans des lamages Ø 6 × 2, à 4 des bords | `cb_d`, `cb_p`, `plate_screw_m` |
 | Plaque `side_plate_lp16` (flanc droit) | même plaque, avec au milieu le bossage compact du Claudemètre (86 de long) ; face inclinée de 33 à 30°, crête à 17,5 du flanc | `boss_len`, `boss_face`, `boss_angle`, `boss_sail` |
-| Ailettes de la plaque générique | 19 fentes de 26 × 3, 1,5 de profondeur (il reste 2,5), pas de 6, centrées entre les vis ; aucune sur la plaque LP-16 | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
+| Ailettes de la plaque générique | 19 fentes de 26 × 3, 1,5 de profondeur (il reste 2,5), pas de 6, centrées entre les vis ; sur les plaques LP-16, les mêmes fentes là où la face est plate (`fins` de `side_plate_fuse.py`) : 6 sur la plaque à fusible (de ±42 à ±54 du centre), 10 sur la plaque sans fusible (−54 à −42 et 18 à 54, repère de la plaque) | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
 | Embase LP-16 | alésage Ø 16,5 ; 4 vis à 20 d'entraxe sur inserts M3 de 5 de profondeur ; **connecteur vers le bas** (180°), retournable vers le haut avec la même pièce | `lp16_hole`, `lp16_screws`, `insert_p_min`, `lp16_turn` |
 
 Le modèle porte une LP-16 **2 pôles** : la 4 pôles prévue a le même extérieur. Ses vis sont fournies avec l'embase
-(FHC cruciformes, comme sur le Claudemètre). Les fraisures et les inserts M3 de la plaque sont supposés d'après
-celui-ci : **type et longueur à confirmer** sur l'embase reçue. La fiche de l'embase est dans le wiki
+(FHC cruciformes, les 4 écrous ne servent pas), les mêmes que sur le Claudemètre : elles vont dans des inserts à
+chaud M3, comme dans les plaques du Claudemètre, **vérifié par l'utilisateur** (2026-12-09). La fiche de l'embase est dans le wiki
 (« CNLinko LP-16 »).
 
 Contrôle (`check_side_plates.py`, dans les deux sens de l'embase) : le seul recouvrement est l'anneau attendu des
 inserts. L'embase reste à 4,6 du cadre, et la pointe des vis à 0,8.
+
+### Plaque à fusible `side_plate_lp16_fuse`
+
+Reprise de la plaque à fusible du Claudemètre (`plaque_bossage_fusible`, forme « Gorge ») : l'embase LP-16 et un
+porte-fusible de panneau 5 × 20 (`docs/fr/hardware/fuse-holder-5x20/specs.md`) sur deux faces en marche, axes
+parallèles à 45°. **Un seul fusible protège l'arrivée des deux paires** (décision du 2026-12-11). Il ne protège pas
+les broches d'une paire si l'autre lâche : la paire restante porte alors tout le courant. C'est la plaque montrée sur
+le flanc droit. `side_plate_lp16`, sans fusible, reste dans le modèle, masquée, pour un montage sans fusible : les
+deux se posent sur la même interface.
+
+Script `side_plate_fuse.py` (`build`, `check`). Les cotes de forme sont en tête du script, pas dans les paramètres du
+design : pour en changer, supprimer le composant et le reconstruire. Contour, rails, vis d'interface, alésage et
+inserts de la LP-16 viennent des paramètres des autres plaques. La plaque est tournée par `lp16_turn` comme
+`side_plate_lp16` : connecteur vers le bas, fusible au-dessus, capuchon lui aussi vers le bas.
+
+| Élément | Cotes |
+| --- | --- |
+| Face de la LP-16 | 34 de long, 45° ; pied haut à 38 du centre de la plaque (34,4 sur le Claudemètre : forme centrée sur la plaque longue) ; LP-16 à 18 du pied |
+| Face du fusible | 20 sous celle de la LP-16 ; axe à 8,5 après la marche, 1 entre la collerette et le bossage |
+| Tube | section en goutte, flancs tangents aux coins du bossage, Ø 22, nez R 8 ; coins du bossage R 4,5, arêtes R 0,5 ; arasé à la face d'appui |
+| Gorge | Ø 20 autour du capuchon, arrêtée à 2,5 sous la face de la LP-16 |
+| Creux | largeur de la fenêtre ; parois de 6 sous la face de la LP-16, 4,5 sous la marche |
+| Intérieur du tube | paroi de 4, perçage Ø 11,5, empreinte hexagonale de 15,3 sur plats × 3,5 qui bloque l'écrou (on visse par l'extérieur), alésage Ø 18 |
+
+La plaque dépasse de 24,8 du flanc. Contrôle (`check`, connecteur vers le bas) : seuls restent les recouvrements
+attendus, les 4 inserts de la plaque dans leurs logements (81,8 mm³, comme les 4 du flanc du cadre). Rien ne touche
+les dalles, le contrôleur, le fond ni la visserie. Écarts au cadre : LP-16 5,5, porte-fusible 9,5, vis de la LP-16
+3,1. À confirmer sur une pièce imprimée, comme sur le Claudemètre : filet (Ø 11 sur le modèle, ou M12), écrou et
+tenue du tube.
 
 ## 7. Contrôleur et câblage
 
@@ -210,9 +245,9 @@ inserts. L'embase reste à 4,6 du cadre, et la pointe des vis à 0,8.
   d'après le gros plan de l'utilisateur (±1 mm), son bord bas au niveau de la rangée d'inserts du bas. Il cache
   l'insert du milieu du bas (`docs/fr/hardware/panel-p2.5-64x32/specs.md`) ; l'insert du coin, qui sert, reste libre.
   Son modèle d'encombrement vient de `controller_model.py`.
-- Alimentation : l'embase LP-16 4 pôles reçoit 2 paires +5 V / GND, réunies par un Y après leurs
-  fusibles. La distribution se fait en étoile, par un WAGO 221-415 par polarité, avec 5 fils sur chacun :
-  - l'arrivée (le Y de la LP-16) ;
+- Alimentation : l'embase LP-16 4 pôles reçoit 2 paires +5 V / GND, réunies par un Y, puis par un
+  seul fusible, sur la plaque de flanc (§ 6). La distribution se fait en étoile, par un WAGO 221-415 par polarité, avec 5 fils sur chacun :
+  - l'arrivée (le Y de la LP-16, après le fusible) ;
   - les 3 câbles en Y fournis avec les dalles, chacun pour 2 dalles ;
   - le contrôleur, par ses écrous H2 / H3.
 
@@ -252,8 +287,8 @@ chaque exécution (paramètres `tpl_*`).
   - Soit 30,7 sous le haut du boîtier et 71 des bords latéraux.
 - Pour accrocher le boîtier, le présenter 10,6 plus haut (`tpl_drop`), les têtes dans les grands trous, puis le
   laisser descendre.
-- Le patron fait 502 × 182, trop grand pour le plateau. Il est donc coupé en 3 morceaux (171 / 160 / 171) aux
-  coupes du cadre, emboîtés par des queues d'aronde de 4 / 7 × 5 (jeu 0,15) sur les rails et la barre. Un montant
+- Le patron fait 502 × 182, trop grand pour le plateau. Il est donc coupé en 3 morceaux (171 / 160 / 171) à
+  x = ±80, emboîtés par des queues d'aronde de 4 / 7 × 5 (jeu 0,15) sur les rails et la barre. Un montant
   borde chaque coupe.
 - Les fichiers d'impression sont `print/fit-coupons/wall_template_{left,middle,right}.3mf`.
 
@@ -265,7 +300,8 @@ chaque exécution (paramètres `tpl_*`).
 | FHC M3 × 12 | 12 | fond → colonnes du cadre (le stock en compte exactement 12) |
 | CHC M3 × 12 | 24 | puits du fond → inserts des dalles |
 | CHC M3 × 6 | 8 | plaques de flanc |
-| Vis de l'embase LP-16 | 4 | fournies avec l'embase, à confirmer |
+| Vis de l'embase LP-16 | 4 | fournies avec l'embase (FHC M3 cruciformes), dans 4 inserts de la plaque |
+| Porte-fusible de panneau 5 × 20 et fusible | 1 | plaque à fusible (`docs/fr/hardware/fuse-holder-5x20/specs.md`), calibre à choisir |
 | WAGO 221-415 | 2 | supports de `cover_right`, un par polarité |
 | Acrylique fumé PLEXIGLAS GS Grey 7C83 (21 %), 3 mm | 1 | 488 × 168, à commander aux cotes finales |
 | Vis à bois et chevilles | 2 | mur (tête Ø 8, tige Ø 4 sous la tête, à choisir et mesurer) |
@@ -280,15 +316,23 @@ Tout est en PETG. Couleurs du modèle : cadre et plaque LP-16 kaki, fond, plaque
 
 | Pièce | Nombre | Fichier d'impression |
 | --- | --- | --- |
-| Côtés du cadre, barres, clés | 4 + 4 | à faire (après l'épreuve des clés) |
-| Fond, 3 pièces | 3 | à faire |
-| Plaque gauche, plaque LP-16 | 2 | à faire (après confirmation des vis de l'embase) |
+| Côtés du cadre | 2 | `print/enclosure/frame_left.3mf`, `frame_right.3mf` (2 × 89 g, 2 × 3 h 38) |
+| Barres du cadre, clés, plaque gauche | 2 + 4 + 1 | `print/enclosure/frame_bars.3mf` (61 g kaki + 18 g noir, 2 h 54) |
+| Fond, 3 pièces | 3 | `print/enclosure/cover_left.3mf`, `cover_middle.3mf`, `cover_right.3mf` (90 g, 86 g, 95 g ; 2 h 55, 2 h 50, 3 h 09), sans aérations pour l'instant |
+| Plaque LP-16, avec fusible (`side_plate_lp16_fuse`) ou sans (`side_plate_lp16`) | 1 | `print/enclosure/side_plate_lp16_fuse.3mf` (21 g, 57 min) ; sans fusible : STL exporté, pas encore de 3MF |
 | Barrettes de liaison | 10 + 2 de rechange | `print/fit-coupons/links_final.3mf` (8,8 g, 29 min) |
 | Patron de perçage | 3 | `print/fit-coupons/wall_template_*.3mf` (3 × 12 g, 3 × 23 min) |
 
 Les volumes donnés aux § 3 et § 5 sont ceux des solides pleins. Le poids imprimé dépend du remplissage : il sera
-donné au tranchage. L'orientation d'impression de chaque pièce reste à fixer. Le cadre est prévu façade sur le
-plateau (languettes moulées sans support) ; le fond, face extérieure sur le plateau.
+donné au tranchage (Snorca, couches de 0,20 mm, remplissage 15 %). Les pièces du cadre s'impriment façade sur le
+plateau, comme l'épreuve des cannelures : cannelures, lèvre, rainure de l'acrylique (surplomb de 4,4 mm) et
+languettes sans support. Les seuls supports imposés sont des supports arborescents à l'extérieur de chaque côté,
+sous le haut de la feuillure de la plaque (pont de 138 mm) et de la fenêtre de flanc (126 mm) ; aucun dans la
+rainure de l'acrylique. La plaque gauche s'imprime face intérieure sur le plateau, les clés à plat. Le fond
+s'imprime face extérieure sur le plateau, sans support (seuls surplombs : l'anneau de 1,5 mm au fond des puits
+et les supports de WAGO, à moins de 45°). La plaque à fusible s'imprime face d'appui sur le plateau, avec des supports
+arborescents seulement dans le creux derrière la LP-16 (retirés par le dos) et un bloqueur de supports dans l'alésage
+du fusible, dont les parois à 45° s'impriment seules.
 
 ## 11. Montage (ordre prévu, pas encore essayé)
 
@@ -312,7 +356,8 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
   logements (Ø 5 dans Ø 4,3), l'anneau des inserts de la LP-16, et les écarts du modèle Adafruit (§ 4).
 - Aucune fonction en erreur dans la chronologie.
 - Logements d'inserts : fond fermé ou épaulement, parois d'au moins 1,6 (24 logements sondés).
-- Plaques de flanc dans les deux sens de l'embase (`check_side_plates.py`).
+- Plaques de flanc dans les deux sens de l'embase (`check_side_plates.py`) ; plaque à fusible, connecteur vers le
+  bas (`side_plate_fuse.py`, `check`).
 - Chemin des têtes de vis murales libre.
 - Cannelures et ailettes (`relief.py`, `probe`) : profondeurs sondées aux cannelures, aux méplats, aux coupes et
   au-delà de `flute_x_max` ; `flute_d`, `flute_pitch` et `fin_n` changés puis remis, le modèle suit.
@@ -323,8 +368,9 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
 | --- | --- |
 | `lib.py` | fonctions communes (paramètres, esquisses, extrusions, couleurs), reprises du Claudemètre |
 | `frame.py` | cadre d'un seul tenant : boîte, fenêtre, rainure, logement, cavité, interface de flanc |
-| `frame_split.py` | coupe du cadre en 4 pièces, languettes, clés, rainures en V ; export STL de l'assemblage |
+| `frame_split.py` | coupe du cadre en 4 pièces, languettes, clés, rainures en V ; export STL de l'assemblage et des pièces à imprimer (`export_print`) |
 | `side_plates.py`, `check_side_plates.py` | plaques de flanc, embase LP-16, contrôle |
+| `side_plate_fuse.py` | plaque LP-16 avec porte-fusible (reprise du Claudemètre), contrôle |
 | `front_stack.py` | acrylique, dalles (modèle Adafruit 5036), contrôleur |
 | `controller_model.py` | modèle d'encombrement du contrôleur Waveshare |
 | `back_cover.py` | fond : colonnes du cadre, pièces, vis, puits, appuis, supports de WAGO, trous de serrure |
@@ -347,10 +393,9 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
 
 - Imprimer l'épreuve des cannelures (`print/fit-coupons/flute_coupon.3mf`) : lèvre de façade, cannelures sur
   l'arrondi, coupe cachée, ajustement des clés 1 à 6 ; puis régler `flute_*` et `key_fit`.
-- Choisir l'emplacement des coupes du fond : ±80, comme le cadre, ou ±40.
 - Aérations : jusqu'à environ 40 W dans le boîtier, ventilation à valider.
-- Fixation du contrôleur, passage et maintien des câbles, porte-fusibles (un par paire : modèle, place, calibre).
-  Une plaque de flanc avec fusible, reprise du Claudemètre, est à étudier.
-- Vis de l'embase LP-16 à confirmer ; vis murales à choisir et mesurer.
-- Orientation d'impression et 3MF des pièces du boîtier.
+- Fixation du contrôleur, passage et maintien des câbles. Fusible : calibre à choisir ; filet (Ø 11 ou M12) et
+  calibre du porte-fusible à confirmer sur la pièce achetée.
+- Vis murales à choisir et mesurer.
+- Les 3MF du fond, à refaire une fois les aérations ajoutées.
 - Impression du tronçon du milieu avec 2 dalles pour l'essai, puis de l'ensemble ; commande de l'acrylique.

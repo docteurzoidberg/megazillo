@@ -1,0 +1,186 @@
+{
+ "description": "Frame side piece frame_right (C shape, 155 x 182 x 48). Fusion design megazillo v25 (frame cuts at x = +-96), STL from design/fusion/scripts/frame_split.py (export_print). Front face up, back edges of the walls on the bed, 5 mm brim, khaki PETG (head 2, colour set here). Variant of frame_right.recipe.json: automatic normal supports (band ledge behind the front, side window and rebate, key pockets). Insert modifiers: 100% infill in a 10.3 mm cylinder around each M3 insert seat (cover columns, side plate inserts). No filament profile.",
+ "template": "u1-petg",
+ "colours": {
+  "2": "#6B7A33"
+ },
+ "supports": "normal(auto)",
+ "objects": [
+  {
+   "name": "frame_right",
+   "filament": 2,
+   "down": "+y",
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "5"
+   },
+   "parts": [
+    {
+     "stl": "frame_right.stl"
+    }
+   ],
+   "modifiers": [
+    {
+     "name": "insert_01",
+     "cylinder": [
+      [
+       130,
+       31.0,
+       80.7
+      ],
+      [
+       130,
+       43.4,
+       80.7
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_02",
+     "cylinder": [
+      [
+       130,
+       31.0,
+       -80.7
+      ],
+      [
+       130,
+       43.4,
+       -80.7
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_03",
+     "cylinder": [
+      [
+       239.62,
+       31.0,
+       79.62
+      ],
+      [
+       239.62,
+       43.4,
+       79.62
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_04",
+     "cylinder": [
+      [
+       239.62,
+       31.0,
+       -79.62
+      ],
+      [
+       239.62,
+       43.4,
+       -79.62
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_05",
+     "cylinder": [
+      [
+       248.0,
+       14.5,
+       68
+      ],
+      [
+       240.0,
+       14.5,
+       68
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_06",
+     "cylinder": [
+      [
+       248.0,
+       14.5,
+       -68
+      ],
+      [
+       240.0,
+       14.5,
+       -68
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_07",
+     "cylinder": [
+      [
+       248.0,
+       38.5,
+       68
+      ],
+      [
+       240.0,
+       38.5,
+       68
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    },
+    {
+     "name": "insert_08",
+     "cylinder": [
+      [
+       248.0,
+       38.5,
+       -68
+      ],
+      [
+       240.0,
+       38.5,
+       -68
+      ],
+      10.3
+     ],
+     "filament": 2,
+     "settings": {
+      "sparse_infill_density": "100%"
+     }
+    }
+   ]
+  }
+ ]
+}

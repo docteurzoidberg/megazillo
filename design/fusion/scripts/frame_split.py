@@ -1,7 +1,9 @@
 # Frame in three pieces (study of 2026-12-09): the acrylic (488) cannot pass the
-# panel pocket (480.4), so the frame is closed around it. Cuts at x = +-frame_cut (on the panel joints):
+# panel pocket (480.4), so the frame is closed around it. Cuts at x = +-frame_cut (96: 16 off the panel and back cover
+# joints at +-80, so that no hinge line runs through all the layers; a multiple of the flute pitch; keys clear of the
+# cover columns at +-40 and +-130):
 # - the frame body is split into frame_left, frame_right (C shapes) and frame_top, frame_bottom: between the cuts the
-#   frame is only the two borders around the window, so the middle splits into two bars (4 pieces: 171 / 160 / 171);
+#   frame is only the two borders around the window, so the middle splits into two bars (4 pieces: 155 / 192 / 155);
 # - the top and bottom bars carry a tongue at each end (front part of the solid band, top and bottom borders), running
 #   along the depth so that it prints without support (pieces printed front face down); the side pieces get the groove;
 # - a V groove on the front face hides each cut;
@@ -19,7 +21,7 @@ LIB = os.path.join(os.path.dirname(__file__), 'lib.py')
 exec(compile(open(LIB, encoding='utf-8').read(), LIB, 'exec'))
 
 SPLIT_PARAMS = [
-    ('frame_cut', '80 mm', 'Frame pieces: cuts at +-frame_cut, on the panel joints (171 / 160 / 171 with 10 mm borders)'),
+    ('frame_cut', '96 mm', 'Frame pieces: cuts at +-frame_cut, 16 off the panel joints (155 / 192 / 155 with 10 mm borders)'),
     ('key_l', '24 mm', 'Frame keys: bow tie length across the cut'),
     ('key_h', '6 mm', 'Frame keys: bow tie height at the ends'),
     ('key_neck', '3 mm', 'Frame keys: bow tie height at the neck (on the cut)'),
@@ -150,6 +152,39 @@ def write_stl(path, coords, idx, title):
             for q in p:
                 f.write(struct.pack('<3f', *q))
             f.write(b'\0\0')
+
+
+def export_print(ctx):
+    """STL for printing (mm, model frame, high quality mesh): the 4 frame pieces, the 4 keys, the left side plate, the
+    two LP-16 plates (with and without the fuse, shown or hidden) and the 3 back cover pieces, in %TEMP%\\megazillo\\export\\enclosure (+ enclosure.json). Recipes:
+    print/enclosure/*.recipe.json."""
+    import json
+    check_doc()
+    doc = app.activeDocument
+    root = design().rootComponent
+    out = os.path.join(os.environ['TEMP'], 'megazillo', 'export', 'enclosure')
+    os.makedirs(out, exist_ok=True)
+    info = {'version': doc.dataFile.latestVersionNumber, 'modified': doc.isModified, 'parts': {}}
+    for o in root.occurrences:
+        cname = o.component.name
+        lp16 = cname in ('side_plate_lp16', 'side_plate_lp16_fuse')     # both exported, shown or hidden
+        if cname not in ('frame', 'side_plate', 'back_cover') and not lp16 or not (o.isLightBulbOn or lp16):
+            continue
+        for b in o.bRepBodies:
+            if not b.isLightBulbOn:
+                continue
+            name = b.name if cname != 'side_plate' else 'side_plate_left'
+            mc = b.meshManager.createMeshCalculator()
+            mc.setQuality(adsk.fusion.TriangleMeshQualityOptions.HighQualityTriangleMesh)
+            m = mc.calculate()
+            write_stl(os.path.join(out, name + '.stl'), m.nodeCoordinatesAsDouble, m.nodeIndices,
+                      'megazillo ' + name + ' (mm)')
+            info['parts'][name] = {'stl': name + '.stl', 'volume': round(b.volume * 1000, 2),
+                                   'triangles': m.triangleCount}
+    with open(os.path.join(out, 'enclosure.json'), 'w', encoding='utf-8') as f:
+        json.dump(info, f, indent=1)
+    print(out, {n: (p['triangles'], p['volume']) for n, p in info['parts'].items()},
+          'version', info['version'], 'modified', info['modified'])
 
 
 def export(ctx):

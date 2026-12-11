@@ -1,0 +1,16 @@
+{
+ "description": "Back cover right piece (2 panels of the right column, wall keyhole, 2 WAGO 221-415 holders), Fusion design megazillo v23, STL from design/fusion/scripts/frame_split.py (export_print). Outer face on the bed: panel screw wells, supports and columns grow from it; only overhangs are the well floors (1.5 mm ring) and the WAGO holders (under 45 deg), no support. Black PETG (head 3). No vents yet (to be designed). No filament profile.",
+ "template": "u1-petg",
+ "objects": [
+  {
+   "name": "cover_right",
+   "filament": 3,
+   "down": "+y",
+   "parts": [
+    {
+     "stl": "cover_right.stl"
+    }
+   ]
+  }
+ ]
+}

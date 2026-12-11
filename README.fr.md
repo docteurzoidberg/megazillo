@@ -89,6 +89,7 @@ media/           GIF des animations, ignorés par git
 | `docs/fr/hardware/panel-p2.5-64x32/specs.md` | cotes du panneau (Waveshare) et fixations du modèle Adafruit 5036 |
 | `docs/fr/hardware/hlk-ld6004/specs.md` | radar de présence 60 GHz HLK-LD6004 |
 | `docs/fr/hardware/insert-m3-hangtife/specs.md` | inserts à chaud M3 Hangtife : règle de perçage des logements |
+| `docs/fr/hardware/fuse-holder-5x20/specs.md` | porte-fusible de panneau 5 × 20 de la plaque de flanc à fusible |
 
 Chaque document a sa version anglaise dans `docs/`, même chemin sans `fr/`. Chaque dossier `docs/hardware/*/sources/` a un `README.md` qui liste les documents d'origine (schémas, plans, modèles
 3D, pages) avec l'URL de chacun ; ces documents de tiers ne sont pas dans ce dépôt.
@@ -145,7 +146,7 @@ flowchart LR
   (aucune image ne transite), sauf en mode stream où le relais lui sert le flux E1.31.
 - **Alimentation** : 5 V depuis 2 câbles Molex de l'alimentation du PC, entrée LP-16 4 pôles sur le flanc droit,
   ~40 W au pire réaliste, luminosité plafonnée par le firmware.
-- **Boîtier** : 502 × 182 × 48, cadre PETG kaki en 4 pièces (coupes à ±80, languettes et clés en queue
+- **Boîtier** : 502 × 182 × 48, cadre PETG kaki en 4 pièces (coupes à ±96, languettes et clés en queue
   d'aronde, aucune vis en façade), acrylique fumé contre les LED, dalles vissées par 4 vis sur un fond en 3 pièces
   vissé au cadre, LP-16 sur le flanc droit, accroché au mur par 2 trous de serrure. Détail : `docs/fr/enclosure.md`.
 
