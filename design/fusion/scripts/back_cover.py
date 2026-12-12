@@ -18,6 +18,9 @@
 # supports(ctx): per panel, 2 support columns with a pin into the centre bosses of the long sides, and 2 locator
 # columns with a hole for the rear pins of the short sides (alignment when screwing), joined to the cover pieces.
 #
+# speaker_mount(ctx): the Waveshare kit's 8 ohm 5 W speaker in cover_right (2026-12-11), see SPEAKER_PARAMS: it passes
+# through a window and stands spk_out beyond the wall side.
+#
 # Run in Fusion (MCP fusion360): exec this file with __file__ set, then call the function.
 import adsk.core, adsk.fusion, os
 
@@ -379,15 +382,23 @@ def supports(ctx):
 
 # wago_holders(ctx): the WAGO 221-415 holders, 2 since 2026-12-09 (one per polarity: 3 Y cables for the 6 panels,
 # the controller, the LP-16 Y = 5 wires each; were 4) (derived from the Fusion design "support wago 221", occurrences
-# 'Support 221-415:1..2' at the root, holder frame: base z = 0, wire entry towards -y, 33.3 x 25.4 x 17.25) in one
-# row behind the bottom right panel, wire entries up (towards the inside of the box) (decision of 2026-12-09), base
-# on the inner face of the cover, joined to cover_right. The row sits in the free band of that panel: above the
-# bottom wells and supports (top edges z -67.3 / -67.8), from the cover cut (x 80.1) to the right pin locator
-# (x 229.4, z -51.5..-58.5); the holders sit at its right end, nearest the LP-16 and the controller.
-WAGO_W, WAGO_GAP = 3.33, 0.3                 # holder length along the row, gap between holders, cm
+# 'Support 221-415:1..2' at the root, holder frame: base z = 0, wire entry towards -y, 33.3 x 25.4 x 17.25), base
+# sunk WAGO_SINK into the cover (since 2026-12-12; was on its inner face), joined to cover_right; the cover fills
+# the open parts of the holder base (edges, 2 square holes); sunk deeper than the WAGO floor, it would be cut
+# under the WAGO back (wago_dips). Since 2026-12-11 they are stacked vertically behind the
+# bottom right panel, between its centre line and the right wells, wire entries towards -x (the panel power plugs,
+# the controller): the row of 2026-12-09 (x 157 to 227, z -65.5 to -40.1) sat under the power plug of that panel,
+# which is on its vertical centre line (x = 160, plug and wire bend 20 deep). Stack: x 188.2 to 213.6 (4.7 from the
+# right wells), z -6.7 to -76.3 (14 under the controller); nothing else in x 185 to 214, z -79 to -4 (checked).
+WAGO_W, WAGO_GAP = 3.33, 0.3                 # holder length (along z), gap between holders, cm
 WAGO_N = 2                                   # holders
-WAGO_X1 = 22.655                             # right end of the row, cm (2.9 from the right locator)
-WAGO_Z = -5.246                              # holder origin z, cm: holder from z -65.5 to -40.1
+WAGO_XC = 20.06                              # holder origin x, cm (holder y -12.36..13.04 -> x 188.2..213.6)
+WAGO_Z1 = -0.67                              # top edge of the stack, cm
+WAGO_SINK = '3.35 mm'                        # holders sunk into the cover (2026-12-12, maintainer's request): the
+                                             # lowest point of the WAGO floor flush with the cover's inner face
+WAGO_FLOOR_MIN = 0.336                       # holder frame, cm: lowest point of the WAGO floor, at the back stop
+WAGO_DIP_Y, WAGO_DIP_X = (0.656, 0.911), 1.505   # holder frame, cm: strip of the floor below WAGO_SINK (the cover
+                                             # would fill it): cut from the cover, a box over the 15 deg wedge
 
 
 def wago_holders(ctx):
@@ -400,18 +411,24 @@ def wago_holders(ctx):
     for f in list(cov.component.features.combineFeatures):
         if f.name == 'wago_holders_join':
             f.deleteMe()
+    f = cov.component.features.extrudeFeatures.itemByName('wago_dips')
+    if f:
+        f.deleteMe()
+    s = cov.component.sketches.itemByName('sk_wago_dips')
+    if s:
+        s.deleteMe()
     for o in occs[WAGO_N:]:
         o.deleteMe()
     occs = occs[:WAGO_N]
-    x0 = WAGO_X1 - WAGO_N * WAGO_W - (WAGO_N - 1) * WAGO_GAP
     for o in occs:
         o.isGrounded = False
-    y0 = ev('depth - cover_t')
+    sink = ev(WAGO_SINK)
+    y0 = ev('depth - cover_t') + sink
     for i, o in enumerate(occs):
         m = adsk.core.Matrix3D.create()
-        x = x0 + WAGO_W / 2 + i * (WAGO_W + WAGO_GAP)
-        m.setWithCoordinateSystem(P3(x, y0, WAGO_Z), adsk.core.Vector3D.create(-1, 0, 0),
-                                  adsk.core.Vector3D.create(0, 0, -1), adsk.core.Vector3D.create(0, -1, 0))
+        z = WAGO_Z1 - WAGO_W / 2 - i * (WAGO_W + WAGO_GAP)
+        m.setWithCoordinateSystem(P3(WAGO_XC, y0, z), adsk.core.Vector3D.create(0, 0, -1),   # holder x (poles) -> -z
+                                  adsk.core.Vector3D.create(1, 0, 0), adsk.core.Vector3D.create(0, -1, 0))  # entries (-y) -> -x
         o.transform2 = m
     d.snapshots.add()
     target = [b for b in cov.bRepBodies if b.name == 'cover_right'][0]
@@ -423,6 +440,19 @@ def wago_holders(ctx):
     ci.operation = JOIN
     ci.isKeepToolBodies = True
     cov.component.features.combineFeatures.add(ci).name = 'wago_holders_join'
+    if sink > WAGO_FLOOR_MIN:                 # the cover would fill the bottom of the WAGO floor: cut it
+        comp = cov.component
+        cov.activate()
+        wall = toward_wall(comp)
+        sk = sketch(comp, comp.constructionPlanes.itemByName('plane_cover'), 'wago_dips')
+        yi = ev('depth - cover_t')
+        for i in range(WAGO_N):
+            z = WAGO_Z1 - WAGO_W / 2 - i * (WAGO_W + WAGO_GAP)
+            sk.sketchCurves.sketchLines.addTwoPointRectangle(
+                sk.modelToSketchSpace(P3(WAGO_XC + WAGO_DIP_Y[0], yi, z - WAGO_DIP_X)),
+                sk.modelToSketchSpace(P3(WAGO_XC + WAGO_DIP_Y[1], yi, z + WAGO_DIP_X)))
+        extrude(comp, profiles(sk), CUT, '%g mm' % ((sink - WAGO_FLOOR_MIN) * 10 + 0.1), wall, 'wago_dips', [target])
+        d.activateRootComponent()
     for o in occs:
         o.isLightBulbOn = False
     print('wago holders', [(o.name, [round(v * 10, 2) for v in o.transform2.translation.asArray()]) for o in occs],
@@ -474,3 +504,120 @@ def keyholes(ctx):
     d.activateRootComponent()
     print('keyholes: x +-%.1f, slot top z %.1f, big hole z %.1f' % (ev('keyhole_x') * 10, zt * 10, zb * 10),
           'volumes', [(b.name, round(b.volume * 1000)) for b in pieces], 'warnings', unhealthy())
+
+
+SPEAKER_PARAMS = [
+    ('spk_x', '128.4 mm', 'Speaker: centre x, between the left wells of the right panels (96.7, d 10) and the middle supports (160, d 9.8), 4.2 to each'),
+    ('spk_z', '-23 mm', 'Speaker: centre z, long axis vertical; 2.7 above the frame column at x 130 (2026-12-11, place chosen by the user)'),
+    ('spk_w', '45 mm', 'Speaker (GrabCAD model, ruler checked): membrane face width'),
+    ('spk_l', '100 mm', 'Speaker: membrane face length'),
+    ('spk_ear_x', '18 mm', 'Speaker: ear hole centres and columns, half spacing across (36; the GrabCAD model has 38, the coupon of 2026-12-11 showed 2 mm too much)'),
+    ('spk_ear_z', '45.5 mm', 'Speaker: ear hole centres and columns, half spacing along (91; model 93)'),
+    ('spk_ear_drop', '9.5 mm', 'Speaker: ear face below the membrane face (ruler; model 10)'),
+    ('spk_memb_z', '22.5 mm', 'Speaker: membrane centres from the speaker centre, along'),
+    ('spk_out', '0 mm', 'Speaker: membrane face beyond the wall side of the cover, through a window (the HUB75 plugs stand 8 mm off the panel backs, 2026-12-11): 0 = flush (user choice, 1.7 mm into the measured plug height, to be tried); 3 would clear the plugs but needs 6 mm to the wall'),
+    ('spk_clr', '0.3 mm', 'Speaker: window clearance per side (45.6 x 100.6: right on the coupon of 2026-12-12)'),
+    ('spk_col_d', '8.5 mm', 'Speaker: columns under the ears; the window notches are tangent to them and rounded on them'),
+    ('spk_screw_d', '4.5 mm', 'Speaker: M4 clearance hole (FHC M4 from the wall side, M4 nut on the ear, no washer: the nut covers the 6.5 ear hole; 2026-12-11)'),
+    ('spk_csk_d', '9 mm', 'Speaker: countersink of the FHC M4 heads (ISO 10642 head up to 8.96; 8.5 cut into the model head), 90 deg'),
+]
+
+
+def speaker_mount(ctx):
+    """The kit's speaker in cover_right, membranes towards the wall (decision of 2026-12-11; shape tried on the
+    speaker_coupon.py coupon, v9 of 2026-12-12, which fits): a window through the cover in the shape of the membrane
+    face (45 x 100 + spk_clr, a square notch at each corner, under the ear, its sides tangent to the column and its
+    inner corner rounded on it: straight edges 27.5 and 82.5), the speaker passing
+    through it to spk_out beyond the wall side (the HUB75 plugs of the panels stand 8 mm off their backs), 4 columns
+    under the ears (spk_ear_drop from the membrane face), FHC M4 from the wall
+    side (countersunk, spk_csk_d) with M4 nuts on the ears. Sketches in model coordinates from the
+    parameters: re-run after changing them (it replaces its features)."""
+    import math
+    check_doc()
+    d = design()
+    set_params(SPEAKER_PARAMS)
+    occ = occurrences_of('back_cover')[0]
+    comp = occ.component
+    names = ('spk_columns', 'spk_pocket', 'spk_grilles', 'spk_window')
+    for n in names:
+        f = comp.features.extrudeFeatures.itemByName(n)
+        if f:
+            f.deleteMe()
+    f = comp.features.holeFeatures.itemByName('spk_screws')
+    if f:
+        f.deleteMe()
+    for n in ('sk_spk_columns', 'sk_spk_pocket', 'sk_spk_grilles', 'sk_spk_window', 'sk_spk_screws'):
+        s = comp.sketches.itemByName(n)
+        if s:
+            s.deleteMe()
+    pl = comp.constructionPlanes.itemByName('plane_spk_floor')
+    if pl:
+        pl.deleteMe()
+    for n in ('spk_pocket_p', 'spk_slot_w', 'spk_slot_pitch', 'spk_grille_d',     # pocket version (2026-12-11, v30 to v32)
+              'spk_notch_r', 'spk_clr_l'):                                         # R 10 notches (v30 to v34)
+        p = d.userParameters.itemByName(n)
+        if p and not p.dependentParameters.count:
+            p.deleteMe()
+    occ.activate()
+    body = [b for b in comp.bRepBodies if b.name == 'cover_right'][0]
+    wall = toward_wall(comp)
+    front = NEG if wall == POS else POS
+    pl_in, pl_out = comp.constructionPlanes.itemByName('plane_cover'), comp.constructionPlanes.itemByName('plane_cover_back')
+    y_in, y_out = ev('depth - cover_t'), ev('depth')
+    x0, z0 = ev('spk_x'), ev('spk_z')
+    pts = [(x0 + sx * ev('spk_ear_x'), z0 + sz * ev('spk_ear_z')) for sx in (-1, 1) for sz in (-1, 1)]
+
+    sk = sketch(comp, pl_in, 'spk_columns')
+    for x, z in pts:
+        sk.sketchCurves.sketchCircles.addByCenterRadius(sk.modelToSketchSpace(P3(x, y_in, z)), ev('spk_col_d') / 2)
+    extrude(comp, profiles(sk), JOIN, 'spk_ear_drop - cover_t - spk_out', front, 'spk_columns', [body])
+
+    sk = sketch(comp, pl_in, 'spk_window')
+    a, l = ev('spk_w / 2 + spk_clr'), ev('spk_l / 2 + spk_clr')
+    xc, zc, r = ev('spk_ear_x'), ev('spk_ear_z'), ev('spk_col_d') / 2
+    S = lambda x, z: sk.modelToSketchSpace(P3(x0 + x, y_in, z0 + z))
+    k = 1 / math.sqrt(2)
+
+    def corner(sx, sz):        # from the long edge to the short edge, around the notch of this corner
+        return [('L', (sx * a, sz * (zc - r))), ('L', (sx * xc, sz * (zc - r))),
+                ('A', (sx * (xc - r * k), sz * (zc - r * k)), (sx * (xc - r), sz * zc)), ('L', (sx * (xc - r), sz * l))]
+
+    def reverse(path):         # the same, from the short edge to the long edge
+        p1, p2, p3, p4 = [s[-1] for s in path]
+        return [('L', p4), ('L', p3), ('A', path[2][1], p2), ('L', p1)]
+
+    c1, c2, c3, c4 = corner(1, 1), corner(-1, 1), corner(-1, -1), corner(1, -1)
+    path = c1[1:] + reverse(c2) + c3 + reverse(c4) + [c1[0]]       # closed: ends where it starts
+    first = cur = None
+    for i, s in enumerate(path):
+        end = s[-1]
+        p_from = cur if cur is not None else S(*c1[0][1])
+        p_to = first if i == len(path) - 1 else S(*end)
+        if s[0] == 'L':
+            e = sk.sketchCurves.sketchLines.addByTwoPoints(p_from, p_to)
+            sp, ep = e.startSketchPoint, e.endSketchPoint
+        else:
+            e = sk.sketchCurves.sketchArcs.addByThreePoints(p_from, S(*s[1]), p_to)
+            sp, ep = e.startSketchPoint, e.endSketchPoint
+            if sp.geometry.distanceTo(S(*end)) < ep.geometry.distanceTo(S(*end)):
+                sp, ep = ep, sp
+        if first is None:
+            first = sp
+        cur = ep
+    extrude(comp, max(profiles(sk), key=prof_area), CUT, 'cover_t', wall, 'spk_window', [body])
+
+    sk = sketch(comp, pl_out, 'spk_screws')
+    coll = adsk.core.ObjectCollection.create()
+    for x, z in pts:
+        coll.add(sk.sketchPoints.add(sk.modelToSketchSpace(P3(x, y_out, z))))
+    hf = comp.features.holeFeatures
+    hi = hf.createCountersinkInput(VI('spk_screw_d'), VI('spk_csk_d'), VI('90 deg'))
+    hi.setPositionBySketchPoints(coll)
+    hi.setDistanceExtent(VI('spk_ear_drop - spk_out + 1 mm'))
+    n = sk.xDirection.crossProduct(sk.yDirection)
+    hi.isDefaultDirection = n.y > 0
+    hi.participantBodies = [body]
+    hf.add(hi).name = 'spk_screws'
+    d.activateRootComponent()
+    print('speaker mount at x %.1f z %.1f: cover_right %.1f cm3, bodies %d, warnings %s'
+          % (x0 * 10, z0 * 10, body.volume, comp.bRepBodies.count, unhealthy()))

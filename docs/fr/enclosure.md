@@ -159,7 +159,7 @@ Le fond est en 3 pièces coupées à x = ±80, avec 0,2 de jeu entre elles (`cov
 | --- | --- | --- |
 | `cover_left` | 167,6 × 175,4 × 31,3 | 136,2 cm³ |
 | `cover_middle` | 159,8 × 175,4 × 31,3 | 131,4 cm³ |
-| `cover_right` (avec les supports de WAGO) | 167,6 × 175,4 × 31,3 | 146,4 cm³ |
+| `cover_right` (avec les supports de WAGO et la monture du haut-parleur) | 167,6 × 175,4 × 31,3 | 125,2 cm³ |
 
 - Fixation au cadre : 4 FHC M3 × 12 par pièce, 12 en tout, avec des fraisures Ø 6,5 à 90° (`csk_d`), dans les
   inserts des colonnes.
@@ -177,12 +177,67 @@ Le fond est en 3 pièces coupées à x = ±80, avec 0,2 de jeu entre elles (`cov
 ### Supports de WAGO
 
 Il y a 2 supports à clip pour WAGO 221-415 (WAGO incliné de 15°), un par polarité. Ils sont dérivés du design
-« support wago 221 » (repris d'un autre projet du mainteneur) et soudés à `cover_right`. Ils sont côte à côte derrière la dalle bas
-droite, entrée des fils vers le haut, au plus près de la LP-16 et du contrôleur : x de 157 à 226,6, z de −65,5 à
-−40,1, 3 entre supports. Leur nombre est `WAGO_N` dans `back_cover.py`. Les WAGO sont dans le modèle (`wago_221-415` du dossier
+« support wago 221 » (repris d'un autre projet du mainteneur) et soudés à `cover_right`. Ils sont empilés à la verticale derrière la dalle bas
+droite, entre sa ligne centrale verticale et les puits de droite, entrée des fils vers −x (vers les fiches
+d'alimentation des dalles et le contrôleur) : x de 188,2 à 213,6, z de −76,3 à −6,7, 3 entre supports (2026-12-11 ;
+avant, côte à côte de x 157 à 226,6 et z −65,5 à −40,1, sous la fiche d'alimentation de cette dalle, qui est sur sa
+ligne centrale à x = 160 et dépasse de 20 de son dos). Ils sont enfoncés de 3,35 dans le fond (`WAGO_SINK`,
+2026-12-12), pour que le point le plus bas du fond du WAGO soit à fleur de sa face intérieure : ils dépassent de
+13,9 au lieu de 17,25, le fond comble les vides de leur base. Leur nombre est `WAGO_N` dans `back_cover.py`. Les WAGO sont dans le modèle (`wago_221-415` du dossier
 `models`, composant `hardware`, `place_wagos` dans `hardware.py`) : dos en butée au fond de la poche, base sur le
 fond incliné, leviers et entrées des fils vers le haut. Les composants `Support 221-415` restent
 cachés dans le design : ce sont les corps outils de la jonction `wago_holders_join`, ne pas les supprimer.
+
+### Haut-parleur
+
+Le haut-parleur 8 Ω 5 W du kit Waveshare (45 × 100 × 21, `docs/hardware/waveshare-esp32-s3-rgb-matrix/specs.md`) se
+loge dans `cover_right` (décision du 2026-12-11, pour ne réimprimer que cette pièce), à la verticale, derrière le
+panneau du bas à droite, membranes vers le mur, à travers une fenêtre du fond (`speaker_mount` dans `back_cover.py`,
+`SPEAKER_PARAMS`, `spk_*`). Son contour vient du modèle GrabCAD ; les encoches, les oreilles et leur entraxe, de
+l'épreuve essayée avec la pièce reçue (2026-12-12).
+
+| Élément | Cotes | Paramètres |
+| --- | --- | --- |
+| Position | centre x = 128,4 (4,2 des puits de gauche et des supports du milieu), z = −23 (2,7 au-dessus de la colonne du cadre à x = 130) | `spk_x`, `spk_z` |
+| Fenêtre | traversante, forme de la face des membranes (45 × 100 + 0,3 par côté) avec une encoche carrée à chaque coin, sous l'oreille : côtés tangents à la colonne, coin intérieur arrondi sur elle ; bords droits de 27,5 aux bouts et 82,5 sur les côtés ; la face des membranes est au ras du dos et sert de grille | `spk_w`, `spk_l`, `spk_clr`, `spk_out` |
+| Colonnes | 4, Ø 8,5 × 5,5 sous les oreilles (36 × 91 ; oreilles à 9,5 sous la face des membranes) | `spk_col_d`, `spk_ear_x`, `spk_ear_z`, `spk_ear_drop` |
+| Vis | 4 FHC M4 × 20 côté mur (trous Ø 4,5, fraisures Ø 9, qui entament le bord de la fenêtre de 0,25), écrou M4 sur chaque oreille (environ 2 d'épaisseur), sans rondelle : l'écrou (7 sur plats) couvre le trou de l'oreille (environ 6,5) | `spk_screw_d`, `spk_csk_d` |
+
+- Les fiches HUB75 des panneaux dépassent de **8 mm** de leur dos (`docs/hardware/panel-p2.5-64x32/specs.md`) ; la
+  fiche d'entrée du panneau du bas à droite (environ x 115 à 124, z −55 à −31) est sous le haut-parleur, dont
+  l'arrière s'arrête à y = 27 : **1,7 mm dans la hauteur mesurée de la fiche**, accepté par le mainteneur, à essayer
+  (la fiche et sa nappe devraient céder). Aucune autre place du fond n'évite les fiches (elles se répètent dans
+  chaque colonne de panneaux, à 54 mm l'une de l'autre en z) ; `spk_out` = 3 les dégagerait, avec le haut-parleur
+  3 mm en saillie du dos et au moins 6 mm d'écart au mur.
+- Versions précédentes : poche de 2 mm et 2 grilles de fentes (v30 en M3, v31 et v32 en M4), encoches R 10 et
+  colonnes à 38 × 93 d'après le modèle (v30 à v35) : la première épreuve a montré des encoches trop grandes et des
+  colonnes trop écartées de 2 mm sur chaque axe.
+- Le modèle est dans le design (`speaker_waveshare_8ohm_5W` du dossier `models`, composant `hardware`,
+  `place_speaker` dans `hardware.py`), avec ses vis et ses écrous (groupes `speaker_screws` et `speaker_nuts` de
+  `hardware.py`, écrous dans l'axe des vis, modèle d'écrou de `fastener_models.py`). Le modèle diffère de la pièce
+  reçue (oreilles à 38 × 93, encoches R 10) : il touche les colonnes, les vis et les écrous de quelques mm³, rien
+  d'autre.
+- Épreuve `speaker_coupon.py` de « megazillo-test-coupons » (`print/fit-coupons/speaker_coupon.3mf`) : mêmes
+  encoches et colonnes dans une poche de 2 mm à grilles ; essayée avec le haut-parleur le 2026-12-12, il rentre.
+
+### Pieds muraux
+
+6 pieds imprimés collés côté mur sur le fond (décision du 2026-12-11), 2 par pièce : au droit des puits de vis des
+panneaux les plus à l'extérieur (x = ±223,3, z = ±72,3 : 2 sur `cover_left`, 2 sur `cover_right`) et des 2 supports
+extérieurs de `cover_middle` (x = 0, z = ±72,5, Ø 9,8 percés à Ø 6,6) : ils écartent le boîtier du mur, ce
+qui laisse de l'air derrière le haut-parleur, et portent des patins adhésifs facultatifs. Pièces à part, rien à
+réimprimer sur le fond (`wall_feet.py`, composant `wall_feet`, paramètres `foot_*`).
+
+| Élément | Cotes | Paramètres |
+| --- | --- | --- |
+| Cône | Ø 24 sur le fond (2,6 de la fraisure de la vis d'angle du fond), Ø 16 côté mur, 6 de haut | `foot_base_d`, `foot_top_d`, `foot_h` |
+| Puits | Ø 7, droit, au droit du puits de la vis du panneau (Ø 6,5) : la clé et la tête CHC M3 passent | `foot_hole_d` |
+| Creux du patin | Ø 12,4 × 2, pour les patins silicone InLine 12 × 3,6 (ils dépassent de 1,6) : écart au mur 6 sans patin, 7,6 avec | `foot_pad_d`, `foot_pad_p` |
+
+- Un patin plein couvre le puits : le percer au centre (emporte-pièce de 6 ou 7) ou le décoller pour sortir la vis du
+  panneau.
+- Les vis murales des trous de serrure doivent sortir du mur de la hauteur des pieds (et des patins).
+- Imprimés base large sur le plateau, sans support (`print/enclosure/wall_feet.3mf`, 6 pieds : 7,6 g, 18 min).
 
 ### Trous de serrure
 
@@ -373,12 +428,14 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
 | `side_plate_fuse.py` | plaque LP-16 avec porte-fusible (reprise du Claudemètre), contrôle |
 | `front_stack.py` | acrylique, dalles (modèle Adafruit 5036), contrôleur |
 | `controller_model.py` | modèle d'encombrement du contrôleur Waveshare |
-| `back_cover.py` | fond : colonnes du cadre, pièces, vis, puits, appuis, supports de WAGO, trous de serrure |
+| `back_cover.py` | fond : colonnes du cadre, pièces, vis, puits, appuis, supports de WAGO, trous de serrure, monture du haut-parleur |
 | `panel_links.py` | barrettes de liaison entre dalles |
-| `hardware.py` | inserts et vis, posés par liaisons ; WAGO posés dans leurs supports |
+| `hardware.py` | inserts et vis, posés par liaisons ; WAGO posés dans leurs supports, haut-parleur dans sa monture |
 | `relief.py` | relief : cannelures du cadre, ailettes de la plaque de flanc générique ; sonde de profondeur |
 | `fit_coupons.py` | épreuves (emmanchement, entraxe, barrettes définitives) et export STL d'un composant |
 | `flute_coupon.py` | épreuve des cannelures : tranche cannelée du cadre autour d'une coupe, copiée de « megazillo », clés 1 à 6 |
+| `speaker_coupon.py` | épreuve de la monture du haut-parleur : plaque de l'épaisseur du fond avec la fenêtre, les colonnes et les trous fraisés de la monture |
+| `wall_feet.py` | les 6 pieds muraux collés sur le fond (cônes percés au droit des puits de vis des panneaux les plus à l'extérieur et des supports extérieurs de la pièce du milieu, creux de patin) |
 | `wall_template.py` | patron de perçage du mur |
 | `export_mockup_parts.py` | export des pièces visibles (maillages, positions, couleurs) vers `design/blender/fusion_export/`, source de la maquette Blender et de la page 3D |
 

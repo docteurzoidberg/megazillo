@@ -8,6 +8,11 @@
 #   panel_screws   24 screw_SHCS_M3x12    floor of the cover wells (panel_screw_l), into the inserts of the panels
 #   side_inserts    8 heat_insert_M3  frame rabbet floor (x = +-(out_w / 2 - plate_t)), 4 per side plate
 #   side_screws     8 screw_SHCS_M3x6     counterbore floor of the side plates: 2 in the plate, 4 in the insert
+#   speaker_screws  4 vis_FHC_M4x20       countersinks of the speaker mount (y = depth), through the columns and ears
+#   speaker_nuts    4 nut_M4_DIN934       on the ears of the speaker, panel side (no washer: the nut covers the 6.5 hole);
+#                                      placed by place_speaker, by transform on the screw axes (the GrabCAD model's ears
+#                                      are at 38 x 93, the real ones at 36 x 91)
+# The speaker groups need back_cover.speaker_mount and place_speaker first, in this order (models: fastener_models.py).
 # The 4 inserts and 4 FHC M3x12 of the LP-16 socket stay in side_plate_lp16 (side_plates.py).
 # Model frames: insert origin on its entry face, body towards -Z; FHC origin on the head top; CHC origin under the head.
 #
@@ -16,7 +21,8 @@
 #   (<repo>: this repository as Windows sees it, e.g. its \\wsl.localhost\... path)
 #   ns = {'__file__': p, '__name__': 'hardware'}; exec(compile(open(p, encoding='utf-8').read(), p, 'exec'), ns)
 #   ns['place']('cover_inserts')   # then cover_screws, panel_screws, side_inserts, side_screws
-#   ns['place_wagos']()            # the 2 WAGO 221-415 in their holders, after back_cover.wago_holders
+#   ns['place_wagos']()            # the 2 WAGO 221-415 in their holders, after back_cover.wago_holders (entries -x)
+#   ns['place_speaker']()          # the kit's speaker in its mount, after back_cover.speaker_mount
 import adsk.core, adsk.fusion, math, os
 
 LIB = os.path.join(os.path.dirname(__file__), 'lib.py')
@@ -28,6 +34,8 @@ GROUPS = {
     'panel_screws': ('screw_SHCS_M3x12', 'black_oxide'),
     'side_inserts': ('heat_insert_M3', 'brass'),
     'side_screws': ('screw_SHCS_M3x6', 'black_oxide'),
+    'speaker_screws': ('vis_FHC_M4x20', 'black_oxide'),
+    'speaker_nuts': ('nut_M4_DIN934', 'black_oxide'),
 }
 
 
@@ -36,8 +44,9 @@ def model_file(name):
     return {m.dataFiles.item(i).name: m.dataFiles.item(i) for i in range(m.dataFiles.count)}[name]
 
 
-def circles(occ, r, keep):
-    """Circular edges (proxies) of radius r (cm) on the visible bodies of a root occurrence; keep(centre, normal)."""
+def circles(occ, r, keep, arcs=False):
+    """Circular edges (proxies) of radius r (cm) on the visible bodies of a root occurrence; keep(centre, normal).
+    arcs: also the arcs of radius r (a hole edge broken by another cut), at most one per centre."""
     out = []
     for b in occ.bRepBodies:
         if not b.isLightBulbOn:
@@ -45,6 +54,9 @@ def circles(occ, r, keep):
         for e in b.edges:
             g = e.geometry
             if isinstance(g, adsk.core.Circle3D) and abs(g.radius - r) < 1e-4 and keep(g.center, g.normal):
+                out.append(e)
+            elif arcs and isinstance(g, adsk.core.Arc3D) and abs(g.radius - r) < 1e-4 and keep(g.center, g.normal) \
+                    and not any(o.geometry.center.isEqualTo(g.center) for o in out):
                 out.append(e)
     return sorted(out, key=lambda e: (round(e.geometry.center.x, 2), round(e.geometry.center.z, 2)))
 
@@ -84,6 +96,12 @@ def targets(group):
                     floor[k] = e
             es += list(floor.values())
         return [(e, sx(e)) for e in es], 8
+    if group == 'speaker_screws':
+        pts = [(ev('spk_x') + a * ev('spk_ear_x'), ev('spk_z') + b * ev('spk_ear_z')) for a in (-1, 1) for b in (-1, 1)]
+        near = lambda c: any(abs(c.x - x) < 1e-3 and abs(c.z - z) < 1e-3 for x, z in pts)
+        # the countersinks (9) cut 0.25 into the window, whose notches are tangent to the columns (8.5): arcs
+        es = circles(occ('back_cover:1'), ev('spk_csk_d') / 2, lambda c, n: abs(c.y - ev('depth')) < 1e-4 and near(c), arcs=True)
+        return [(e, Y) for e in es], 4
     raise KeyError(group)
 
 
@@ -103,7 +121,7 @@ def place(group):
     model, look = GROUPS[group]
     hw = hardware_occurrence()
     # replace the group: joints first, then their parts
-    for j in [j for j in root.joints if j.name.startswith(group + '_')]:
+    for j in [j for j in root.allJoints if j.name.startswith(group + '_')]:   # joints between two hardware parts land in hardware
         o = j.occurrenceOne
         j.deleteMe()
         if o and (o.nativeObject or o).sourceComponent == hw.component:   # the part of the joint (its component
@@ -136,7 +154,7 @@ def place(group):
             p, x, y, z = sub.transform2.getAsCoordinateSystem()
         if p.distanceTo(edge.geometry.center) > 1e-4 or z.dotProduct(n) < 0.999:
             raise RuntimeError('%s misplaced: %s %s' % (name, p.asArray(), z.asArray()))
-    n = len([j for j in root.joints if j.name.startswith(group + '_')])
+    n = len([j for j in root.allJoints if j.name.startswith(group + '_')])
     print(group, model, 'placed', n, 'hardware parts', hw.component.occurrences.count, 'warnings', unhealthy())
 
 
@@ -192,8 +210,76 @@ def place_wagos():
             inter += t.volume
         lev = [b for b in bs if b.name.startswith('Hebel')]
         house = [b for b in bs if not b.name.startswith('Hebel')][0]
-        ly = sum((b.boundingBox.minPoint.z + b.boundingBox.maxPoint.z) / 2 for b in lev) / len(lev)
-        hy = (house.boundingBox.minPoint.z + house.boundingBox.maxPoint.z) / 2
+        mid = lambda b, a: (getattr(b.boundingBox.minPoint, a) + getattr(b.boundingBox.maxPoint, a)) / 2
+        off = [(sum(mid(b, a) for b in lev) / len(lev) - mid(house, a)) * 10 for a in ('x', 'z')]
         res.append((o.name, [round(v * 10, 1) for v in o.transform2.translation.asArray()],
-                    'overlap mm3 %.1f' % (inter * 1000), 'levers %+.1f mm in z from the housing centre (entries up: > 0)' % ((ly - hy) * 10)))
+                    'overlap mm3 %.1f' % (inter * 1000),
+                    'levers %+.1f mm in x, %+.1f mm in z from the housing centre (towards the wire entries)' % tuple(off)))
     print('wagos', res)
+
+
+# Speaker of the Waveshare kit (2026-12-11), model speaker_waveshare_8ohm_5W (GrabCAD, see the board's specs.md): origin at
+# the centre of the body, x across (45), y along (100), z through (21), membrane face at z = +10.5. Placed by transform
+# (as the WAGOs), membranes towards the wall, spk_out beyond the cover (back_cover.speaker_mount): model x -> -x,
+# y -> z, z -> y. Re-run after speaker_mount. Prints the overlap with every other visible body: the model differs from
+# the real speaker (ears at 38 x 93 and R 10 corner notches, the real one: 36 x 91 and square notches, coupon of
+# 2026-12-12), so its body meets the columns and its ears the screws; nothing else is expected. The 4 M4 nuts go on the
+# screw axes, on the panel side of the ears (SPK_EAR_T thick), by transform.
+SPK_FACE = 1.05                              # membrane face from the model origin, cm
+SPK_EAR_T = 0.2                              # ear thickness in the model, cm
+
+
+def place_speaker():
+    d = design()
+    root = d.rootComponent
+    hw = hardware_occurrence()
+    for j in [j for j in root.allJoints if j.name.startswith('speaker_nuts_')]:   # nuts placed by joints up to v34
+        j.deleteMe()
+    for o in list(hw.component.occurrences):
+        if o.component.name.startswith(('speaker_waveshare', 'nut_M4_DIN934')):
+            o.deleteMe()
+    m = adsk.core.Matrix3D.create()
+    m.setWithCoordinateSystem(P3(ev('spk_x'), ev('depth + spk_out') - SPK_FACE, ev('spk_z')),
+                              adsk.core.Vector3D.create(-1, 0, 0), adsk.core.Vector3D.create(0, 0, 1),
+                              adsk.core.Vector3D.create(0, 1, 0))
+    o = hw.component.occurrences.addByInsert(model_file('speaker_waveshare_8ohm_5W'), m, True).createForAssemblyContext(hw)
+    o.transform2 = m
+    if d.snapshots.hasPendingSnapshot:
+        d.snapshots.add()
+    spk = list(o.bRepBodies)
+    tbm = adsk.fusion.TemporaryBRepManager.get()
+    sb = spk[0].boundingBox
+    over = []
+    def walk(occ):
+        for b in occ.bRepBodies:
+            yield occ, b
+        for ch in occ.childOccurrences:
+            yield from walk(ch)
+    for top in root.occurrences:
+        for oc, b in walk(top):
+            if not b.isVisible or b in spk or oc.fullPathName.startswith(o.fullPathName):
+                continue
+            if not sb.intersects(b.boundingBox):
+                continue
+            t = tbm.copy(spk[0])
+            tbm.booleanOperation(t, tbm.copy(b), adsk.fusion.BooleanTypes.IntersectionBooleanType)
+            if t.volume > 1e-6:
+                over.append((oc.fullPathName + '/' + b.name, round(t.volume * 1000, 2)))
+    bb = [round(v * 10, 1) for v in sb.minPoint.asArray() + sb.maxPoint.asArray()]
+    print('speaker', o.name, 'bbox', bb, 'overlaps mm3', over or 'none')
+    nut = model_file(GROUPS['speaker_nuts'][0])
+    look = appearance(GROUPS['speaker_nuts'][1])
+    y = ev('depth + spk_out - spk_ear_drop') - SPK_EAR_T       # panel side of the ears; nut body towards -y
+    for a in (-1, 1):
+        for b in (-1, 1):
+            m = adsk.core.Matrix3D.create()
+            m.setWithCoordinateSystem(P3(ev('spk_x') + a * ev('spk_ear_x'), y, ev('spk_z') + b * ev('spk_ear_z')),
+                                      adsk.core.Vector3D.create(1, 0, 0), adsk.core.Vector3D.create(0, 0, -1),
+                                      adsk.core.Vector3D.create(0, 1, 0))
+            n = hw.component.occurrences.addByInsert(nut, m, True).createForAssemblyContext(hw)
+            n.transform2 = m
+            n.appearance = look
+    if d.snapshots.hasPendingSnapshot:
+        d.snapshots.add()
+    nuts = [x for x in hw.childOccurrences if x.component.name.startswith('nut_M4_DIN934')]
+    print('speaker nuts', len(nuts), [[round(v * 10, 1) for v in x.boundingBox.minPoint.asArray() + x.boundingBox.maxPoint.asArray()] for x in nuts[:1]])

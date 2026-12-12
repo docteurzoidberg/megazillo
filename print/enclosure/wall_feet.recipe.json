@@ -1,0 +1,129 @@
+{
+ "description": "Wall feet (2026-12-11): 6 feet glued on the wall side of the back cover, 2 per piece: on the outermost panel screw wells (x = +-223.3, z = +-72.3) and on the outer supports of the middle piece (x = 0, z = +-72.5), cone 24 mm on the cover to 16 mm on the wall side, 6 mm high, straight 7 mm bore to reach the CHC M3 panel screw, 12.4 x 2 mm recess for optional InLine 12 x 3.6 mm silicone pads. Wide base on the bed, no support. Gluing aids on the same plate: 2 centring pins (head 11, body 6.7 in the foot bore, tip 6.2 in the panel screw well) for the corner feet, and a jig for the middle feet (141 x 30 x 3 plate, 2 pegs 6.2 in the middle column wells at x = +-63.3, ring hole 24.4 for the foot base at x = 0), from wall_feet.py (tools, design megazillo-test-coupons). Black PETG (head 3). STL from design/fusion/scripts/wall_feet.py (build, export), Fusion design megazillo. No filament profile.",
+ "template": "u1-petg",
+ "objects": [
+  {
+   "name": "wall_foot_1",
+   "filament": 3,
+   "down": "-y",
+   "position": [
+    85,
+    75
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot.stl"
+    }
+   ]
+  },
+  {
+   "name": "wall_foot_2",
+   "filament": 3,
+   "down": "-y",
+   "position": [
+    135,
+    75
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot.stl"
+    }
+   ]
+  },
+  {
+   "name": "wall_foot_3",
+   "filament": 3,
+   "down": "-y",
+   "position": [
+    185,
+    75
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot.stl"
+    }
+   ]
+  },
+  {
+   "name": "wall_foot_4",
+   "filament": 3,
+   "down": "-y",
+   "position": [
+    85,
+    115
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot.stl"
+    }
+   ]
+  },
+  {
+   "name": "wall_foot_5",
+   "filament": 3,
+   "down": "-y",
+   "position": [
+    135,
+    115
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot.stl"
+    }
+   ]
+  },
+  {
+   "name": "wall_foot_6",
+   "filament": 3,
+   "down": "-y",
+   "position": [
+    185,
+    115
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot.stl"
+    }
+   ]
+  },
+  {
+   "name": "wall_foot_pin_1",
+   "filament": 3,
+   "position": [
+    110,
+    160
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot_pin.stl"
+    }
+   ]
+  },
+  {
+   "name": "wall_foot_pin_2",
+   "filament": 3,
+   "position": [
+    160,
+    160
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot_pin.stl"
+    }
+   ]
+  },
+  {
+   "name": "wall_foot_jig",
+   "filament": 3,
+   "position": [
+    135,
+    200
+   ],
+   "parts": [
+    {
+     "stl": "wall_foot_jig.stl"
+    }
+   ]
+  }
+ ]
+}

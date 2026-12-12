@@ -1,7 +1,7 @@
 {
  "source": {
   "document": "megazillo",
-  "version": 29,
+  "version": 38,
   "modified": false
  },
  "units": "mm, Fusion frame: x right, y from the front face towards the wall, z up",
@@ -360,14 +360,14 @@
    {
     "material": "mz_petg_black",
     "offset": 2369808,
-    "verts": 2968,
-    "tris": 2808
+    "verts": 3392,
+    "tris": 3196
    }
   ],
   "body:panel_links/link_01": [
    {
     "material": "mz_link",
-    "offset": 2474736,
+    "offset": 2489568,
     "verts": 484,
     "tris": 464
    }
@@ -375,7 +375,7 @@
   "body:panel_links/link_02": [
    {
     "material": "mz_link",
-    "offset": 2491920,
+    "offset": 2506752,
     "verts": 484,
     "tris": 464
    }
@@ -383,7 +383,7 @@
   "body:panel_links/link_03": [
    {
     "material": "mz_link",
-    "offset": 2509104,
+    "offset": 2523936,
     "verts": 484,
     "tris": 464
    }
@@ -391,7 +391,7 @@
   "body:panel_links/link_04": [
    {
     "material": "mz_link",
-    "offset": 2526288,
+    "offset": 2541120,
     "verts": 484,
     "tris": 464
    }
@@ -399,7 +399,7 @@
   "body:panel_links/link_05": [
    {
     "material": "mz_link",
-    "offset": 2543472,
+    "offset": 2558304,
     "verts": 484,
     "tris": 464
    }
@@ -407,7 +407,7 @@
   "body:panel_links/link_06": [
    {
     "material": "mz_link",
-    "offset": 2560656,
+    "offset": 2575488,
     "verts": 484,
     "tris": 464
    }
@@ -415,7 +415,7 @@
   "body:panel_links/link_07": [
    {
     "material": "mz_link",
-    "offset": 2577840,
+    "offset": 2592672,
     "verts": 484,
     "tris": 464
    }
@@ -423,7 +423,7 @@
   "body:panel_links/link_08": [
    {
     "material": "mz_link",
-    "offset": 2595024,
+    "offset": 2609856,
     "verts": 484,
     "tris": 464
    }
@@ -431,7 +431,7 @@
   "body:panel_links/link_09": [
    {
     "material": "mz_link",
-    "offset": 2612208,
+    "offset": 2627040,
     "verts": 484,
     "tris": 464
    }
@@ -439,7 +439,7 @@
   "body:panel_links/link_10": [
    {
     "material": "mz_link",
-    "offset": 2629392,
+    "offset": 2644224,
     "verts": 484,
     "tris": 464
    }
@@ -447,7 +447,7 @@
   "model:heat_insert_M3": [
    {
     "material": "Brass - Polished",
-    "offset": 2646576,
+    "offset": 2661408,
     "verts": 148,
     "tris": 144
    }
@@ -455,7 +455,7 @@
   "model:screw_SHCS_M3x12": [
    {
     "material": "Steel - Satin",
-    "offset": 2651856,
+    "offset": 2666688,
     "verts": 144,
     "tris": 124
    }
@@ -463,7 +463,7 @@
   "model:screw_SHCS_M3x6": [
    {
     "material": "Steel - Satin",
-    "offset": 2656800,
+    "offset": 2671632,
     "verts": 164,
     "tris": 144
    }
@@ -471,21 +471,45 @@
   "model:screw_FHCS_M3x12": [
    {
     "material": "Steel - Satin",
-    "offset": 2662464,
+    "offset": 2677296,
     "verts": 158,
     "tris": 136
+   }
+  ],
+  "model:speaker_waveshare_8ohm_5W": [
+   {
+    "material": "Steel - Satin",
+    "offset": 2682720,
+    "verts": 814,
+    "tris": 804
+   }
+  ],
+  "model:nut_M4_DIN934": [
+   {
+    "material": "Steel - Satin",
+    "offset": 2711904,
+    "verts": 102,
+    "tris": 88
+   }
+  ],
+  "model:vis_FHC_M4x20": [
+   {
+    "material": "Steel - Satin",
+    "offset": 2715408,
+    "verts": 146,
+    "tris": 124
    }
   ],
   "model:wago_221-415": [
    {
     "material": "Acrylic (Clear)",
-    "offset": 2667888,
+    "offset": 2720400,
     "verts": 280,
     "tris": 188
    },
    {
     "material": "PLA-orange",
-    "offset": 2676864,
+    "offset": 2729376,
     "verts": 800,
     "tris": 600
    }
@@ -493,7 +517,7 @@
   "body:side_plate_lp16_fuse/side_plate_lp16_fuse": [
    {
     "material": "mz_petg_khaki",
-    "offset": 2703264,
+    "offset": 2755776,
     "verts": 1852,
     "tris": 1722
    }
@@ -501,7 +525,7 @@
   "model:connector_LP-16_2pole": [
    {
     "material": "mz_black_oxide",
-    "offset": 2768376,
+    "offset": 2820888,
     "verts": 2088,
     "tris": 1896
    }
@@ -509,21 +533,69 @@
   "model:fuse_holder_5x20": [
    {
     "material": "Opaque(203,203,203)",
-    "offset": 2841240,
+    "offset": 2893752,
     "verts": 1406,
     "tris": 1468
    },
    {
     "material": "Opaque(246,246,243)",
-    "offset": 2892600,
+    "offset": 2945112,
     "verts": 336,
     "tris": 328
    },
    {
     "material": "Opaque(63,63,63)",
-    "offset": 2904600,
+    "offset": 2957112,
     "verts": 13162,
     "tris": 14244
+   }
+  ],
+  "body:wall_feet/wall_foot_1": [
+   {
+    "material": "mz_petg_black",
+    "offset": 3443928,
+    "verts": 528,
+    "tris": 522
+   }
+  ],
+  "body:wall_feet/wall_foot_2": [
+   {
+    "material": "mz_petg_black",
+    "offset": 3462864,
+    "verts": 528,
+    "tris": 522
+   }
+  ],
+  "body:wall_feet/wall_foot_5": [
+   {
+    "material": "mz_petg_black",
+    "offset": 3481800,
+    "verts": 528,
+    "tris": 522
+   }
+  ],
+  "body:wall_feet/wall_foot_6": [
+   {
+    "material": "mz_petg_black",
+    "offset": 3500736,
+    "verts": 528,
+    "tris": 522
+   }
+  ],
+  "body:wall_feet/wall_foot_4": [
+   {
+    "material": "mz_petg_black",
+    "offset": 3519672,
+    "verts": 528,
+    "tris": 522
+   }
+  ],
+  "body:wall_feet/wall_foot_3": [
+   {
+    "material": "mz_petg_black",
+    "offset": 3538608,
+    "verts": 528,
+    "tris": 522
    }
   ]
  },
@@ -2785,23 +2857,239 @@
    ]
   },
   {
+   "name": "speaker_waveshare_8ohm_5W:1",
+   "component": "speaker_waveshare_8ohm_5W",
+   "path": "hardware:1/speaker_waveshare_8ohm_5W:1",
+   "mesh": "model:speaker_waveshare_8ohm_5W",
+   "matrix": [
+    -1.0,
+    0.0,
+    0.0,
+    128.4,
+    0.0,
+    0.0,
+    1.0,
+    37.5,
+    0.0,
+    1.0,
+    0.0,
+    -23.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "nut_M4_DIN934:1",
+   "component": "nut_M4_DIN934",
+   "path": "hardware:1/nut_M4_DIN934:1",
+   "mesh": "model:nut_M4_DIN934",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    110.4,
+    0.0,
+    0.0,
+    1.0,
+    36.5,
+    0.0,
+    -1.0,
+    0.0,
+    -68.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "nut_M4_DIN934:2",
+   "component": "nut_M4_DIN934",
+   "path": "hardware:1/nut_M4_DIN934:2",
+   "mesh": "model:nut_M4_DIN934",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    110.4,
+    0.0,
+    0.0,
+    1.0,
+    36.5,
+    0.0,
+    -1.0,
+    0.0,
+    22.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "nut_M4_DIN934:3",
+   "component": "nut_M4_DIN934",
+   "path": "hardware:1/nut_M4_DIN934:3",
+   "mesh": "model:nut_M4_DIN934",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    146.4,
+    0.0,
+    0.0,
+    1.0,
+    36.5,
+    0.0,
+    -1.0,
+    0.0,
+    -68.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "nut_M4_DIN934:4",
+   "component": "nut_M4_DIN934",
+   "path": "hardware:1/nut_M4_DIN934:4",
+   "mesh": "model:nut_M4_DIN934",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    146.4,
+    0.0,
+    0.0,
+    1.0,
+    36.5,
+    0.0,
+    -1.0,
+    0.0,
+    22.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "vis_FHC_M4x20:1",
+   "component": "vis_FHC_M4x20",
+   "path": "hardware:1/vis_FHC_M4x20:1",
+   "mesh": "model:vis_FHC_M4x20",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    110.4,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    -68.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "vis_FHC_M4x20:2",
+   "component": "vis_FHC_M4x20",
+   "path": "hardware:1/vis_FHC_M4x20:2",
+   "mesh": "model:vis_FHC_M4x20",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    110.4,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    22.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "vis_FHC_M4x20:3",
+   "component": "vis_FHC_M4x20",
+   "path": "hardware:1/vis_FHC_M4x20:3",
+   "mesh": "model:vis_FHC_M4x20",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    146.4,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    -68.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "vis_FHC_M4x20:4",
+   "component": "vis_FHC_M4x20",
+   "path": "hardware:1/vis_FHC_M4x20:4",
+   "mesh": "model:vis_FHC_M4x20",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    146.4,
+    0.0,
+    0.0,
+    1.0,
+    48.0,
+    0.0,
+    -1.0,
+    0.0,
+    22.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
    "name": "wago_221-415:1",
    "component": "wago_221-415",
    "path": "hardware:1/wago_221-415:1",
    "mesh": "model:wago_221-415",
    "matrix": [
-    -1.0,
     0.0,
-    0.0,
-    188.45,
+    0.965926,
+    0.258819,
+    192.046743,
     0.0,
     0.258819,
     -0.965926,
-    35.955375,
+    39.305375,
+    -1.0,
     0.0,
-    -0.965926,
-    -0.258819,
-    -43.906743,
+    0.0,
+    -8.5,
     0.0,
     0.0,
     0.0,
@@ -2814,18 +3102,18 @@
    "path": "hardware:1/wago_221-415:2",
    "mesh": "model:wago_221-415",
    "matrix": [
-    -1.0,
     0.0,
-    0.0,
-    224.75,
+    0.965926,
+    0.258819,
+    192.046743,
     0.0,
     0.258819,
     -0.965926,
-    35.955375,
+    39.305375,
+    -1.0,
     0.0,
-    -0.965926,
-    -0.258819,
-    -43.906743,
+    0.0,
+    -44.8,
     0.0,
     0.0,
     0.0,
@@ -3090,6 +3378,150 @@
     0.0,
     -0.707107,
     -0.876894,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "wall_foot_1",
+   "component": "wall_feet",
+   "path": "wall_feet:1",
+   "mesh": "body:wall_feet/wall_foot_1",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "wall_foot_2",
+   "component": "wall_feet",
+   "path": "wall_feet:1",
+   "mesh": "body:wall_feet/wall_foot_2",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "wall_foot_5",
+   "component": "wall_feet",
+   "path": "wall_feet:1",
+   "mesh": "body:wall_feet/wall_foot_5",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "wall_foot_6",
+   "component": "wall_feet",
+   "path": "wall_feet:1",
+   "mesh": "body:wall_feet/wall_foot_6",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "wall_foot_4",
+   "component": "wall_feet",
+   "path": "wall_feet:1",
+   "mesh": "body:wall_feet/wall_foot_4",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "wall_foot_3",
+   "component": "wall_feet",
+   "path": "wall_feet:1",
+   "mesh": "body:wall_feet/wall_foot_3",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
     0.0,
     0.0,
     0.0,

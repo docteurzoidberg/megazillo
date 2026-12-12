@@ -159,7 +159,7 @@ The back cover is in 3 pieces cut at x = ±80, with 0.2 clearance between them (
 | --- | --- | --- |
 | `cover_left` | 167.6 × 175.4 × 31.3 | 136.2 cm³ |
 | `cover_middle` | 159.8 × 175.4 × 31.3 | 131.4 cm³ |
-| `cover_right` (with the WAGO holders) | 167.6 × 175.4 × 31.3 | 146.4 cm³ |
+| `cover_right` (with the WAGO holders and the speaker mount) | 167.6 × 175.4 × 31.3 | 125.2 cm³ |
 
 - Fastening to the frame: 4 FHCS (countersunk) M3 × 12 per piece, 12 in all, with Ø 6.5 90° countersinks (`csk_d`),
   into the column inserts.
@@ -177,12 +177,66 @@ The back cover is in 3 pieces cut at x = ±80, with 0.2 clearance between them (
 ### WAGO holders
 
 There are 2 clip holders for WAGO 221-415 (WAGO tilted 15°), one per polarity. They are derived from the design
-"support wago 221" (from another of the maintainer's projects) and joined to `cover_right`. They sit side by side behind the bottom-right
-panel, wire entries facing up, as close as possible to the LP-16 and the controller: x from 157 to 226.6, z from
-−65.5 to −40.1, 3 between holders. Their number is `WAGO_N` in `back_cover.py`. The WAGOs are in the model
+"support wago 221" (from another of the maintainer's projects) and joined to `cover_right`. They are stacked vertically behind the bottom-right
+panel, between its vertical centre line and the right wells, wire entries facing −x (towards the panel power plugs
+and the controller): x from 188.2 to 213.6, z from −76.3 to −6.7, 3 between holders (2026-12-11; before, side by
+side at x 157 to 226.6 and z −65.5 to −40.1, under the power plug of that panel, which sits on its centre line at
+x = 160 and stands 20 behind its back). They are sunk 3.35 into the cover (`WAGO_SINK`, 2026-12-12), so that the
+lowest point of the WAGO floor is flush with its inner face: they stand 13.9 instead of 17.25, the cover fills the
+open parts of their base. Their number is `WAGO_N` in `back_cover.py`. The WAGOs are in the model
 (`wago_221-415` from the `models` folder, `hardware` component, `place_wagos` in `hardware.py`): back against the
 bottom of the pocket, base on the tilted floor, levers and wire entries facing up. The `Support 221-415` components
 stay hidden in the design: they are the tool bodies of the `wago_holders_join` join, do not delete them.
+
+### Speaker
+
+The 8 Ω 5 W speaker of the Waveshare kit (45 × 100 × 21, `docs/hardware/waveshare-esp32-s3-rgb-matrix/specs.md`)
+sits in `cover_right` (decision of 2026-12-11, so that only this piece is reprinted), long axis vertical, behind the
+bottom right panel, membranes towards the wall, through a window of the cover (`speaker_mount` in `back_cover.py`,
+`SPEAKER_PARAMS`, `spk_*`). Its outline comes from the GrabCAD model, the notches, the ears and their spacing from
+the coupon tried with the received part (2026-12-12).
+
+| Item | Dimensions | Parameters |
+| --- | --- | --- |
+| Position | centre x = 128.4 (4.2 from the left wells and from the middle supports), z = −23 (2.7 above the frame column at x = 130) | `spk_x`, `spk_z` |
+| Window | through the cover, shape of the membrane face (45 × 100 + 0.3 per side) with a square notch at each corner, under the ear: its sides tangent to the column, its inner corner rounded on it; straight edges 27.5 at the ends and 82.5 along the sides; the membrane face is flush with the wall side, which acts as the grille | `spk_w`, `spk_l`, `spk_clr`, `spk_out` |
+| Columns | 4, Ø 8.5 × 5.5 under the ears (36 × 91; ears 9.5 below the membrane face) | `spk_col_d`, `spk_ear_x`, `spk_ear_z`, `spk_ear_drop` |
+| Screws | 4 FHC M4 × 20 from the wall side (Ø 4.5 holes, Ø 9 countersinks, 0.25 into the window edge), M4 nut on each ear (about 2 thick), no washer: the nut (7 across flats) covers the ear hole (about 6.5) | `spk_screw_d`, `spk_csk_d` |
+
+- The HUB75 plugs of the panels stand **8 mm** off their backs (`docs/hardware/panel-p2.5-64x32/specs.md`); the
+  input plug of the bottom right panel (about x 115 to 124, z −55 to −31) is under the speaker, whose back stops at
+  y = 27: **1.7 mm into the measured plug height**, accepted by the maintainer, to be tried (the plug and its
+  ribbon are expected to give way). No other place in the back cover clears the plugs (they repeat in each column
+  of panels, 54 mm apart in z); `spk_out` = 3 would clear them, with the speaker 3 mm proud of the back and at
+  least 6 mm to the wall.
+- Earlier versions: a 2 mm pocket with 2 grilles of slots (v30 in M3, v31 and v32 in M4), R 10 corner notches and
+  columns at 38 × 93 from the model (v30 to v35): the first coupon showed the notches too big and the columns 2 mm
+  too far apart on both axes.
+- The model is in the design (`speaker_waveshare_8ohm_5W` from the `models` folder, `hardware` component,
+  `place_speaker` in `hardware.py`), with its screws and nuts (groups `speaker_screws` and `speaker_nuts` of
+  `hardware.py`, nuts on the screw axes, nut model from `fastener_models.py`). The model differs from the received
+  part (ears at 38 × 93, R 10 corner notches): it meets the columns, the screws and the nuts by a few mm³, nothing
+  else.
+- Coupon `speaker_coupon.py` of "megazillo-test-coupons" (`print/fit-coupons/speaker_coupon.3mf`): the same
+  notches and columns in a 2 mm pocket with grilles; tried with the speaker on 2026-12-12, it fits.
+
+### Wall feet
+
+6 printed feet glued on the wall side of the back cover (decision of 2026-12-11), 2 per piece: on the outermost panel
+screw wells (x = ±223.3, z = ±72.3: 2 on `cover_left`, 2 on `cover_right`) and on the 2 outer supports of
+`cover_middle` (x = 0, z = ±72.5, Ø 9.8 with a Ø 6.6 hole): they stand the enclosure off the wall, which gives
+air behind the speaker, and carry optional self-adhesive pads. Separate parts, nothing to reprint on the cover
+(`wall_feet.py`, component `wall_feet`, `foot_*` parameters).
+
+| Item | Dimensions | Parameters |
+| --- | --- | --- |
+| Cone | Ø 24 on the cover (2.6 from the countersink of the corner cover screw), Ø 16 on the wall side, 6 high | `foot_base_d`, `foot_top_d`, `foot_h` |
+| Bore | Ø 7, straight, on the panel screw well (Ø 6.5): the key and the CHC M3 head pass | `foot_hole_d` |
+| Pad recess | Ø 12.4 × 2, for InLine 12 × 3.6 silicone pads (they stand 1.6 proud): gap to the wall 6 without pads, 7.6 with | `foot_pad_d`, `foot_pad_p` |
+
+- A solid pad covers the bore: punch it at the centre (6 or 7 mm punch) or peel it off to take out the panel screw.
+- The wall screws of the keyholes must stand out of the wall by the height of the feet (and pads).
+- Printed wide base down, no support (`print/enclosure/wall_feet.3mf`, 6 feet: 7.6 g, 18 min).
 
 ### Keyholes
 
@@ -371,12 +425,14 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
 | `side_plate_fuse.py` | LP-16 plate with a fuse holder (Claudemètre port), check |
 | `front_stack.py` | acrylic, panels (Adafruit 5036 model), controller |
 | `controller_model.py` | envelope model of the Waveshare controller |
-| `back_cover.py` | back cover: frame columns, pieces, screws, wells, supports, WAGO holders, keyholes |
+| `back_cover.py` | back cover: frame columns, pieces, screws, wells, supports, WAGO holders, keyholes, speaker mount |
 | `panel_links.py` | links between panels |
-| `hardware.py` | inserts and screws, placed by joints; WAGOs placed in their holders |
+| `hardware.py` | inserts and screws, placed by joints; WAGOs placed in their holders, speaker in its mount |
 | `relief.py` | relief: flutes of the frame, fins of the generic side plate; depth probe |
 | `fit_coupons.py` | test coupons (press fit, spacing, final links) and STL export of a component |
 | `flute_coupon.py` | flute coupon: fluted slice of the frame around a cut, copied from "megazillo", keys 1 to 6 |
+| `speaker_coupon.py` | speaker mount coupon: plate as thick as the back cover with the window, columns and countersunk holes of the speaker mount |
+| `wall_feet.py` | the 6 wall feet glued on the back cover (cones with a bore on the outermost panel screw wells and the outer supports of the middle piece, and a pad recess) |
 | `wall_template.py` | wall drilling template |
 | `export_mockup_parts.py` | export of the visible parts (meshes, positions, colours) to `design/blender/fusion_export/`, source of the Blender mockup and the 3D page |
 

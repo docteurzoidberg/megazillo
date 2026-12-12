@@ -1,6 +1,6 @@
 {
   "note": "Page settings read by design/blender/scripts/export_mockup.py (and build_enclosure_d.py for the exploded copy) and written into megazillo.glb. Offsets in mm, Blender frame (x right, y towards the wall, z up). Placeholders: {size} = width x height x depth of the group, {count} = number of non-hardware objects in the group, {version} = version of the Fusion design.",
-  "hardware_prefixes": ["shcs_", "fhcs_", "ins_", "lp16_screw"],
+  "hardware_prefixes": ["shcs_", "fhcs_", "ins_", "lp16_screw", "nut_"],
   "edges": ["frame", "covers", "side"],
   "groups": [
     {
@@ -46,11 +46,25 @@
       "en": ["5 V distribution", "2 WAGO 221-415 lever connectors, one per polarity, clipped into holders of the back cover: the LP-16 feed (its two pairs joined by a Y, after one fuse per pair), 3 Y cables for the 6 panels, and the controller."]
     },
     {
+      "id": "speaker",
+      "match": {"collections": ["D_speaker"]},
+      "offset": [0, 280, 0],
+      "fr": ["Haut-parleur", "Le haut-parleur 8 Ω 5 W du kit Waveshare, à la verticale dans une fenêtre du fond (pièce de droite), membranes au ras du dos, vers le mur ; tenu par 4 FHC M4×20 fraisées côté mur et 4 écrous M4 sur ses oreilles."],
+      "en": ["Speaker", "The Waveshare kit's 8 Ω 5 W speaker, upright in a window of the back cover (right piece), membranes flush with the back, towards the wall; held by 4 M4×20 countersunk screws from the wall side and 4 M4 nuts on its ears."]
+    },
+    {
       "id": "covers",
       "match": {"collections": ["D_covers"]},
       "offset": [0, 310, 0],
-      "fr": ["Fond", "PETG noir, 3 pièces logées dans le cadre et vissées à ses colonnes par 12 FHC M3×12. Des puits mènent les 24 CHC M3×12 aux inserts des panneaux ; des appuis tiennent le milieu de chaque côté. Supports des WAGO et 2 trous de serrure pour l'accrochage au mur."],
-      "en": ["Back cover", "Black PETG, 3 pieces seated in the frame and screwed to its columns with 12 M3×12 countersunk screws. Wells guide the 24 M3×12 socket head screws to the panel inserts; supports hold the middle of each side. WAGO holders and 2 keyholes to hang it on the wall."]
+      "fr": ["Fond", "PETG noir, 3 pièces logées dans le cadre et vissées à ses colonnes par 12 FHC M3×12. Des puits mènent les 24 CHC M3×12 aux inserts des panneaux ; des appuis tiennent le milieu de chaque côté. Supports des WAGO, fenêtre du haut-parleur et 2 trous de serrure pour l'accrochage au mur."],
+      "en": ["Back cover", "Black PETG, 3 pieces seated in the frame and screwed to its columns with 12 M3×12 countersunk screws. Wells guide the 24 M3×12 socket head screws to the panel inserts; supports hold the middle of each side. WAGO holders, speaker window and 2 keyholes to hang it on the wall."]
+    },
+    {
+      "id": "feet",
+      "match": {"collections": ["D_feet"]},
+      "offset": [0, 360, 0],
+      "fr": ["Pieds", "6 pieds coniques en PETG noir collés côté mur, 2 par pièce du fond : ils écartent le boîtier du mur (air derrière le haut-parleur), laissent passer la clé jusqu'aux vis des panneaux et reçoivent des patins adhésifs facultatifs."],
+      "en": ["Feet", "6 conical feet in black PETG glued on the wall side, 2 per back cover piece: they stand the enclosure off the wall (air behind the speaker), let the key reach the panel screws and take optional adhesive pads."]
     },
     {
       "id": "side",

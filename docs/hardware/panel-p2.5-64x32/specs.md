@@ -94,6 +94,7 @@ before the fine dimensions of the enclosure.
 | Junction of two panels edge to edge | continuous LED pitch | by eye: the gap at the junction seems equal to the 2.5 pitch; the panels sit edge to edge, without play |
 | Flatness of the LED face | flat | ruler on edge, along the length: no visible light gap |
 | Protrusion at the back, cables plugged in | controller 3 to 4 mm; **power plug protrudes more** | the plugged VH plug is the rearmost point; **plug, ribbons and wire bend: 15 to 20 mm behind the back of the panels** (user's estimate, 2026-12-09): reserve 20 mm |
+| HUB75 ribbon plug, plugged and folded as mounted | **8 mm** behind the back of the panel; top of the plug **25 mm** from the top edge, output plug about **35 mm** from the nearest side edge (panel not turned, seen from the back) | ruler, on a top panel (2026-12-11); the bottom row is turned 180°: there the plug ends 25 mm from the bottom edge of the panel. Rules out the speaker in the back cover above a plug (`docs/enclosure.md`, Speaker) |
 | Chips | columns **FM6124H**, rows **TC7262G** (marking “FM”) | read by the user on 2026-12-09; FM6124H = expected FM6124 family (shift registers, not a PWM chip); TC7262G = variant of the TC7262FJ seen on the seller's photo |
 | Colour order | **RBG** (green and blue swapped) | observed at power-on on 2026-12-09, corrected in the core's firmware (`d128b8e`) |
 | Parcel contents | HUB75 ribbon and power cable | ribbons of **20 cm from axis to axis** of the connectors; magnets not mentioned |

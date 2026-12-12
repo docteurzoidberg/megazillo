@@ -1,0 +1,16 @@
+{
+ "description": "Speaker mount coupon (2026-12-11, corrected after trying the first one with the speaker): 55 x 110 x 4 mm plate like the back cover, carrying the mount planned for the Waveshare kit's 8 ohm 5 W speaker: 2 mm pocket in the shape of the membrane face (45 x 100 + 0.3 per side, a square notch at each corner, sides tangent to the column, inner corner rounded on it: straight edges 27.5 at the ends and 82.5 along the sides; first coupon: R 10 notches, straight edges 25.6 and 80.6), 2 grilles of 8 slots 2 mm wide through its floor, in front of the membranes; 4 columns 8.5 x 7.5 mm at 36 x 91 (first coupon: 38 x 93), ears 9.5 below the face; 4.5 holes with 9 countersinks on the wall side: FHC M4 x 20 (ears about 2 thick), M4 nut on the ear, no washer. To judge: the speaker drops into the pocket, the ears rest on the columns and their holes line up. Wall side (+y) on the bed, columns up, no support. Black PETG (head 3). STL from design/fusion/scripts/speaker_coupon.py (run, export), Fusion design megazillo-test-coupons. No filament profile.",
+ "template": "u1-petg",
+ "objects": [
+  {
+   "name": "speaker_coupon",
+   "filament": 3,
+   "down": "+y",
+   "parts": [
+    {
+     "stl": "speaker_coupon.stl"
+    }
+   ]
+  }
+ ]
+}

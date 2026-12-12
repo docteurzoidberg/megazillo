@@ -17,8 +17,8 @@ PAGE = os.path.normpath(os.path.join(HERE, "..", "..", "mockup", "parts.json"))
 SCREEN_IMAGE = "led_content"                 # image shown on the lit surface (kept in the .blend)
 LIT = (480.0, 160.0, 6.1)                    # lit area (mm) and its plane, just in front of the LED face (y = 6.2)
 EXPLODED_X = 800.0                           # the exploded copy stands this far to the right (mm)
-HARDWARE = ("shcs_", "fhcs_", "ins_", "lp16_screw")
-PULL = {"ins_": 15.0}                        # exploded view: hardware pulled out of its hole along its own +Z (head
+HARDWARE = ("shcs_", "fhcs_", "ins_", "lp16_screw", "nut_")
+PULL = {"ins_": 15.0, "nut_": -15.0}         # exploded view: hardware pulled out of its hole along its own +Z (head
 PULL_SCREW = 30.0                            # side, insert entry face), mm; written as explode_pull for export_mockup.py
 
 # Materials: Fusion appearance -> Blender look. Unlisted appearances keep their Fusion colour.
@@ -37,6 +37,8 @@ NAMES = {
     "screw_SHCS_M3x6": "shcs_m3x6", "wago_221-415": "wago_221-415",
     "panel_P2.5_64x32_adafruit_5036": "panel_adafruit_5036", "connector_LP-16_2pole": "lp16_socket",
     "controller_waveshare_ESP32-S3-RGB-Matrix": "controller_waveshare_s3_matrix",
+    "vis_FHC_M4x20": "fhcs_m4x20", "nut_M4_DIN934": "nut_m4",   # nut model: +Z leaves the body (hence a negative pull)
+    "speaker_waveshare_8ohm_5W": "speaker_waveshare_8ohm_5w",
 }
 
 
@@ -126,6 +128,10 @@ def place(item, centre):
         return n, "covers"
     if comp.startswith("screw_SHCS_M3x6"):
         return n, "side_left" if x < 0 else "inlet"
+    if comp in ("speaker_waveshare_8ohm_5W", "vis_FHC_M4x20", "nut_M4_DIN934"):
+        return n, "speaker"
+    if comp == "wall_feet":
+        return name, "feet"
     raise RuntimeError("no collection for %s (%s)" % (name, path))
 
 
@@ -158,7 +164,7 @@ meshes = {k: build_mesh(k, v, raw, mats) for k, v in info["meshes"].items() if v
 
 ASM = coll("D_assembly", scene_root)
 KEYS = ("acrylic", "frame_left", "frame_right", "frame_top", "frame_bottom", "panels", "links", "controller",
-        "power", "covers", "side_left", "inlet")
+        "power", "speaker", "covers", "feet", "side_left", "inlet")
 C = {k: coll("D_" + k, ASM) for k in KEYS}
 for it in info["items"]:
     a = it["matrix"]

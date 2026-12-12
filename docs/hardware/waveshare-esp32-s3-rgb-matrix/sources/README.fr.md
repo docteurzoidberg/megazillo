@@ -35,6 +35,9 @@ Les fichiers du dépôt Waveshare viennent de la branche `main` de https://githu
 | `ESP32-S3-RGB-Matrix-photo-front.jpg` | https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/e/s/esp32-s3-rgb-matrix-2.jpg | Photo de face (sérigraphie : POWER, USB, RTC, BOOT, RESET, SPK, GPIO, MIC1/2, 5V, GND), 2026-11-29 |
 | `ESP32-S3-RGB-Matrix-photo-front-iso.jpg` | https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/e/s/esp32-s3-rgb-matrix-3.jpg | Photo de face de trois quarts (écrous CMS debout sur la face avant), 2026-11-29 |
 | `ESP32-S3-RGB-Matrix-photo-back.jpg` | https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/e/s/esp32-s3-rgb-matrix-5.jpg | Photo du dos (connecteur femelle J1 2x8, 2 x 74HC245, puces QFN), 2026-11-29 |
+| `speaker-8ohm-5w-grabcad.step` | https://grabcad.com/library/speaker-waveshare-1 | Modèle 3D du haut-parleur 8 Ω 5 W du kit (« Speaker WaveShare » de Kadir baran keleş, « 1:1 scale », SolidWorks 2023, STEP AP203, mm), renommé depuis `raspberry pi speaker.STEP` ; modèle communautaire, pas de Waveshare, 2026-12-11 |
+| `speaker-8ohm-5w-grabcad.stl` | https://grabcad.com/library/speaker-waveshare-1 | Même modèle en STL, renommé depuis `raspberry pi speaker.STL`, 2026-12-11 |
+| `speaker-8ohm-5w-grabcad-preview.png` | https://grabcad.com/library/speaker-waveshare-1 | Capture d'aperçu de l'auteur, renommée, 2026-12-11 |
 
 ## derived/
 
